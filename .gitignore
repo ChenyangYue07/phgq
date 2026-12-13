@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.npm-cache/
+.chrome-profile/
+.tools/
+.tmp-*
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+.pytest_cache/
+.venv/

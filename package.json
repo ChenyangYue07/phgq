@@ -1,0 +1,23 @@
+{
+  "name": "qiaojian-pinghu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "桥见平湖：嘉兴平湖古桥分布与介绍的数字人文网站",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "extract": "python scripts/extract_bridges.py",
+    "extract:refresh": "python scripts/extract_bridges.py --refresh",
+    "check": "node scripts/check-site.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "digital-humanities",
+    "pinghu",
+    "bridges",
+    "jiangnan"
+  ],
+  "license": "MIT"
+}

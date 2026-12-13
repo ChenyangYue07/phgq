@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#182725">
+  <meta name="description" content="桥见平湖：以地图、时间线、水脉谱与 AI 讲解员，重访嘉兴平湖的古桥、河道与地方记忆。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="桥见平湖 · 数字古桥志">
+  <meta property="og:description" content="一座桥，一页水域的地方志。21 座平湖古桥、8 条水脉、桥联与方志，在数字地图上重新相遇。">
+  <meta property="og:image" content="assets/images/majiumiao.jpg">
+  <title>桥见平湖 · 数字古桥志</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a84432'/%3E%3Cpath d='M12 42h40M18 42V27c0-8 6-14 14-14s14 6 14 14v15M28 42V31c0-3 2-5 4-5s4 2 4 5v11' fill='none' stroke='%23f2eee4' stroke-width='3.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#atlas">跳到古桥图谱</a>
+  <noscript>
+    <div style="padding:20px;background:#172624;color:#f2eee4;text-align:center;font-size:14px">
+      本网站需要 JavaScript 来读取本地古桥数据与渲染地图。请在浏览器中启用 JavaScript。
+    </div>
+  </noscript>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="桥见平湖首页">
+      <span class="brand-seal" aria-hidden="true">桥</span>
+      <span class="brand-word">
+        <strong>桥见平湖</strong>
+        <small>PINGHU BRIDGE ATLAS</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#atlas">古桥图谱</a>
+      <a href="#timeline">桥的年轮</a>
+      <a href="#waterways">水脉谱</a>
+      <a href="#trivia">冷知识</a>
+      <a href="#ai">问桥 AI</a>
+      <a href="#method">数据方法</a>
+    </nav>
+    <div class="header-tools">
+      <span class="header-count" id="header-count">— 桥 · — 水脉</span>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+        <span class="sr-only">打开导航</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+    <a href="#atlas">古桥图谱</a>
+    <a href="#timeline">桥的年轮</a>
+    <a href="#waterways">水脉谱</a>
+    <a href="#trivia">冷知识</a>
+    <a href="#ai">问桥 AI</a>
+    <a href="#method">数据方法</a>
+  </nav>
+
+  <main id="app">
+    <div id="home-view">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-scene" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="heroWash" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2eee4" stop-opacity="0"/>
+                <stop offset=".55" stop-color="#d9dfd5" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#b9c8bf" stop-opacity=".55"/>
+              </linearGradient>
+              <filter id="inkBlur"><feGaussianBlur stdDeviation="10"/></filter>
+            </defs>
+            <rect width="1440" height="900" fill="url(#heroWash)"/>
+            <circle cx="1080" cy="222" r="116" fill="#ddcfb1" opacity=".58"/>
+            <path d="M-80 458C115 350 227 407 353 353c135-58 216-148 347-125 118 20 163 122 310 118 155-4 280-86 493-36v590H-80Z" fill="#b8c3b5" opacity=".24" filter="url(#inkBlur)"/>
+            <path d="M-40 540c195-130 286-35 440-107 133-62 194-111 328-77 104 26 135 67 259 45 150-26 212-90 492-53v552H-40Z" fill="#6c8178" opacity=".12" filter="url(#inkBlur)"/>
+            <g fill="none" stroke="#344b46" stroke-linecap="round" opacity=".24">
+              <path d="M-60 664c230-19 309 15 489-4 190-20 250-31 432 3 149 28 313-9 632-24" stroke-width="1.4"/>
+              <path d="M-80 704c279-24 373 11 566-8 172-16 305-12 448 10 173 27 329-23 560-16" stroke-width="1"/>
+              <path d="M-70 757c213-4 361 22 534 5 181-18 302-15 459 8 158 23 306-7 575-8" stroke-width=".8"/>
+              <path d="M120 805c104-11 194 18 315 5m199-3c228-22 390 8 558-8" stroke-width=".6"/>
+            </g>
+            <g class="hero-bridge-line" fill="none" stroke="#1c302d" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M128 654c118-9 160-19 224-75 82-72 147-128 231-130 101-3 155 81 221 120 58 34 126 40 226 43" stroke-width="2.2"/>
+              <path d="M174 633c64-10 105-42 151-80 73-60 113-85 178-83 72 2 127 51 186 95 36 27 84 41 148 45" stroke-width="1.1" opacity=".75"/>
+              <path d="M349 557c-3-57 14-96 49-122 33-25 74-20 99 15 19 28 20 67 15 105" stroke-width="1.6"/>
+              <path d="M539 481c-4-25 10-45 29-48 23-4 37 16 34 48" stroke-width="1.2"/>
+              <path d="M712 513c-2-51 17-87 50-104 36-18 66 2 79 41 10 31 9 64 4 87" stroke-width="1.5"/>
+              <path d="M862 558c-2-39 9-64 30-69 20-5 35 12 33 47" stroke-width="1.1"/>
+              <path d="M183 634l-5 54m81-60-3 60m61-71 2 68m60-94 2 93m65-121 1 125m73-118 1 118m70-100-1 103m72-86-2 86m73-68-1 68m66-48v48" stroke-width=".8" opacity=".72"/>
+              <path d="M232 654h66m95-15h64m76-18h62m75-7h62m71 2h62" stroke-width="1" opacity=".6"/>
+            </g>
+            <g fill="#1c302d" opacity=".45">
+              <path d="M1160 188c8-9 19-9 28 0-10-3-19-2-28 0Zm44 25c7-8 16-8 24 0-9-3-16-2-24 0Zm-28 23c5-6 12-6 18 0-7-2-12-1-18 0Z"/>
+            </g>
+            <g transform="translate(125 714)" fill="none" stroke="#1c302d" opacity=".35" stroke-width="1.2">
+              <path d="M0 22c26-9 53-9 80 0l-12 9H12Z"/>
+              <path d="M34 22 48 3l18 19M48 3v19"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-topline">
+          <span>N 30°42′ / E 121°01′</span>
+          <span>浙江 · 嘉兴 · 平湖</span>
+          <span>Digital Humanities / 2026</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kicker"><span></span>一座桥，一页水域的地方志</p>
+            <h1 id="hero-title" aria-label="桥见平湖">
+              <span class="hero-title-main">桥见</span>
+              <span class="hero-title-sub">平湖</span>
+            </h1>
+            <p class="hero-deck">水在城下，桥在水上，人在桥上。<br>从一册县志的桥名开始，重访江南水城的来路。</p>
+            <div class="hero-actions">
+              <a class="button button-ink" href="#atlas">
+                展开桥图
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+              </a>
+              <button class="button button-ghost" type="button" data-ai-jump>
+                让 AI 讲一座桥
+                <span class="button-dot"></span>
+              </button>
+            </div>
+            <p class="hero-note">收录 21 座有文献线索的古桥 · 8 条水脉 · 4 副桥联 · 44 则冷知识</p>
+          </div>
+
+          <aside class="hero-side">
+            <p class="vertical-copy" aria-hidden="true">水在城下 · 桥在水上 · 人在桥上</p>
+            <div class="hero-quote-card">
+              <span class="quote-mark">“</span>
+              <p id="hero-quote">三洞环桥号吕公，口碑藉藉满湖东。</p>
+              <footer><span id="hero-quote-bridge">吕公桥</span><span>·</span><span>清·张云锦</span></footer>
+            </div>
+            <a class="hero-scroll" href="#atlas">
+              <span>向下，入水</span>
+              <svg viewBox="0 0 20 36" aria-hidden="true"><path d="M10 2v28m-6-7 6 8 6-8"/></svg>
+            </a>
+          </aside>
+        </div>
+
+        <div class="hero-stats" id="hero-stats" aria-label="数据集统计">
+          <div><strong>—</strong><span>座桥入谱</span></div>
+          <div><strong>—</strong><span>条水脉</span></div>
+          <div><strong>—</strong><span>处省级文保</span></div>
+          <div><strong>—</strong><span>年最早记载</span></div>
+        </div>
+      </section>
+
+      <section class="section atlas-section" id="atlas" aria-labelledby="atlas-title">
+        <div class="section-head">
+          <div>
+            <p class="section-index">01 / ATLAS</p>
+            <h2 id="atlas-title">把桥，放回水里</h2>
+          </div>
+          <p class="section-deck">一张市域示意地图，一份可筛选的桥谱。点选水畔的小点，看一座桥的名字、年代与来历。坐标除注明“实测”外，均为村镇位置推算。</p>
+        </div>
+
+        <div class="atlas-shell reveal">
+          <div class="atlas-map-card">
+            <div class="map-toolbar">
+              <div class="map-title">
+                <span class="live-dot"></span>
+                <strong>平湖市域古桥分布</strong>
+                <span>示意底图</span>
+              </div>
+              <div class="map-legend" aria-label="地图图例">
+                <span><i class="legend-dot provincial"></i>省级</span>
+                <span><i class="legend-dot city"></i>市级</span>
+                <span><i class="legend-dot point"></i>文保点 / 其他</span>
+                <span><i class="legend-ring"></i>桥群</span>
+              </div>
+            </div>
+            <div class="map-stage" id="map-stage">
+              <svg id="bridge-map" viewBox="0 0 900 920" role="img" aria-label="平湖古桥分布示意地图">
+                <defs>
+                  <filter id="mapGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  <pattern id="mapGrid" width="72" height="72" patternUnits="userSpaceOnUse">
+                    <path d="M72 0H0V72" fill="none" stroke="#cfdcd4" stroke-opacity=".055" stroke-width=".7"/>
+                  </pattern>
+                </defs>
+                <rect width="900" height="920" fill="url(#mapGrid)"/>
+                <g id="map-content"></g>
+              </svg>
+              <div class="map-coord">30°42′N<br>121°01′E</div>
+              <div class="map-scale"><span></span>5 km</div>
+              <div class="map-tip" id="map-tip" hidden></div>
+              <div class="map-empty" id="map-empty" hidden>当前筛选下没有落图桥点</div>
+            </div>
+            <div class="map-caption">
+              <p><span class="caption-mark">※</span> 地图为研究示意，非测绘成果；“南河头桥群”等密集点位以聚合圆表示。</p>
+              <button type="button" class="text-button" id="map-reset">重置视图</button>
+            </div>
+          </div>
+
+          <aside class="atlas-panel" aria-label="古桥目录与筛选">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">BRIDGE INDEX</p>
+                <h3>桥谱 <span id="result-count">21</span></h3>
+              </div>
+              <span class="panel-hash" id="panel-hash">DATA / —</span>
+            </div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input type="search" id="bridge-search" placeholder="搜桥名、别名、村镇或河道" aria-label="搜索古桥" autocomplete="off">
+              <kbd>⌘ K</kbd>
+            </div>
+
+            <div class="filter-row" role="group" aria-label="筛选古桥">
+              <label>
+                <span>年代</span>
+                <select id="filter-era">
+                  <option value="all">全部年代</option>
+                </select>
+              </label>
+              <label>
+                <span>桥型</span>
+                <select id="filter-type">
+                  <option value="all">全部桥型</option>
+                </select>
+              </label>
+              <label>
+                <span>级别</span>
+                <select id="filter-level">
+                  <option value="all">全部级别</option>
+                </select>
+              </label>
+              <button type="button" class="filter-reset" id="filter-reset" aria-label="清除筛选">↺</button>
+            </div>
+
+            <div class="bridge-list" id="bridge-list" role="list"></div>
+            <p class="list-foot"><span id="list-foot-count">—</span> 条记录 · 点选可在地图上定位</p>
+            <div class="panel-note" id="panel-note" aria-hidden="true"></div>
+          </aside>
+        </div>
+
+        <div class="offmap-strip reveal">
+          <div>
+            <p class="micro-label">PAPER BRIDGES / 纸上桥影</p>
+            <h3>没有坐标的桥，也值得留下名字。</h3>
+          </div>
+          <div class="offmap-items" id="offmap-items"></div>
+        </div>
+      </section>
+
+      <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <div>
+            <p class="section-index">02 / CHRONOLOGY</p>
+            <h2 id="timeline-title">桥的年轮</h2>
+          </div>
+          <p class="section-deck">以现存桥体的始建或重建年代排序，从元代的文字记载，到1950年代的旧构件重组。年代不详者，只标朝代，不硬凑年份。</p>
+        </div>
+        <div class="timeline-legend">
+          <span><i class="legend-dot provincial"></i>省级文保</span>
+          <span><i class="legend-dot city"></i>市级文保</span>
+          <span><i class="legend-hollow"></i>文保点 / 其他</span>
+          <span class="timeline-hint">横向滑动一朝的桥 →</span>
+        </div>
+        <div class="timeline-rails reveal" id="timeline-rails"></div>
+      </section>
+
+      <section class="section water-section" id="waterways" aria-labelledby="water-title">
+        <div class="section-head section-head-light">
+          <div>
+            <p class="section-index">03 / WATERWAYS</p>
+            <h2 id="water-title">水脉谱</h2>
+          </div>
+          <p class="section-deck">桥不是散点，而是水系的关节。八条水脉把古桥串成可读的关系图；归属依据方志所载河道、村镇位置与相邻水系整理，部分为编辑推定。</p>
+        </div>
+        <div class="water-frame reveal">
+          <div class="water-frame-head">
+            <span>平湖桥—水关系图</span>
+            <span>桥点 = 古桥 · 曲线 = 水脉 · 标签 = 所属水系</span>
+          </div>
+          <div class="water-scroll" id="water-scroll">
+            <svg id="water-map" viewBox="0 0 1280 940" role="img" aria-label="平湖古桥与八条水系的关系图"></svg>
+          </div>
+          <p class="water-caption">读法：从左至右是水脉的流向示意，不是地理走向；同一水脉上的桥按年代排列。点击桥点进入桥志。</p>
+        </div>
+      </section>
+
+      <section class="section trivia-section" id="trivia" aria-labelledby="trivia-title">
+        <div class="section-head">
+          <div>
+            <p class="section-index">04 / FIELD NOTES</p>
+            <h2 id="trivia-title">桥的冷知识</h2>
+          </div>
+          <div class="trivia-actions">
+            <button class="round-button" type="button" id="trivia-prev" aria-label="上一张">←</button>
+            <button class="round-button" type="button" id="trivia-next" aria-label="下一张">→</button>
+            <button class="text-button" type="button" id="trivia-shuffle">抽一张</button>
+          </div>
+        </div>
+        <div class="trivia-rail reveal" id="trivia-rail" tabindex="0" aria-label="冷知识卡片，可左右滑动"></div>
+        <div class="trivia-progress"><span id="trivia-progress-bar"></span></div>
+      </section>
+
+      <section class="section ai-section" id="ai" aria-labelledby="ai-title">
+        <div class="ai-backdrop" aria-hidden="true">
+          <span>ASK</span><span>THE</span><span>BRIDGE</span>
+        </div>
+        <div class="ai-layout">
+          <div class="ai-copy">
+            <p class="section-index">05 / ASK THE BRIDGE</p>
+            <h2 id="ai-title">问桥</h2>
+            <p class="ai-lede">选一座桥，让 AI 把它讲成一段可听的地方志；或者直接提问——它只依据本站桥志回答，不替历史编故事。</p>
+            <ol class="ai-steps">
+              <li><span>01</span><div><strong>选桥</strong><p>从 21 座桥里挑一座，或让系统随机。</p></div></li>
+              <li><span>02</span><div><strong>提问 / 讲解</strong><p>要一段导览，也可以问“哪年重建、几孔、桥联写了什么”。</p></div></li>
+              <li><span>03</span><div><strong>核对引文</strong><p>回答下方附资料来源；重要事实请回到桥志原文。</p></div></li>
+            </ol>
+            <div class="api-status" id="api-status">
+              <span class="status-dot"></span>
+              <span>正在检查 AI 服务…</span>
+            </div>
+            <p class="ai-security">密钥只保存在服务器环境变量中，浏览器不会收到 API Key。若未配置，将进入“本地演示”模式。</p>
+          </div>
+
+          <div class="ai-console reveal" id="ai-console">
+            <div class="console-bar">
+              <div class="console-title">
+                <span class="console-glyph">桥</span>
+                <div><strong>桥见 AI 讲解员</strong><small>基于本站桥志 · 受控生成</small></div>
+              </div>
+              <span class="console-model" id="console-model">READY</span>
+            </div>
+            <div class="console-controls">
+              <label class="select-label">
+                <span>选择一座桥</span>
+                <select id="ai-bridge-select" aria-label="选择要讲解的古桥"></select>
+              </label>
+              <div class="mode-switch" role="tablist" aria-label="AI 模式">
+                <button type="button" role="tab" aria-selected="true" class="is-active" data-mode="guide">AI 讲解</button>
+                <button type="button" role="tab" aria-selected="false" data-mode="qa">知识问答</button>
+              </div>
+            </div>
+            <div class="console-messages" id="console-messages" aria-live="polite" aria-relevant="additions">
+              <div class="message assistant">
+                <div class="message-meta"><span>桥见 AI</span><span>开场</span></div>
+                <div class="message-body">
+                  <p>你好。这里的水路比公路更早。选一座桥，我可以从形制、年代、桥联或它所在的水脉讲起；也可以直接问我一个关于平湖古桥的问题。</p>
+                </div>
+              </div>
+            </div>
+            <div class="suggestions" id="ai-suggestions"></div>
+            <form class="console-input" id="ai-form">
+              <label class="sr-only" for="ai-question">向 AI 提问</label>
+              <input id="ai-question" type="text" maxlength="300" placeholder="例如：马厩庙大桥的桥联写了什么？" autocomplete="off">
+              <button type="submit" id="ai-submit">
+                <span>发问</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+              </button>
+            </form>
+            <div class="console-foot">
+              <span>AI 可能出错 · 请以引文与来源为准</span>
+              <span id="ai-citations"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section method-teaser" id="method" aria-labelledby="method-title">
+        <div class="method-grid">
+          <div>
+            <p class="section-index">06 / METHOD</p>
+            <h2 id="method-title">数据不是背景，<br>它就是叙事的一部分。</h2>
+            <p>从政府网站的 CMS 接口抓到本地 JSON，再由前端读取渲染。每一座桥都有来源、坐标精度与核验状态；每一条“最早”“最大”的说法，都允许被质疑。</p>
+            <a class="button button-ink" href="#about">阅读数据方法 <span>↗</span></a>
+          </div>
+          <div class="pipeline" aria-label="数据处理流程">
+            <div class="pipeline-step">
+              <span class="step-no">01</span>
+              <div><strong>提取</strong><code>scripts/extract_bridges.py</code><p>抓取栏目 API、8 条市保名录、2 篇省保词条；缓存原始 HTML。</p></div>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">↓</div>
+            <div class="pipeline-step">
+              <span class="step-no">02</span>
+              <div><strong>储存</strong><code>data/bridges.json + .csv</code><p>合并人工校注，校验坐标、来源与桥名；形成可提交的源数据。</p></div>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">↓</div>
+            <div class="pipeline-step">
+              <span class="step-no">03</span>
+              <div><strong>读取</strong><code>fetch('data/bridges.json')</code><p>地图、时间线、水脉谱和 AI 上下文共用同一份数据，前端不硬编码。</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="detail-view" class="detail-view" hidden></div>
+    <div id="about-view" class="about-view" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand-seal" aria-hidden="true">桥</span>
+        <div><strong>桥见平湖</strong><p>以桥为经，以水为纬。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="#atlas">古桥图谱</a>
+        <a href="#timeline">桥的年轮</a>
+        <a href="#waterways">水脉谱</a>
+        <a href="#about">数据方法</a>
+      </div>
+      <p class="footer-note">数字人文课程作业 · 源数据与采集脚本随项目提交<br>地图底图 © DataV.GeoAtlas · 照片版权归原网站及原作者</p>
+    </div>
+    <div class="footer-bottom">
+      <span>PINGHU, ZHEJIANG · 2026</span>
+      <span id="footer-hash">DATASET / —</span>
+      <a href="#top">回到水面 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

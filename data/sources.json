@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "accessed": "2026-12-13",
+  "sources": [
+    {
+      "id": "jx-shengbao-index",
+      "title": "省级文物保护单位",
+      "publisher": "嘉兴市人民政府",
+      "url": "https://www.jiaxing.gov.cn/col/col1536217/index.html",
+      "type": "official",
+      "quality": "官方名录",
+      "note": "页面列表由 CMS 接口动态加载；采集脚本同时保存列表 JSON 与栏目 HTML。"
+    },
+    {
+      "id": "jx-majiumiao",
+      "title": "马厩庙大桥",
+      "publisher": "嘉兴市人民政府 · 市文化局",
+      "url": "https://www.jiaxing.gov.cn/art/2015/7/16/art_1536217_22023217.html",
+      "published": "2015-07-16",
+      "type": "official",
+      "quality": "官方词条",
+      "note": "提供桥体尺寸、砌置方式、楹联原文、题记与文保公布信息。"
+    },
+    {
+      "id": "jx-xindai",
+      "title": "新埭姐妹桥",
+      "publisher": "嘉兴市人民政府",
+      "url": "https://www.jiaxing.gov.cn/art/2023/11/23/art_1536217_59628146.html",
+      "published": "2023-11-23",
+      "type": "official",
+      "quality": "官方词条",
+      "note": "提供太平桥、青云桥的位置、形制、题记与合并公布信息。"
+    },
+    {
+      "id": "ph-city-list",
+      "title": "平湖市县（市）级文物保护单位名录",
+      "publisher": "平湖市人民政府 · 市文旅局",
+      "url": "https://www.pinghu.gov.cn/art/2021/1/7/art_1229596010_59793296.html",
+      "published": "2021-01-07",
+      "type": "official",
+      "quality": "官方名录",
+      "note": "用于核对丁店桥、沈庄桥、成美桥、仁寿桥、利生桥、当湖第一桥、清溪桥、钟南仁寿桥的名称、时代、地址和公布时间。"
+    },
+    {
+      "id": "ph-nanhetou-plan",
+      "title": "平湖市南河头历史文化街区保护规划（2021—2035）",
+      "publisher": "平湖市人民政府",
+      "url": "http://www.pinghu.gov.cn/cms_files/jcms1/web3087/site/attach/0/62bf7e58cc134225892083629aa5478a.pdf",
+      "type": "official-plan",
+      "quality": "保护规划",
+      "note": "附表将永凝桥等五座桥列为文物保护点，并记录永凝桥为石梁桥；规划提出恢复利市桥与迎瑞桥的八字桥格局。"
+    },
+    {
+      "id": "zjol-nanhetou",
+      "title": "浙江的传统老街：平湖南河头历史文化街区",
+      "publisher": "浙江社科在线（供稿：平湖市档案馆）",
+      "url": "https://skzx.zjol.com.cn/ch133/system/2023/09/05/034337015.shtml",
+      "published": "2023-11-05",
+      "type": "local-archive",
+      "quality": "地方档案",
+      "note": "记录南河头五桥均为乾隆至道光年间重修，秀源桥为城内现存单孔石拱桥及水城门遗址。"
+    },
+    {
+      "id": "ph-old-bridges",
+      "title": "水乡平湖最美的韵符——老平湖的桥",
+      "publisher": "平湖发布（微信公众号）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzA4MDg1MzIwMA==&mid=2651197397&idx=4&sn=2238d52717a36cdb37520beb4af6515a",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录当湖第一桥旧称迎恩桥、咸丰己未重建改名，以及万安桥与当湖八景的记载。"
+    },
+    {
+      "id": "ph-lvgong",
+      "title": "吕公桥略说",
+      "publisher": "嘉兴日报·平湖版（陆起荣）",
+      "url": "http://szb.zjphol.com/pc/content/202211/28/content_290118.html",
+      "published": "2022-11-28",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "引乾隆《平湖县志》记康熙三十二年知县吕犹龙募建，并引张云锦《当湖百咏》诗。"
+    },
+    {
+      "id": "ph-lvgong-dim",
+      "title": "东湖边的吕公亭近日建成，亭柱上的对联你可知道有何用意？",
+      "publisher": "平湖发布（微信公众号）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzA4MDg1MzIwMA==&mid=2651198114&idx=5&sn=c2c64b1a1d9d1e96ebe5285a8b20dfa5",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录吕公桥原为三孔石拱桥，长38米、顶高9.2米、中孔8.5米、踏阶35级，2003年重建为公路桥。"
+    },
+    {
+      "id": "ph-wanan",
+      "title": "西门的万安古桥",
+      "publisher": "平湖地方文史（微信公众号）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzkyMTIyMjUyMw==&mid=2247485536&idx=1&sn=d27f6febd1285f4c709b4c87fd9e0c65",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "引明沈懋孝《重建万安桥碑记》与“当湖八景”记载。"
+    },
+    {
+      "id": "ph-mingxi",
+      "title": "说说平湖这座桥背后的“马”事和喜事",
+      "publisher": "平湖发布（微信公众号，张敏慧）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzA4MDg1MzIwMA==&mid=2651465487&idx=1&sn=9c532dbc905186c816484d1c956aca82",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录鸣喜桥俗称马家桥、单孔梁式石平桥、长15.1米、宽2.5米、桥面四块条石。"
+    },
+    {
+      "id": "ph-yongning",
+      "title": "平湖石桥记：永凝桥",
+      "publisher": "平湖方言（地方文史论坛）",
+      "url": "http://bbs.ph66.com/read.php?tid=2312377",
+      "type": "community",
+      "quality": "民间整理",
+      "note": "记录永凝桥三孔石墩石梁、长20.5米、宽2.7米等尺寸，需与官方名录互证。"
+    },
+    {
+      "id": "ph-nanhetou-memory",
+      "title": "南河头之忆",
+      "publisher": "平湖地方文史（微信公众号）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzkxNzI1OTk5NQ==&mid=2247486308&idx=1&sn=512a755e7d06d303585910b3fc4323e0",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录迎瑞桥三孔石板、全长13米、宽2米，明建、清乾隆三十年重建及两次重修，并记其与利市桥的八字桥关系。"
+    },
+    {
+      "id": "ph-city-bridge-list",
+      "title": "平湖的桥（地方桥名整理）",
+      "publisher": "平湖方言（地方文史论坛）",
+      "url": "http://bbs.ph66.com/read.php?tid=2327916",
+      "type": "community",
+      "quality": "民间整理",
+      "note": "记录糖饼桥原名永丰桥、明建、同治九年重修、民国二十七年筑平，以及老城桥梁的民间调查。"
+    },
+    {
+      "id": "ph-lishi",
+      "title": "鸣珂里的直方堂张氏",
+      "publisher": "嘉兴日报·平湖版（邓中肯）",
+      "url": "http://szb.zjphol.com/pc/content/202309/25/content_388142.html",
+      "published": "2023-09-25",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录利市桥乾隆三十一年改建石梁、1982年迁置、2022年原处重建的经过。"
+    },
+    {
+      "id": "ph-xiuyuan",
+      "title": "南河头：爱，总会留住",
+      "publisher": "嘉兴日报·平湖版（袁瑾）",
+      "url": "http://szb.zjphol.com/pc/content/202105/25/content_120674.html",
+      "published": "2021-05-25",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录秀源桥始建于明嘉靖筑城期间，为城内唯一单孔石拱桥。"
+    },
+    {
+      "id": "china-qiao-tuze",
+      "title": "平湖市曹桥街道图泽桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql114.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录图泽桥单孔梁式、长13米、宽1.5米、12级阶石及明天启《平湖县志》已载。"
+    },
+    {
+      "id": "ph-chengmei",
+      "title": "【人文新仓】古镇风貌——成美桥",
+      "publisher": "平湖新仓（微信公众号）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzA3MDM1NTcyMA==&mid=2651504604&idx=3&sn=ba17c30bf60b02b747ed570328d1a354",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录成美桥三孔石梁、跨山塘河、桥面九块条石、南北各九级台阶。"
+    },
+    {
+      "id": "ph-lisheng",
+      "title": "福臻寺的遗迹：利生桥",
+      "publisher": "平湖经开（微信公众号）",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzA3OTcwODcxNA==&mid=2650634095&idx=3&sn=9e3ba5d094c5022c2f882b5187038a01",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录利生桥单孔石拱、长22米、拱高4.71米、矢跨7.1米、跨东寺港。"
+    },
+    {
+      "id": "ph-zhongnan",
+      "title": "钟南仁寿桥—桥行（16）",
+      "publisher": "携程社区（地方桥考）",
+      "url": "https://gs.ctrip.com/html5/you/travels/110000/3995835.html",
+      "type": "community",
+      "quality": "民间桥考",
+      "note": "记录钟南仁寿桥为五孔石梁桥、跨范家浜、铭文可辨乾隆元年重建。"
+    },
+    {
+      "id": "ph-qingxi",
+      "title": "清溪桥｜沈氏家族的发祥地",
+      "publisher": "百家号 · 平湖文史",
+      "url": "https://baijiahao.baidu.com/s?id=1752516228877029813",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "记录清溪桥跨清溪（今独山塘），1956年由村民收集旧桥构件在原址重建。"
+    },
+    {
+      "id": "ph-culture-2023",
+      "title": "平湖再添一家省级乡村博物馆",
+      "publisher": "嘉兴日报·平湖版",
+      "url": "http://szb.zjphol.com/pc/content/202305/18/content_342381.html",
+      "published": "2023-05-18",
+      "type": "local-media",
+      "quality": "地方报道",
+      "note": "记录曹桥拥有平湖现存最早石梁桥丁店桥、最早石拱桥沈庄桥、体量最大石拱桥马厩庙大桥的说法。"
+    },
+    {
+      "id": "ph-huiguan",
+      "title": "平湖市桥文化记忆馆",
+      "publisher": "平湖市曹桥街道（公开报道）",
+      "url": "http://szb.zjphol.com/pc/content/202305/18/content_342381.html",
+      "published": "2023-05-18",
+      "type": "local-media",
+      "quality": "地方报道",
+      "note": "用于说明平湖现存石桥80余座、桥文化记忆馆位于马厩庙大桥东侧等背景信息。"
+    },
+    {
+      "id": "datav-geo",
+      "title": "平湖市行政区划边界 GeoJSON",
+      "publisher": "阿里云 DataV.GeoAtlas",
+      "url": "https://geo.datav.aliyun.com/areas_v3/bound/330482.json",
+      "type": "geo",
+      "quality": "地图底图",
+      "note": "仅用于绘制平湖市域示意边界；桥点为据村镇位置推算的示意坐标，不是测绘成果。"
+    },
+    {
+      "id": "gazetteer-zhejiang",
+      "title": "敕修浙江通志（清·李卫纂修）",
+      "publisher": "识典古籍",
+      "url": "https://www.shidianguji.com/mid-page/7569352541788749850",
+      "type": "gazetteer",
+      "quality": "古代方志",
+      "note": "引弘治《嘉兴府志》《天启平湖县志》记汉水桥“在县前一十步，元至正间建”，望云桥“在县西南二百四十二步”。"
+    },
+    {
+      "id": "gazetteer-counts",
+      "title": "明清《平湖县志》桥名统计",
+      "publisher": "课程资料汇编（据明清《平湖县志》）",
+      "url": "https://www.jiaxing.gov.cn/col/col1536217/index.html",
+      "type": "course-compilation",
+      "quality": "课程给定资料",
+      "note": "明代《平湖县志》载县城境内127座有名石桥；清代《平湖县志》载全县有桥名者309座。"
+    }
+  ]
+}

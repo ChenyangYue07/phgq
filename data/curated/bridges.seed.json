@@ -1,0 +1,1578 @@
+{
+  "version": "1.0.0",
+  "meta": {
+    "siteTitle": "桥见平湖",
+    "siteSubtitle": "一座桥，一页水域的地方志",
+    "intro": "平湖，河港如织。桥不只是过河的工具，也是地方记忆的坐标。这里把方志、文保名录、桥联与口述材料汇在一起，试着从一册桥名簿、八条水脉与二十一座桥的细部，重新看见一座江南水城的来路。",
+    "thesis": "以桥为经，以水为纬。",
+    "extantCountNote": "据公开报道，平湖全市现存各类石桥80余座；本图谱收录其中21座有较完整文献线索的古桥，并附已消失或待考的桥名。",
+    "boundaryNote": "地图边界来自公开行政区划 GeoJSON；除个别有公开坐标的桥外，桥点均按村镇位置推算，是“示意位置”，不可作为测绘或导航依据。",
+    "gazetteerNote": "明代《平湖县志》载县城境内127座有名石桥；清代《平湖县志》载全县有桥名者309座。下面这些名字，只是这座“桥城”记忆的一部分。",
+    "gazetteerNames": [
+      "万安桥", "汉水桥", "糖饼桥", "永丰桥", "迎恩桥", "望云桥", "永宁桥",
+      "仓桥", "清溪桥", "亭子桥", "百步桥", "北贺溇桥", "南贺溇桥", "图泽桥",
+      "成美桥", "利生桥", "吕公桥", "马长桥", "圣堂关桥", "高桥", "广行桥",
+      "淡水桥", "孟景河桥", "漕兑港桥", "葛家桥", "朱军桥", "大兴桥", "通济桥",
+      "启元桥", "斜泾堰桥", "保庆桥", "普济桥", "普通桥", "梯云桥", "永春桥"
+    ],
+    "waterSystems": [
+      {
+        "id": "danghu",
+        "name": "当湖—南河水系",
+        "subtitle": "城中之水，桥最密处",
+        "description": "市河、甘河、日晖漾与南河头连成老城的水骨架。五座南河头古桥和当湖第一桥，几乎都在这条水脉上。",
+        "color": "#52756d"
+      },
+      {
+        "id": "donghu",
+        "name": "东湖水系",
+        "subtitle": "九水汇湖，一桥锁钥",
+        "description": "东湖由多水汇聚。吕公桥旧时扼守东湖北部，被称为“县东湖的关锁”。",
+        "color": "#65828f"
+      },
+      {
+        "id": "caoqiao",
+        "name": "曹桥—赵泾港水系",
+        "subtitle": "古桥三最，乡野仍在",
+        "description": "马厩庙大桥、丁店桥、沈庄桥分别对应体量最大、现存最早石梁、最早石拱等地方说法，是平湖古桥谱系最密集的一片。",
+        "color": "#788768"
+      },
+      {
+        "id": "xindai",
+        "name": "新埭塘水系",
+        "subtitle": "北栅与南栅，一对姐妹",
+        "description": "落北港与南栅港一北一南，太平桥、青云桥以“姐妹”并称，同处新埭老镇。",
+        "color": "#8b7668"
+      },
+      {
+        "id": "shantang",
+        "name": "山塘界河水系",
+        "subtitle": "一桥跨浙沪",
+        "description": "成美桥南北跨山塘河，北岸是上海廊下，南岸是平湖新仓，桥身天然成为省界的注脚。",
+        "color": "#8a8262"
+      },
+      {
+        "id": "dushan",
+        "name": "独山塘水系",
+        "subtitle": "旧构件重生的清溪桥",
+        "description": "清溪桥跨清溪（今独山塘）。1956年，村民收集散落各处的旧桥构件，在原址重新组桥。",
+        "color": "#5e7d7e"
+      },
+      {
+        "id": "fuzhen",
+        "name": "平湖塘—东寺港水系",
+        "subtitle": "城北的两座长桥",
+        "description": "利生桥跨东寺港，钟南仁寿桥跨范家浜。一拱一梁，记录城北水网的不同技术选择。",
+        "color": "#6f7890"
+      },
+      {
+        "id": "shanqing",
+        "name": "杉青港水系",
+        "subtitle": "五孔联洞，长虹卧波",
+        "description": "仁寿桥横跨杉青港，五孔联洞平板石桥，是平湖境内少见的长跨度石梁桥。",
+        "color": "#7d6b7a"
+      }
+    ]
+  },
+  "bridges": [
+    {
+      "id": "majiumiao-daqiao",
+      "name": "马厩庙大桥",
+      "aliases": ["马厩庙大石桥"],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": true,
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2011,
+        "batch": "第六批",
+        "note": "2011年1月公布为第六批浙江省文物保护单位。"
+      },
+      "era": {
+        "label": "民国十八年（1929）重建",
+        "dynasty": "民国",
+        "year": 1929,
+        "sortYear": 1929,
+        "note": "明代方志已有记载，现存桥体为1929年里人重建。"
+      },
+      "location": {
+        "town": "曹桥街道",
+        "village": "马厩村",
+        "address": "曹桥街道马厩村，南北跨赵泾港",
+        "waterway": "赵泾港",
+        "waterSystem": "caoqiao",
+        "lat": 30.6449,
+        "lng": 120.9934,
+        "precision": "village",
+        "note": "按马厩村村委会位置推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 3,
+        "lengthM": 39,
+        "widthM": 3.1,
+        "riseM": 5.2,
+        "middleSpanM": 10.1,
+        "sideRiseM": 2.8,
+        "sideSpanM": 6,
+        "steps": 37,
+        "material": "石",
+        "features": [
+          "薄墩连拱",
+          "纵联分节并列砌置拱券",
+          "南北各37级石阶",
+          "条石栏板、方形素面望柱",
+          "桥顶栏板作靠背式",
+          "铁构件铆合，缝隙浇糯米汁"
+        ],
+        "note": "尺寸与砌置方式见嘉兴市人民政府《马厩庙大桥》词条。"
+      },
+      "summary": "平湖现存体量最大的石拱桥。三孔薄墩连拱，南北跨赵泾港；四副桥联把三泖、九峰、海沙、汉水一并刻进石上，是平湖古桥中信息密度最高的一座。",
+      "history": [
+        "桥址在曹桥街道马厩村，明代方志已有记载。现存桥体为民国十八年（1929）春里人重建：东侧券脸石刻“马厩庙大石桥民国十八年春里人重建”，西侧券脸石刻“马厩庙大桥”。",
+        "桥为三孔石拱，全长39米，宽3.1米。中孔矢高5.2米、拱跨10.1米；边孔矢高2.8米、拱跨6米。采用薄墩连拱，拱券纵联分节并列砌置，南北各有37级石阶。",
+        "栏板最高处设计成靠背式，既加固桥身，又便于行人憩坐。栏板石、望柱与地栿之间用铁质构件铆合，构件间浇以糯米汁。",
+        "2011年1月，公布为第六批浙江省文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "石桥采用薄墩连拱技术，拱券为纵联分节并列砌置，南北各有石阶37级。",
+          "source": "嘉兴市人民政府《马厩庙大桥》",
+          "sourceId": "jx-majiumiao"
+        },
+        {
+          "text": "石桥正中千斤石浮雕漩涡纹。有桥柱联4对。",
+          "source": "嘉兴市人民政府《马厩庙大桥》",
+          "sourceId": "jx-majiumiao"
+        }
+      ],
+      "couplets": [
+        {
+          "side": "西侧边联",
+          "text": "扬帆东驶柽联三泖口，驱车南望遥指九峰巅",
+          "reading": "东去可接三泖水路，南望可指九峰山影。水陆两种视野，在桥顶汇合。"
+        },
+        {
+          "side": "西侧中联",
+          "text": "南狩渡景公庙貌至今称马厩，西区沿大易塘名终古属赵泾",
+          "reading": "把马厩的地名传说与赵泾的水路沿革，收进一副对联。"
+        },
+        {
+          "side": "东侧边联",
+          "text": "半月偃赵泾五坊门户，长虹环马厩三县交通",
+          "reading": "“半月”写拱，“长虹”写桥身；“三县交通”点出这里曾经的区域枢纽地位。"
+        },
+        {
+          "side": "东侧中联",
+          "text": "隔岸拱星枢南望海沙北通汉水，横塘澄月影东连泽浦西溯硖川",
+          "reading": "海沙、汉水、泽浦、硖川四个地名，像一张以桥为中心的水路方位图。"
+        }
+      ],
+      "poems": [],
+      "trivia": [
+        "桥身用铁构件铆合、缝隙浇糯米汁，是江南石桥“刚柔并济”的常见做法。",
+        "四副桥联把三泖、九峰、海沙、汉水、泽浦、硖川等地名收进一桥，像一张刻在石头上的水路地图。",
+        "中孔券板石下端刻有捐钱修桥人姓氏与捐钱数——修桥从来不是一个人的事。"
+      ],
+      "tags": ["省级文保", "三孔", "石拱桥", "民国重建", "楹联"],
+      "image": {
+        "src": "assets/images/majiumiao.jpg",
+        "alt": "马厩庙大桥三孔石拱横跨河面",
+        "credit": "嘉兴市人民政府《马厩庙大桥》页面配图",
+        "sourceId": "jx-majiumiao",
+        "note": "仅用于课程学习与说明，版权归原作者及原网站。"
+      },
+      "sources": ["jx-shengbao-index", "jx-majiumiao", "ph-culture-2023", "ph-huiguan"]
+    },
+    {
+      "id": "taiping-qiao",
+      "name": "太平桥",
+      "aliases": ["北栅桥"],
+      "group": "新埭姐妹桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": true,
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2017,
+        "batch": "第七批",
+        "note": "2017年与青云桥合并公布为浙江省文物保护单位，合称“新埭姐妹桥”。"
+      },
+      "era": {
+        "label": "清乾隆年间",
+        "dynasty": "清",
+        "year": null,
+        "sortYear": 1750,
+        "note": "建于清乾隆年间，具体年份待考；时间线按乾隆朝中段示意。"
+      },
+      "location": {
+        "town": "新埭镇",
+        "village": "新埭社区",
+        "address": "新埭镇新埭社区，横跨落北港",
+        "waterway": "落北港",
+        "waterSystem": "xindai",
+        "lat": 30.8222,
+        "lng": 121.0762,
+        "precision": "approximate",
+        "note": "按新埭镇区与落北港方位推算。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["单孔石拱", "券面石上端阳刻“太平桥”", "两坡间壁柱存楹联2副"],
+        "note": "形制据嘉兴市人民政府《新埭姐妹桥》词条；尺寸未载。"
+      },
+      "summary": "新埭姐妹桥的“北姊”。单孔石拱，横跨落北港，俗称北栅桥；桥名阳刻在券面石上，两坡间壁柱还留着两副楹联。",
+      "history": [
+        "太平桥俗称“北栅桥”，为单孔石拱桥，横跨新埭镇新埭社区落北港，建于清乾隆年间。",
+        "桥有楹联2副，券面石上端阳刻“太平桥”题记。",
+        "2017年，与南栅港上的青云桥合并公布为浙江省文物保护单位，合称“新埭姐妹桥”。"
+      ],
+      "quotes": [
+        {
+          "text": "太平桥俗称“北栅桥”，为单孔石拱桥，横跨于新埭镇新埭社区落北港上，建于清乾隆年间。有楹联2副，券面石上端阳刻“太平桥”题记。",
+          "source": "嘉兴市人民政府《新埭姐妹桥》",
+          "sourceId": "jx-xindai"
+        }
+      ],
+      "couplets": [],
+      "coupletNote": "现存楹联2副，字迹待拓录；本站暂不臆补联文。",
+      "poems": [],
+      "trivia": [
+        "太平桥是“北栅”，青云桥是“南栅”；一北一南，一单孔一三孔，合称姐妹。",
+        "桥联尚未完整拓录，留白本身也是数据状态的一部分。"
+      ],
+      "tags": ["省级文保", "单孔", "石拱桥", "新埭姐妹桥"],
+      "image": null,
+      "sources": ["jx-xindai"]
+    },
+    {
+      "id": "qingyun-qiao",
+      "name": "青云桥",
+      "aliases": ["南栅桥"],
+      "group": "新埭姐妹桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": true,
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2017,
+        "batch": "第七批",
+        "note": "2017年与太平桥合并公布为浙江省文物保护单位，合称“新埭姐妹桥”。"
+      },
+      "era": {
+        "label": "清乾隆三十三年（1768）",
+        "dynasty": "清",
+        "year": 1768,
+        "sortYear": 1768,
+        "note": "券面石阴刻“乾隆戊子年（三十三年）仲秋月”题记。"
+      },
+      "location": {
+        "town": "新埭镇",
+        "village": "新埭社区",
+        "address": "新埭镇新埭社区中大街南，横跨南栅港",
+        "waterway": "南栅港",
+        "waterSystem": "xindai",
+        "lat": 30.8214,
+        "lng": 121.0768,
+        "precision": "approximate",
+        "note": "按新埭镇区中大街与南栅港方位推算。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 3,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["三孔石拱", "两坡间壁柱有楹联4对", "券面石阳刻“青云桥”", "阴刻乾隆戊子年题记"],
+        "note": "形制据嘉兴市人民政府《新埭姐妹桥》词条；尺寸未载。"
+      },
+      "summary": "新埭姐妹桥的“南姊”。三孔石拱横跨南栅港，乾隆三十三年题记清晰，是平湖地区保存较好的三孔石拱桥之一。",
+      "history": [
+        "青云桥俗称“南栅桥”，为三孔石拱桥，横跨新埭镇新埭社区南栅港，同样建于清乾隆年间。",
+        "两坡间壁柱有楹联4对。券面石上端阳刻“青云桥”，阴刻“乾隆戊子年（三十三年，1768）仲秋月”题记。",
+        "青云桥结构完整，造型美观，是迄今为止平湖地区现存保存较好的三孔石拱桥之一。2017年与太平桥合并公布为省级文保。"
+      ],
+      "quotes": [
+        {
+          "text": "青云桥结构完整，造型美观，是迄今为止平湖地区现存保存较好的三孔石拱桥之一。",
+          "source": "嘉兴市人民政府《新埭姐妹桥》",
+          "sourceId": "jx-xindai"
+        }
+      ],
+      "couplets": [],
+      "coupletNote": "现存楹联4对，字迹待拓录；本站暂不臆补联文。",
+      "poems": [],
+      "trivia": [
+        "青云桥的题记同时给出年号、干支与季节：“乾隆戊子年仲秋月”，是判断年代的直接物证。",
+        "“青云”有科举高升之意，桥名常见于江南市镇，寄托地方文运。"
+      ],
+      "tags": ["省级文保", "三孔", "石拱桥", "新埭姐妹桥", "乾隆"],
+      "image": {
+        "src": "assets/images/xindai-sisters.jpg",
+        "alt": "新埭姐妹桥青云桥三孔石拱与文保碑",
+        "credit": "嘉兴市人民政府《新埭姐妹桥》页面配图",
+        "sourceId": "jx-xindai",
+        "note": "图为新埭姐妹桥中的青云桥。仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": ["jx-xindai"]
+    },
+    {
+      "id": "yongning-qiao",
+      "name": "永凝桥",
+      "aliases": [],
+      "group": "南河头古桥群",
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": null,
+        "batch": null,
+        "note": "南河头历史文化街区保护规划列为文物保护点。"
+      },
+      "era": {
+        "label": "清代",
+        "dynasty": "清",
+        "year": null,
+        "sortYear": 1800,
+        "note": "始建年代不详，乾隆至道光年间重修；时间线按清代中后期示意。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "南河头社区",
+        "address": "南河头社区日晖漾北端，酒甏弄东端，东西向跨日晖漾",
+        "waterway": "日晖漾",
+        "waterSystem": "danghu",
+        "lat": 30.6982,
+        "lng": 121.0118,
+        "precision": "approximate",
+        "note": "南河头街区内相对位置示意。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
+        "lengthM": 20.5,
+        "widthM": 2.7,
+        "riseM": null,
+        "middleSpanM": 5.5,
+        "sideSpanM": 4.8,
+        "steps": null,
+        "material": "石",
+        "features": ["三孔石墩石梁", "东西向跨日晖漾"],
+        "note": "尺寸据民间桥考，保护规划只确认其为石梁桥，宜以现场复核为准。"
+      },
+      "summary": "南河头五桥之一，三孔石墩石梁，横跨日晖漾北端。它不在最热闹的街面上，却保留了南河头水系转折处的一段安静水面。",
+      "history": [
+        "永凝桥位于当湖街道南河头社区南河西侧日晖漾北端，坐落在酒甏弄东端，东西向跨日晖漾。",
+        "桥为三孔石墩石梁，地方桥考记录其长20.5米、宽2.7米，中孔跨径5.5米，两边孔各4.8米。",
+        "始建年代不详，乾隆至道光年间重修。现为南河头历史文化街区文物保护点。"
+      ],
+      "quotes": [
+        {
+          "text": "永凝桥、鸣喜桥、利市桥、迎瑞桥、秀源桥，均为乾隆至道光年间重修的。",
+          "source": "浙江社科在线《浙江的传统老街：平湖南河头历史文化街区》",
+          "sourceId": "zjol-nanhetou"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "南河头不到300米的街巷里，密集分布着五座古桥，水、街、桥几乎叠在一起。",
+        "永凝桥的尺寸在官方规划中未展开，本站把民间桥考数据与官方“石梁桥”定性并置，保留可信度差异。"
+      ],
+      "tags": ["文物保护点", "三孔", "石梁桥", "南河头"],
+      "image": null,
+      "sources": ["ph-nanhetou-plan", "zjol-nanhetou", "ph-yongning"]
+    },
+    {
+      "id": "mingxi-qiao",
+      "name": "鸣喜桥",
+      "aliases": ["马家桥"],
+      "group": "南河头古桥群",
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": null,
+        "batch": null,
+        "note": "南河头历史文化街区保护规划列为文物保护点。"
+      },
+      "era": {
+        "label": "清乾隆三十一年（1766）重建",
+        "dynasty": "清",
+        "year": 1766,
+        "sortYear": 1766,
+        "note": "光绪《平湖县志》载乾隆丙戌年重建。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "南河头社区",
+        "address": "南河头历史文化街区中段，东距莫氏庄园约100米",
+        "waterway": "甘河",
+        "waterSystem": "danghu",
+        "lat": 30.6991,
+        "lng": 121.0099,
+        "precision": "approximate",
+        "note": "南河头街区内相对位置示意。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 1,
+        "lengthM": 15.1,
+        "widthM": 2.5,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["单孔梁式石平桥", "桥面由4块长条石铺就"],
+        "note": "尺寸据平湖发布《说说平湖这座桥背后的“马”事和喜事》。"
+      },
+      "summary": "俗称马家桥，一座单孔梁式石平桥。桥面由四块长条石铺成，长15.1米、宽2.5米；在“桥乡”南河头，它朴素得像一条被水托起的石板路。",
+      "history": [
+        "鸣喜桥俗称“马家桥”，坐落于南河头历史文化街区中段，东距莫氏庄园约100米。",
+        "桥为单孔梁式石平桥，全长15.1米，宽2.5米，桥面由4块长条石铺就。",
+        "光绪《平湖县志》载其乾隆丙戌年（1766）重建，现保存完好。现为南河头历史文化街区文物保护点。"
+      ],
+      "quotes": [
+        {
+          "text": "鸣喜桥，俗称马家桥，乾隆丙戌年重建，单孔梁式平桥，现保存完好。",
+          "source": "光绪《平湖县志》（转引自地方文史）",
+          "sourceId": "ph-mingxi"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“鸣喜”与“马家”两个名字并存：一个更像文人命名，一个更像街坊口称。",
+        "四块条石就是桥面全部——梁桥的简洁，在江南水乡极为常见。"
+      ],
+      "tags": ["文物保护点", "单孔", "石梁桥", "南河头"],
+      "image": null,
+      "sources": ["ph-nanhetou-plan", "zjol-nanhetou", "ph-mingxi"]
+    },
+    {
+      "id": "lishi-qiao",
+      "name": "利市桥",
+      "aliases": [],
+      "group": "南河头古桥群",
+      "status": "rebuilt",
+      "statusLabel": "2022年原址重建",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": null,
+        "batch": null,
+        "note": "南河头历史文化街区保护规划列为文物保护点，并要求利市桥迁移须充分论证、恢复与迎瑞桥的八字桥布局。"
+      },
+      "era": {
+        "label": "清乾隆三十一年（1766）改建",
+        "dynasty": "清",
+        "year": 1766,
+        "sortYear": 1766,
+        "note": "原为木桥，1766年改建为石梁桥；2022年在原处重建为单孔石拱桥。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "南河头社区",
+        "address": "南河头街区观音浜口，跨甘河，与迎瑞桥纵横相连",
+        "waterway": "甘河",
+        "waterSystem": "danghu",
+        "lat": 30.6993,
+        "lng": 121.0081,
+        "precision": "approximate",
+        "note": "南河头街区内相对位置示意。"
+      },
+      "architecture": {
+        "type": "单孔石拱桥（2022年复原）",
+        "arches": 1,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["原为石梁桥", "1982年迁置", "2022年原处重建为单孔石拱", "与迎瑞桥构成八字桥格局"],
+        "note": "形制跨越多次改动，不能以单一“古桥原构”视之。"
+      },
+      "summary": "一座“搬过家又回来”的桥。它原为木桥，乾隆年间改石梁，1982年因填浜迁走，2022年在原处重建为单孔石拱，并恢复了一小段观音浜。",
+      "history": [
+        "利市桥原为简易木桥，清乾隆三十一年（1766）改建为石梁桥，同治年间重修。",
+        "1982年，因填观音浜，利市桥被移置到杨居弄南口西侧的甘河上。",
+        "2022年，在原处重建利市桥，为一座单孔石拱桥，并为此恢复了一段观音浜。它与迎瑞桥纵横相连，旧时合称“八字桥”。保护规划特别提出，利市桥的迁移须充分论证，按历史格局恢复与迎瑞桥的八字桥布局。"
+      ],
+      "quotes": [
+        {
+          "text": "利市桥的迁移须在充分论证的基础上，按照历史格局将利市桥搬迁至原位置，恢复与迎瑞桥的八字桥布局。",
+          "source": "《平湖市南河头历史文化街区保护规划（2021—2035）》",
+          "sourceId": "ph-nanhetou-plan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "1982年迁走，2022年回来：一座桥的“原位”也需要历史研究来确认。",
+        "“八字桥”不是一座桥的名字，而是两桥纵横相接形成的平面格局。"
+      ],
+      "tags": ["文物保护点", "单孔", "石拱桥", "迁建", "南河头"],
+      "image": null,
+      "sources": ["ph-nanhetou-plan", "zjol-nanhetou", "ph-lishi"]
+    },
+    {
+      "id": "yingrui-qiao",
+      "name": "迎瑞桥",
+      "aliases": [],
+      "group": "南河头古桥群",
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": null,
+        "batch": null,
+        "note": "南河头历史文化街区保护规划列为文物保护点。"
+      },
+      "era": {
+        "label": "清乾隆三十年（1765）重建",
+        "dynasty": "清",
+        "year": 1765,
+        "sortYear": 1765,
+        "note": "始建于明代，清乾隆三十年重建，1955、1963年两次重修。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "南河头社区",
+        "address": "南河头西端，南北跨南河头",
+        "waterway": "南河头（甘河）",
+        "waterSystem": "danghu",
+        "lat": 30.699,
+        "lng": 121.0054,
+        "precision": "approximate",
+        "note": "南河头街区内相对位置示意。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
+        "lengthM": 13,
+        "widthM": 2,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["三孔石板桥", "南北走向", "与利市桥纵横相连，旧称八字桥"],
+        "note": "尺寸据地方文史整理，宜以现场复核为准。"
+      },
+      "summary": "南河头西端的三孔石板桥。始建于明代，乾隆三十年重建；它与利市桥一纵一横，拼出老平湖人熟悉的“八字桥”。",
+      "history": [
+        "迎瑞桥位于南河头西端，南北走向，跨南河头，为三孔石板桥。",
+        "全长13米，宽2米。始建于明代，清乾隆三十年（1765）重建，1955年、1963年两次重修。",
+        "旧时与利市桥纵横相连，俗称“八字桥”。现为南河头历史文化街区文物保护点。"
+      ],
+      "quotes": [
+        {
+          "text": "迎瑞桥，位于南河头西端，南北走向，跨南河头。全长13米，宽2米，为三孔石板桥。始建于明代，清乾隆三十年重建。",
+          "source": "平湖地方文史《南河头之忆》",
+          "sourceId": "ph-nanhetou-memory"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“八字桥”是空间关系：两座桥的桥面方向相交，从高处看像一个“八”字。",
+        "迎瑞桥在街区西端，像南河头水巷的收束句号。"
+      ],
+      "tags": ["文物保护点", "三孔", "石梁桥", "南河头", "八字桥"],
+      "image": null,
+      "sources": ["ph-nanhetou-plan", "zjol-nanhetou", "ph-nanhetou-memory"]
+    },
+    {
+      "id": "xiuyuan-qiao",
+      "name": "秀源桥",
+      "aliases": ["南水门桥"],
+      "group": "南河头古桥群",
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": true,
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": null,
+        "batch": null,
+        "note": "南河头历史文化街区保护规划列为文物保护点。"
+      },
+      "era": {
+        "label": "明嘉靖三十二至三十三年（1553—1554）",
+        "dynasty": "明",
+        "year": 1553,
+        "sortYear": 1553,
+        "note": "始建于平湖筑城期间；乾隆至道光年间重修。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "南河头社区",
+        "address": "日晖漾南端，南水门遗址内",
+        "waterway": "日晖漾",
+        "waterSystem": "danghu",
+        "lat": 30.6977,
+        "lng": 121.0129,
+        "precision": "approximate",
+        "note": "南河头街区内相对位置示意。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["单孔石拱", "南水门水城门遗址的一部分", "平湖城内现存唯一单孔石拱桥"],
+        "note": "形制据平湖市档案馆供稿及地方文史。"
+      },
+      "summary": "俗称南水门桥。它不只是一座桥，也是平湖六座水城门中仅存的门内桥；从明代筑城的水关，到今天南河头的一处低拱，桥与城防叠在一起。",
+      "history": [
+        "秀源桥始建于明嘉靖筑城期间（1553—1554），俗称“南水门桥”，是平湖城内现存的单孔石拱桥，也是南水门水城门遗址的一部分。",
+        "平湖古城墙曾有六座水城门，每座门内外各有一桥，共十二座；如今仅余南水门门内的秀源桥。",
+        "乾隆至道光年间重修。现为南河头历史文化街区文物保护点。"
+      ],
+      "quotes": [
+        {
+          "text": "秀源桥又称南水门桥，是城区现存单孔石拱桥及水城门遗址。",
+          "source": "浙江社科在线（供稿：平湖市档案馆）",
+          "sourceId": "zjol-nanhetou"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "桥同时是城防设施：水城门要过船，也要设闸，桥拱因此成为“水关”的一部分。",
+        "平湖旧城六座水城门、十二座门桥，今天只剩这一处门内桥。"
+      ],
+      "tags": ["文物保护点", "单孔", "石拱桥", "南河头", "水城门"],
+      "image": null,
+      "sources": ["ph-nanhetou-plan", "zjol-nanhetou", "ph-xiuyuan"]
+    },
+    {
+      "id": "danghu-diyi-qiao",
+      "name": "当湖第一桥",
+      "aliases": ["迎恩桥"],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": true,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 1984,
+        "batch": null,
+        "note": "1984年1月23日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "清咸丰九年（1859）重建",
+        "dynasty": "清",
+        "year": 1859,
+        "sortYear": 1859,
+        "note": "原名迎恩桥，始建年代不详；咸丰九年重建后改今名。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "市河社区",
+        "address": "解放西路西端、安吉弄北口，南北跨市河（嘉兴塘）",
+        "waterway": "市河（嘉兴塘）",
+        "waterSystem": "danghu",
+        "lat": 30.70275,
+        "lng": 121.00711,
+        "precision": "exact",
+        "note": "坐标据公开桥考：东经121°0′25.6″，北纬30°42′09.9″。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 3,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["三孔石拱", "南北跨市河", "1999年重修"],
+        "note": "尺寸未载于所用资料。"
+      },
+      "summary": "旧名迎恩桥，平湖老城西门的“第一桥”。清咸丰九年重建后改今名；三孔石拱跨市河，是旧时水路入城最醒目的门户之一。",
+      "history": [
+        "当湖第一桥原名迎恩桥，始建年代不详。清咸丰九年（1859）重建，改名“当湖第一桥”。",
+        "桥为三孔石拱，南北跨市河（嘉兴塘），桥南堍通安吉弄北口，西北邻当湖老宅。",
+        "1984年1月公布为平湖市文物保护单位；1999年重修。地方文献称其为市区保存最完好的古桥之一，俗呼“三环洞桥”。"
+      ],
+      "quotes": [
+        {
+          "text": "咸丰己未重建，改名当湖第一桥。",
+          "source": "光绪《平湖县志》（转引自地方文史）",
+          "sourceId": "ph-old-bridges"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“第一桥”不是长度第一，而是旧时出城西水路时最先遇见、也最显眼的一座桥。",
+        "三孔石拱在平湖老城被俗称为“三环洞桥”，桥洞的环与水中倒影合成完整的圆。"
+      ],
+      "tags": ["市级文保", "三孔", "石拱桥", "当湖"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-old-bridges", "ph-wanan"]
+    },
+    {
+      "id": "dingdian-qiao",
+      "name": "丁店桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2015,
+        "batch": "第八批",
+        "note": "2015年1月13日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "明隆庆二年（1568）",
+        "dynasty": "明",
+        "year": 1568,
+        "sortYear": 1568,
+        "note": "年代据平湖市文物保护单位名录。"
+      },
+      "location": {
+        "town": "曹桥街道",
+        "village": "孔家堰村",
+        "address": "曹桥街道孔家堰村丁店自然村",
+        "waterway": "曹桥乡野河港",
+        "waterSystem": "caoqiao",
+        "lat": 30.659,
+        "lng": 120.982,
+        "precision": "approximate",
+        "note": "按孔家堰村与曹桥街道方位推算。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": null,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["平湖现存年代最早的石梁桥（地方报道）"],
+        "note": "具体孔数与尺寸未在所用资料中展开。"
+      },
+      "summary": "明隆庆二年（1568）建，是平湖现存有明确纪年的早期石梁桥。它没有拱桥的弧线，只有几条石板与桥墩，却把“桥”的最朴素形态留到了今天。",
+      "history": [
+        "丁店桥位于曹桥街道孔家堰村丁店自然村，明隆庆二年（1568）建。",
+        "2015年1月13日公布为平湖市文物保护单位。",
+        "平湖市桥文化记忆馆展陈及地方报道称，丁店桥是平湖现存年代最早的石梁桥。"
+      ],
+      "quotes": [
+        {
+          "text": "曹桥拥有平湖现存年代最早的石梁桥——丁店桥、最早的石拱桥——沈庄桥、体量最大的石拱桥——马厩庙大桥。",
+          "source": "嘉兴日报·平湖版《平湖再添一家省级乡村博物馆》",
+          "sourceId": "ph-culture-2023"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "石梁桥像“水上石板路”：桥面直接铺石，结构逻辑与拱桥完全不同。",
+        "“最早”是根据现存实例与纪年比较得出的，不代表平湖只到明代才有桥。"
+      ],
+      "tags": ["市级文保", "石梁桥", "明代", "曹桥"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-culture-2023", "ph-huiguan"]
+    },
+    {
+      "id": "shenzhuang-qiao",
+      "name": "沈庄桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2011,
+        "batch": "第七批",
+        "note": "2011年6月3日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "清代",
+        "dynasty": "清",
+        "year": null,
+        "sortYear": 1800,
+        "note": "具体年代待考；时间线按清代中后期示意。"
+      },
+      "location": {
+        "town": "曹桥街道",
+        "village": "愚桥村",
+        "address": "曹桥街道愚桥村庵桥头自然村",
+        "waterway": "曹桥乡野河港",
+        "waterSystem": "caoqiao",
+        "lat": 30.6832,
+        "lng": 120.96,
+        "precision": "village",
+        "note": "按愚桥村位置推算。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": null,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["平湖现存年代最早的石拱桥（地方报道，口径存疑）"],
+        "note": "孔数与尺寸未在所用资料中展开。"
+      },
+      "summary": "曹桥愚桥村的一座清代石拱桥。地方报道称其为平湖“最早的石拱桥”，但城区秀源桥始建于明嘉靖，二者统计口径可能不同；本站保留原说，并标注这一矛盾。",
+      "history": [
+        "沈庄桥位于曹桥街道愚桥村庵桥头自然村，清代建。",
+        "2011年6月3日公布为平湖市文物保护单位。",
+        "地方报道称其为平湖现存最早的石拱桥。但秀源桥始建于明嘉靖三十二至三十三年（1553—1554），且同属现存石拱桥。两种说法可能分别指“原构年代”“乡村石拱”或“纪年明确”等不同口径，尚需现场与文献复核。"
+      ],
+      "quotes": [
+        {
+          "text": "曹桥拥有平湖现存年代最早的石梁桥——丁店桥、最早的石拱桥——沈庄桥、体量最大的石拱桥——马厩庙大桥。",
+          "source": "嘉兴日报·平湖版《平湖再添一家省级乡村博物馆》",
+          "sourceId": "ph-culture-2023"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "同一座桥可能同时是“最早”和“清代”：关键在比较的是现存桥体、原始创建年代，还是某一类乡村古桥。",
+        "这条数据冲突没有被抹平，而是作为“史料需要互证”的案例保留。"
+      ],
+      "tags": ["市级文保", "石拱桥", "清代", "曹桥", "数据存疑"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-culture-2023", "zjol-nanhetou"]
+    },
+    {
+      "id": "chengmei-qiao",
+      "name": "成美桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2015,
+        "batch": "第八批",
+        "note": "2015年1月13日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "清光绪二十五年（1899）",
+        "dynasty": "清",
+        "year": 1899,
+        "sortYear": 1899,
+        "note": "年代据平湖市文物保护单位名录。"
+      },
+      "location": {
+        "town": "新仓镇",
+        "village": "杨盛村",
+        "address": "新仓镇杨盛村庄圩自然村，南北跨山塘河；北岸为上海金山廊下",
+        "waterway": "山塘河",
+        "waterSystem": "shantang",
+        "lat": 30.78267,
+        "lng": 121.18569,
+        "precision": "exact",
+        "note": "坐标据公开桥考：东经121°11′8.5″，北纬30°46′57.6″。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": 9,
+        "material": "石",
+        "features": ["三孔石梁", "桥面9块长条石分三组并列", "南北各9级台阶", "跨浙沪界河"],
+        "note": "形制据平湖新仓地方文史《成美桥》。"
+      },
+      "summary": "一座跨在两省之间的桥：南岸是平湖新仓杨盛村，北岸是上海金山廊下。三孔石梁，桥面九块条石分三组铺成，南北各九级台阶。",
+      "history": [
+        "成美桥位于平湖市新仓镇杨盛村庄圩自然村，建于清光绪二十五年（1899）。",
+        "三孔石梁桥，南北跨山塘河；北为上海市廊下，南为新仓镇杨盛村。桥面由9块长条石分三组并列铺成，南北各有9级台阶。",
+        "2015年1月13日公布为平湖市文物保护单位。山塘河为浙沪界河，桥由此具有跨省交通与地界标志的双重身份。"
+      ],
+      "quotes": [
+        {
+          "text": "成美桥，位于平湖市新仓镇杨盛村庄圩自然村，建于清光绪二十五年。三孔石梁桥，南北跨于山塘河上，北为上海市廊下，南为新仓镇杨盛村。",
+          "source": "平湖新仓《古镇风貌——成美桥》",
+          "sourceId": "ph-chengmei"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "桥面9块条石、南北各9级台阶，数字“九”在地方造桥中常含长久之意。",
+        "一座桥同时属于两套地方记忆：平湖的新仓，与上海的廊下。"
+      ],
+      "tags": ["市级文保", "三孔", "石梁桥", "界河", "新仓"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-chengmei"]
+    },
+    {
+      "id": "renshou-qiao-xincang",
+      "name": "仁寿桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2004,
+        "batch": null,
+        "note": "2004年6月18日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "民国十七年（1928）",
+        "dynasty": "民国",
+        "year": 1928,
+        "sortYear": 1928,
+        "note": "年代据平湖市文物保护单位名录。"
+      },
+      "location": {
+        "town": "新仓镇",
+        "village": "杉青港村",
+        "address": "新仓镇杉青港村",
+        "waterway": "杉青港",
+        "waterSystem": "shanqing",
+        "lat": 30.716,
+        "lng": 121.19,
+        "precision": "approximate",
+        "note": "按杉青港村方位推算。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 5,
+        "lengthM": 42.8,
+        "widthM": 2.5,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["五孔联洞平板石桥", "6个桥墩", "平湖境内少见的长跨度石梁桥"],
+        "note": "长度、宽度与孔数据地方桥考，宜以现场复核为准。"
+      },
+      "summary": "五孔联洞平板石桥，全长42.8米、宽2.5米，六个桥墩撑起五孔。它不是拱桥的弧线，而是一条笔直跨过杉青港的长石路。",
+      "history": [
+        "仁寿桥位于新仓镇杉青港村，民国十七年（1928）建。",
+        "桥为联洞平板石桥，全长42.8米，宽2.5米，共有6个桥墩、5个桥洞，是平湖境内少见的长跨度石梁桥。",
+        "2004年6月18日公布为平湖市文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "仁寿桥，古建筑，中华民国十七年（1928），新仓镇杉青港村。",
+          "source": "平湖市县（市）级文物保护单位名录",
+          "sourceId": "ph-city-list"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "五孔梁桥的受力逻辑与拱桥不同：桥面连续，桥墩增多，水流的通道也随之增多。",
+        "42.8米在平湖古桥中相当罕见，长桥往往出现在河口宽、航道忙的地方。"
+      ],
+      "tags": ["市级文保", "五孔", "石梁桥", "民国", "新仓"],
+      "image": null,
+      "sources": ["ph-city-list"]
+    },
+    {
+      "id": "zhongnan-renshou-qiao",
+      "name": "钟南仁寿桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2015,
+        "batch": "第八批",
+        "note": "2015年1月13日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "清乾隆元年（1736）重建",
+        "dynasty": "清",
+        "year": 1736,
+        "sortYear": 1736,
+        "note": "始建年代无考，据铭文重建于乾隆元年。"
+      },
+      "location": {
+        "town": "钟埭街道",
+        "village": "钟南村",
+        "address": "钟埭街道钟南村11组，南北跨范家浜",
+        "waterway": "范家浜",
+        "waterSystem": "fuzhen",
+        "lat": 30.713,
+        "lng": 120.992,
+        "precision": "approximate",
+        "note": "按钟南村与钟埭街道方位推算。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 5,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["五孔石梁桥", "南北跨范家浜", "平湖现存少有的五孔石梁桥之一"],
+        "note": "形制据地方桥考；尺寸未展开。"
+      },
+      "summary": "一座五孔石梁桥，跨范家浜。始建年无考，桥铭可辨“乾隆元年重建”；在平湖现存石梁桥中，五孔形制并不多见。",
+      "history": [
+        "钟南仁寿桥位于钟埭街道钟南村（平湖智创园南侧），南北跨范家浜。",
+        "始建年代无考，据铭文可知重建于清乾隆元年（1736）。",
+        "桥为五孔石梁桥，是平湖境内现存少有的五孔石梁桥之一。2015年1月13日公布为平湖市文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "始建年代无考，据铭文可知该桥重建于清乾隆元年，是平湖境内现存少有的五孔石梁桥之一。",
+          "source": "地方桥考《钟南仁寿桥—桥行（16）》",
+          "sourceId": "ph-zhongnan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“仁寿”是江南桥名高频词，寄托“仁者寿”的地方祝愿。",
+        "桥铭是断代的关键：没有它，就只能笼统写作“清代”。"
+      ],
+      "tags": ["市级文保", "五孔", "石梁桥", "钟埭"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-zhongnan"]
+    },
+    {
+      "id": "lisheng-qiao",
+      "name": "利生桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2015,
+        "batch": "第八批",
+        "note": "2015年1月13日公布为平湖市文物保护单位。"
+      },
+      "era": {
+        "label": "清嘉庆四年（1799）重建",
+        "dynasty": "清",
+        "year": 1799,
+        "sortYear": 1799,
+        "note": "现存桥为嘉庆己未年重建。"
+      },
+      "location": {
+        "town": "钟埭街道",
+        "village": "福臻村",
+        "address": "钟埭街道福臻村2组，东西跨东寺港",
+        "waterway": "东寺港",
+        "waterSystem": "fuzhen",
+        "lat": 30.728,
+        "lng": 120.99,
+        "precision": "approximate",
+        "note": "按福臻村与钟埭街道方位推算。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 22,
+        "widthM": null,
+        "riseM": 4.71,
+        "middleSpanM": 7.1,
+        "steps": null,
+        "material": "石",
+        "features": ["单孔石拱", "纵联分节并列砌置拱券", "东西跨东寺港", "福臻寺遗迹"],
+        "note": "尺寸据平湖经开地方文史。"
+      },
+      "summary": "一座与福臻寺有关的单孔石拱桥。嘉庆四年重建，全长22米，拱高4.71米、矢跨7.1米；桥下东寺港，桥上是旧时香客与村人的路。",
+      "history": [
+        "利生桥位于钟埭街道福臻村2组，东西跨东寺港，为单孔石拱桥。",
+        "桥全长22米，拱高4.71米，矢跨7.1米；拱券为纵联分节并列砌置。",
+        "现存桥为清嘉庆己未年（1799）重建。它也是福臻寺留下的遗迹之一。2015年1月13日公布为平湖市文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "利生桥为单孔石拱桥，东西跨于东寺港上，全长22米，拱高4.71米，矢跨7.1米，拱券为纵联分节并列砌置。",
+          "source": "平湖经开《福臻寺的遗迹：利生桥》",
+          "sourceId": "ph-lisheng"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "矢跨比是拱桥形态的重要指标：矢高4.71米、跨7.1米，桥拱相对高挑。",
+        "寺、桥、港常常成组出现：进香的水路，也是村庄的日常交通线。"
+      ],
+      "tags": ["市级文保", "单孔", "石拱桥", "钟埭"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-lisheng"]
+    },
+    {
+      "id": "qingxi-qiao",
+      "name": "清溪桥",
+      "aliases": [],
+      "group": null,
+      "status": "rebuilt",
+      "statusLabel": "1956年原址重建",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 2004,
+        "batch": null,
+        "note": "2004年6月18日公布为平湖市文物保护单位，类别为近现代重要史迹及代表性建筑。"
+      },
+      "era": {
+        "label": "1956年重建",
+        "dynasty": "近现代",
+        "year": 1956,
+        "sortYear": 1956,
+        "note": "以河得名，现存桥体为1956年用旧桥构件在原址重建。"
+      },
+      "location": {
+        "town": "林埭镇",
+        "village": "共和村",
+        "address": "林埭镇共和村与陈匠村交界，东西跨清溪（今独山塘）",
+        "waterway": "清溪（独山塘）",
+        "waterSystem": "dushan",
+        "lat": 30.655,
+        "lng": 121.094,
+        "precision": "town",
+        "note": "按共和村与独山塘方位推算。"
+      },
+      "architecture": {
+        "type": "石桥",
+        "arches": null,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["1956年收集旧构件原址重建", "东西横跨独山塘"],
+        "note": "具体桥型与尺寸待现场复核。"
+      },
+      "summary": "它不是“原封未动”的古桥，而是一座由旧构件重生的桥：1956年，当地人把散落各处的桥梁构件收集起来，在原址重新组桥。",
+      "history": [
+        "清溪桥以河得名，位于林埭镇共和村与陈匠村交界处，东西横跨清溪（今名独山塘），距镇政府东北约1.8千米，历来是林家埭周边村落通往新仓、周家圩、虎啸桥等地的主要通道。",
+        "1956年，当地村民将原来散落各处的桥梁构件收集起来，在原址重建。",
+        "2004年6月18日公布为平湖市文物保护单位，归入近现代重要史迹及代表性建筑。"
+      ],
+      "quotes": [
+        {
+          "text": "1956年，当地村民将原来散落各处的桥梁构件收集起来，在原址重建。",
+          "source": "地方文史《清溪桥｜沈氏家族的发祥地》",
+          "sourceId": "ph-qingxi"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“重建”不必然削弱价值：旧构件原位重组，也是一种民间保护智慧。",
+        "清溪桥的文物类别不是“古建筑”，而是“近现代重要史迹及代表性建筑”，这提醒我们保护级别与年代分类并不重合。"
+      ],
+      "tags": ["市级文保", "近现代", "重建", "林埭", "旧构件"],
+      "image": null,
+      "sources": ["ph-city-list", "ph-qingxi"]
+    },
+    {
+      "id": "tuze-qiao",
+      "name": "图泽桥",
+      "aliases": [],
+      "group": null,
+      "status": "extant",
+      "statusLabel": "现存",
+      "featured": false,
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "未列入本次核对的两级文保名录，仍作为古桥资料收录。"
+      },
+      "era": {
+        "label": "明天启年间（1621—1627）已有记载",
+        "dynasty": "明",
+        "year": null,
+        "sortYear": 1624,
+        "note": "明天启《平湖县志》已载；现存桥体年代待考。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "通界村",
+        "address": "当湖街道通界村图泽自然镇",
+        "waterway": "图泽港",
+        "waterSystem": "danghu",
+        "lat": 30.65917,
+        "lng": 121.02979,
+        "precision": "village",
+        "note": "按图泽自然镇位置推算。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 1,
+        "lengthM": 13,
+        "widthM": 1.5,
+        "riseM": null,
+        "steps": 12,
+        "material": "石",
+        "features": ["单孔梁式石桥", "桥面三块长条石并铺", "两边阶石各12级", "桥额有“图泽桥”铭文"],
+        "note": "尺寸据中国桥梁网民间桥考；建议现场复核。"
+      },
+      "summary": "一座在明天启《平湖县志》里就已出现的窄桥。桥面仅1.5米宽，由三块长条石并铺，两边各12级阶石；它把“地方志记载”与“现存实物”接在一起。",
+      "history": [
+        "图泽桥位于当湖街道通界村图泽自然镇，系单孔梁式石桥。",
+        "桥全长13米，桥面由三块长条石并铺，宽1.5米，两边阶石各12级。桥额有“图泽桥”铭文。",
+        "明天启《平湖县志》已有记载，是平湖地方志中出现较早的桥名之一；现存桥体的具体年代仍需现场复核。"
+      ],
+      "quotes": [
+        {
+          "text": "图泽桥在明天启《平湖县志》已有记载，为本邑较早古桥之一。",
+          "source": "中国桥梁网《平湖市曹桥街道图泽桥》",
+          "sourceId": "china-qiao-tuze"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "1.5米宽的桥面，两个人相向而行都要侧身——古代乡村桥的尺度很具体。",
+        "方志有名字，不等于桥体还是明代原物；文献年代与建筑年代必须分开记录。"
+      ],
+      "tags": ["未定级", "单孔", "石梁桥", "明代记载", "当湖"],
+      "image": null,
+      "sources": ["china-qiao-tuze", "gazetteer-counts"]
+    },
+    {
+      "id": "lvgong-qiao",
+      "name": "吕公桥",
+      "aliases": [],
+      "group": null,
+      "status": "rebuilt",
+      "statusLabel": "2003年改建为公路桥",
+      "featured": true,
+      "mapVisible": true,
+      "protection": {
+        "level": "已改建（原桥不存）",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "原三孔石拱桥渐圮，2003年重建为公路桥，桥名延续。"
+      },
+      "era": {
+        "label": "清康熙三十二年（1693）始建",
+        "dynasty": "清",
+        "year": 1693,
+        "sortYear": 1693,
+        "note": "知县吕犹龙募建；现存为2003年重建的公路桥。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "东湖社区",
+        "address": "平湖市东湖北部，今吕公路跨东湖",
+        "waterway": "东湖",
+        "waterSystem": "donghu",
+        "lat": 30.70699,
+        "lng": 121.03582,
+        "precision": "approximate",
+        "note": "按吕公桥/吕公路位置推算。"
+      },
+      "architecture": {
+        "type": "公路桥（原为三孔石拱桥）",
+        "arches": 3,
+        "lengthM": 38,
+        "widthM": 2.2,
+        "riseM": 9.2,
+        "middleSpanM": 8.5,
+        "sideSpanM": 5,
+        "steps": 35,
+        "material": "原为石；今为现代桥",
+        "features": ["原三孔石拱", "桥顶宽2.2米", "两边石阶各35级", "2003年重建为公路桥"],
+        "note": "尺寸为原桥数据；今桥已不是石拱桥。"
+      },
+      "summary": "康熙三十二年知县吕犹龙募建，百姓感其德而称“吕公桥”。原是三孔石拱，长38米、顶高9.2米，被称为“县东湖的关锁”；2003年改建为公路桥，桥名仍在，形制已换。",
+      "history": [
+        "清康熙三十二年（1693），平湖知县吕犹龙募建此桥，百姓感其恩，称之为“吕公桥”。乾隆《平湖县志》有载。",
+        "原桥为三孔石拱，长38米，桥顶宽2.2米，顶高9.2米，中孔宽8.5米，两边孔各5米，两边石阶各35级。",
+        "后因年久失修逐渐倾圮，屡经修建。2003年重建为公路桥，东连洁芳桥，合称吕公路。今天已看不到原石拱桥体，但“吕公”之名仍是东湖的重要地名记忆。"
+      ],
+      "quotes": [
+        {
+          "text": "康熙三十二年，知县吕犹龙募建。",
+          "source": "乾隆《平湖县志》（转引自陆起荣《吕公桥略说》）",
+          "sourceId": "ph-lvgong"
+        },
+        {
+          "text": "三洞环桥号吕公，口碑藉藉满湖东。倡捐莫道无人继，郜令王侯并有功。",
+          "source": "清·张云锦《当湖百咏》（转引自《吕公桥略说》）",
+          "sourceId": "ph-lvgong"
+        }
+      ],
+      "couplets": [],
+      "poems": [
+        {
+          "title": "当湖百咏·吕公桥",
+          "author": "清·张云锦",
+          "lines": ["三洞环桥号吕公，", "口碑藉藉满湖东。", "倡捐莫道无人继，", "郜令王侯并有功。"],
+          "sourceId": "ph-lvgong",
+          "note": "诗写吕公桥三孔如环，也提醒后人：修桥是历任地方官与乡人接续的事业。"
+        }
+      ],
+      "trivia": [
+        "桥以官名：吕犹龙在任四年，政绩颇多，百姓以“吕公”称桥。",
+        "“东湖关锁”是风水与交通的双重说法：桥把东湖的水口收住，也把入城水路收束。",
+        "2003年改建后，古桥实体消失，只剩桥名、诗文与地方记忆。这类“记忆之桥”也应进入古桥图谱。"
+      ],
+      "tags": ["已改建", "三孔", "石拱桥", "东湖", "诗文"],
+      "image": null,
+      "sources": ["ph-lvgong", "ph-lvgong-dim"]
+    },
+    {
+      "id": "wanan-qiao",
+      "name": "万安桥",
+      "aliases": [],
+      "group": null,
+      "status": "uncertain",
+      "statusLabel": "文献存名·故址待考",
+      "featured": false,
+      "mapVisible": false,
+      "protection": {
+        "level": "文献存名",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "本次核对未查到现存桥体与文保名录，暂按历史桥名收录。"
+      },
+      "era": {
+        "label": "明代已为“当湖八景”之一",
+        "dynasty": "明",
+        "year": null,
+        "sortYear": 1550,
+        "note": "始建年代待考；明沈懋孝《重建万安桥碑记》已记其景。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "老城西门",
+        "address": "平湖旧城西门一带（故址待考）",
+        "waterway": "汉塘—当湖水系",
+        "waterSystem": "danghu",
+        "lat": null,
+        "lng": null,
+        "precision": "unknown",
+        "note": "故址不具备可靠坐标，不在地图上落点。"
+      },
+      "architecture": {
+        "type": "形制待考",
+        "arches": null,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["明代当湖八景之一", "与梯云、迎恩诸桥相望"],
+        "note": "现存桥体情况待考。"
+      },
+      "summary": "明人已把“万安”列为当湖八景之一。沈懋孝《重建万安桥碑记》写它绾结汉塘诸水，与梯云、迎恩诸桥相望；今天桥体下落仍需查证，先把它留在“纸上桥影”里。",
+      "history": [
+        "明沈懋孝《重建万安桥碑记》称：“汉塘之水分派鸳、马诸河，驶流东行五十余里，汇于当湖西浒……万安桥实绾结其处，与梯云、迎恩诸梁相挹。”",
+        "碑记又说：“余闻之长老，当湖盖有八景，万安其一焉，自昔称胜。”可见至迟在明代，万安桥已不只是交通设施，也是地方景观。",
+        "桥在平湖旧城西门一带，具体故址与现存情况待考。本站不将其坐标落在图上，以免把“文献位置”误当成“实测位置”。"
+      ],
+      "quotes": [
+        {
+          "text": "余闻之长老，当湖盖有八景，万安其一焉，自昔称胜。",
+          "source": "明·沈懋孝《重建万安桥碑记》（转引自地方文史）",
+          "sourceId": "ph-wanan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "一座桥能成为“景”：说明它的价值不只在交通，也在视觉与地方情感。",
+        "没有坐标的历史桥，是否还应该出现在地图上？本站选择让它暂时缺席，改用文字定位。"
+      ],
+      "tags": ["文献存名", "当湖八景", "明代", "待考"],
+      "image": null,
+      "sources": ["ph-wanan", "ph-old-bridges"]
+    },
+    {
+      "id": "tangbing-qiao",
+      "name": "糖饼桥",
+      "aliases": ["永丰桥"],
+      "group": null,
+      "status": "lost",
+      "statusLabel": "1938年筑平",
+      "featured": false,
+      "mapVisible": false,
+      "protection": {
+        "level": "已消失",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "民国二十七年（1938）筑平，桥体不存。"
+      },
+      "era": {
+        "label": "明代始建",
+        "dynasty": "明",
+        "year": null,
+        "sortYear": 1500,
+        "note": "明建，清同治九年（1870）重修，1938年筑平。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "老城",
+        "address": "平湖旧城东西大街（今解放路北侧）",
+        "waterway": "市河",
+        "waterSystem": "danghu",
+        "lat": null,
+        "lng": null,
+        "precision": "unknown",
+        "note": "桥体已不存，不在地图上落点。"
+      },
+      "architecture": {
+        "type": "原为单孔石拱桥",
+        "arches": 1,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["古名永丰桥", "同治九年重修", "1938年筑平"],
+        "note": "今不存。"
+      },
+      "summary": "古名永丰桥，原为单孔石拱，明建，清同治九年重修。1938年因筑路填河被“筑平”，桥从风景变成路面——这是平湖古桥消失的一种典型方式。",
+      "history": [
+        "糖饼桥位于平湖旧城东西大街（今解放路北侧），古名永丰桥。",
+        "原为单孔石拱桥，明代建，清同治九年（1870）重修。",
+        "民国二十七年（1938）因筑路填河而筑平，桥体不存，仅余桥名与地方记忆。"
+      ],
+      "quotes": [
+        {
+          "text": "糖饼桥。原单孔石拱桥，明建，清同治九年重修，民国二十七年筑平。古名永丰桥。",
+          "source": "平湖地方文史《平湖的桥》",
+          "sourceId": "ph-city-bridge-list"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“筑平”不是拆毁，而是把桥洞填实、桥面填平，让它变成道路的一部分。",
+        "桥名带“糖饼”，很可能与桥边早点铺、集市记忆有关，是地名最生活化的一层。"
+      ],
+      "tags": ["已消失", "单孔", "石拱桥", "明代", "1938"],
+      "image": null,
+      "sources": ["ph-city-bridge-list", "ph-old-bridges", "gazetteer-counts"]
+    },
+    {
+      "id": "hanshui-qiao",
+      "name": "汉水桥",
+      "aliases": [],
+      "group": null,
+      "status": "uncertain",
+      "statusLabel": "文献存名·故址待考",
+      "featured": false,
+      "mapVisible": false,
+      "protection": {
+        "level": "文献存名",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "本次核对未查到现存桥体与文保名录。"
+      },
+      "era": {
+        "label": "元至正年间（1341—1368）",
+        "dynasty": "元",
+        "year": null,
+        "sortYear": 1350,
+        "note": "明弘治《嘉兴府志》记其元至正间建。"
+      },
+      "location": {
+        "town": "当湖街道",
+        "village": "老城",
+        "address": "平湖旧县署前约十步（故址待考）",
+        "waterway": "市河",
+        "waterSystem": "danghu",
+        "lat": null,
+        "lng": null,
+        "precision": "unknown",
+        "note": "故址不具备可靠坐标，不在地图上落点。"
+      },
+      "architecture": {
+        "type": "形制待考",
+        "arches": null,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "steps": null,
+        "material": "石",
+        "features": ["位于旧县署前约十步", "元至正年间建"],
+        "note": "桥体与形制待考。"
+      },
+      "summary": "明弘治《嘉兴府志》只留下短短一句：“在县前一十步，元至正间建。”它把汉水桥钉在旧县署前，也把它钉在平湖城市史更早的一层。",
+      "history": [
+        "明弘治《嘉兴府志》载：“汉水桥，在县前一十步。元至正间建。”",
+        "桥在旧县署前，属于平湖早期城市核心的水路节点。具体形制、规模与毁废时间待考。",
+        "本站在地图上不为它虚构坐标，只在时间线与“纸上桥影”中保留这条记载。"
+      ],
+      "quotes": [
+        {
+          "text": "汉水桥，在县前一十步。元至正间建。",
+          "source": "明弘治《嘉兴府志》（转引自《敕修浙江通志》）",
+          "sourceId": "gazetteer-zhejiang"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“县前十步”是一种以身体尺度写城市的方法：桥与权力中心只隔十步。",
+        "元代桥名能留到明代方志里，说明方志本身就是一座“文字桥”。"
+      ],
+      "tags": ["文献存名", "元代", "待考", "县署"],
+      "image": null,
+      "sources": ["gazetteer-zhejiang", "gazetteer-counts"]
+    }
+  ]
+}
