@@ -18,16 +18,7 @@ const state = {
   activeMapId: null,
   mapPopover: null,
   trivia: [],
-  triviaIndex: 0,
-  ai: {
-    mode: 'guide',
-    bridgeId: null,
-    busy: false,
-    configured: false,
-    model: 'LOCAL DEMO',
-    messages: []
-  },
-  pendingAI: null
+  triviaIndex: 0
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -40,11 +31,10 @@ document.addEventListener('DOMContentLoaded', init);
 async function init() {
   setupHeader();
   setupGlobalEvents();
-  setupAI();
+  setupMapEvents();
   try {
     await loadData();
     renderAll();
-    initApiStatus();
     handleRoute(true);
   } catch (error) {
     console.error(error);
@@ -84,7 +74,6 @@ async function loadData() {
   state.geometry = await geoResponse.json();
   state.projection = makeProjection(state.geometry);
   state.filtered = state.bridges.slice();
-  state.ai.bridgeId = state.bridges.find((bridge) => bridge.featured)?.id || state.bridges[0]?.id;
 }
 
 function renderAll() {
@@ -96,13 +85,8 @@ function renderAll() {
   renderTimeline();
   renderWaterMap();
   renderTrivia();
-  populateAIBridges();
   renderAbout();
   setupRevealObserver();
-  if (state.pendingAI) {
-    setAIBridge(state.pendingAI);
-    state.pendingAI = null;
-  }
 }
 
 /* ---------------------------------------------------------
@@ -369,9 +353,9 @@ function renderFilters() {
   const levelSelect = $('#filter-level');
   const eraOrder = ['元', '明', '清', '民国', '近现代'];
   const eras = [...new Set(state.bridges.map(eraGroup))].sort((a, b) => {
-    const ai = eraOrder.indexOf(a);
-    const bi = eraOrder.indexOf(b);
-    return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+    const aIndex = eraOrder.indexOf(a);
+    const bIndex = eraOrder.indexOf(b);
+    return (aIndex < 0 ? 99 : aIndex) - (bIndex < 0 ? 99 : bIndex);
   });
   const types = [
     ['arch', '石拱桥'],
@@ -1120,12 +1104,6 @@ function renderDetail(bridge) {
             ${sourceLinks.map((source, i) => `<a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(source.title)}</a>`).join('')}
           </div>
         </div>
-        <div class="detail-ai-cta">
-          <p class="micro-label">ASK THE BRIDGE</p>
-          <h4>让 AI 细读<br>${escapeHtml(bridge.name)}</h4>
-          <p>以本站桥志为上下文，生成一段有出处的讲解。</p>
-          <button type="button" data-ai-bridge="${bridge.id}">开始讲解 <span>↗</span></button>
-        </div>
       </aside>
     </div>
 
@@ -1439,7 +1417,7 @@ function renderAbout() {
       <div>
         <p class="section-index">DATA / METHOD / HONESTY</p>
         <h1 tabindex="-1">这不是一张<br>桥的清单。</h1>
-        <p>它是一套可以被检查、被反驳、被继续补充的地方知识基础设施。数据从政府网站的 CMS 接口与页面出发，落到本地 JSON/CSV，再由地图、时间线、水脉谱和 AI 读取。</p>
+        <p>它是一套可以被检查、被反驳、被继续补充的地方知识基础设施。数据从政府网站的 CMS 接口与页面出发，落到本地 JSON/CSV，再由地图、时间线、水脉谱和冷知识卡片读取。</p>
       </div>
       <div class="about-stats">
         <div class="about-stat"><strong>${stats.total}</strong><span>BRIDGES / 入谱桥</span></div>
@@ -1470,7 +1448,7 @@ function renderAbout() {
         <article class="ap-step">
           <span class="ap-num">STEP 03</span>
           <h3>读取</h3>
-          <p>地图、时间线、水脉图、冷知识卡与 AI 上下文都从 JSON 生成。增删桥梁不需要改任何前端模板。</p>
+          <p>地图、时间线、水脉图与冷知识卡都从 JSON 生成。增删桥梁不需要改任何前端模板。</p>
           <code>fetch('data/bridges.json')</code>
         </article>
       </div>
@@ -1479,7 +1457,7 @@ function renderAbout() {
     <section class="about-section">
       <div class="about-section-head">
         <span class="as-index">02 / MANIFEST</span>
-        <div><h2>项目里有什么</h2><p>所有可提交、可复核的原料和中间产物都在仓库中。<code>.env</code> 与密钥不进版本库。</p></div>
+        <div><h2>项目里有什么</h2><p>所有可提交、可复核的原料和中间产物都在仓库中，网站是纯静态页面，不依赖服务器或密钥。</p></div>
       </div>
       <div class="manifest">
         <article class="manifest-block">
@@ -1498,17 +1476,15 @@ scripts/
 └─ extract_bridges.py</pre>
         </article>
         <article class="manifest-block">
-          <h3>网站与 AI</h3>
-          <p>纯 HTML/CSS/JS，无前端框架；本地 Node 服务器与 Vercel Function 共用同一套受控 AI 逻辑。</p>
+          <h3>网站文件</h3>
+          <p>纯 HTML/CSS/JS，无前端框架、无构建步骤；本地 Node 服务器只用于静态预览。</p>
           <pre class="file-tree">index.html
 assets/
 ├─ css/styles.css
 ├─ js/app.js
 └─ images/
-server.js                ← 本地开发
-api/ai.js                ← Vercel Function
-lib/ai-core.js           ← 提示词与上下文
-.env.example             ← 只填变量名</pre>
+server.js                ← 本地静态预览
+README.md</pre>
         </article>
       </div>
     </section>
@@ -1573,7 +1549,7 @@ npm start</pre>
         <article class="limit-card"><span>01 / COORDINATES</span><h3>桥点是示意，不是测绘</h3><p>除个别公开坐标外，桥点按村、镇位置推算。地图用来理解分布关系，不能用于导航、考古定位或文物保护范围判断。</p></article>
         <article class="limit-card"><span>02 / CHRONOLOGY</span><h3>“年代”不等于“现存桥体”</h3><p>方志记载、始建年代、重建年代和现存构件可能相隔数百年。时间线优先使用“现存桥体的重建/始建年”，并在桥志中说明原始记载。</p></article>
         <article class="limit-card"><span>03 / CONFLICT</span><h3>“最早”需要统计口径</h3><p>沈庄桥被地方报道称为“平湖最早石拱桥”，但秀源桥始建于明嘉靖。本站保留这条矛盾，不替它选择一个漂亮答案。</p></article>
-        <article class="limit-card"><span>04 / AI</span><h3>AI 是讲解员，不是史料</h3><p>AI 只接收本站上下文，但生成仍可能出错。回答下方给出资料来源；涉及年代、尺寸、桥联时请回到桥志原文。</p></article>
+        <article class="limit-card"><span>04 / SOURCES</span><h3>来源也会失效</h3><p>地方政府页面、地方报刊和微信公众号文章可能迁移或限制访问。关键引文已保存在桥志中，来源链接仅作为进一步核对的入口。</p></article>
       </div>
     </section>
 
@@ -1595,7 +1571,7 @@ npm start</pre>
         <li><div><strong>在桥谱里筛选“省级 + 石拱”</strong><p>解释为什么地图上有些桥是聚合圆：南河头五桥距离太近。</p></div></li>
         <li><div><strong>打开马厩庙大桥</strong><p>从立面图、尺寸、四副桥联讲到糯米汁与铁构件。</p></div></li>
         <li><div><strong>把沈庄桥的“最早”矛盾讲出来</strong><p>展示本站如何保留冲突，而不是删掉一条。</p></div></li>
-        <li><div><strong>问 AI，再核对引文</strong><p>让 AI 讲一座桥，然后点开来源，展示“生成”与“史料”的边界。</p></div></li>
+        <li><div><strong>抽一张冷知识，再回到桥志</strong><p>从卡片进入对应桥梁，打开来源，展示“叙事”与“史料”的边界。</p></div></li>
       </ol>
     </section>
 
@@ -1604,386 +1580,6 @@ npm start</pre>
       <a class="button button-light" href="#atlas">回到桥谱 <span>↗</span></a>
     </div>
   `;
-}
-
-/* ---------------------------------------------------------
-   AI
-   --------------------------------------------------------- */
-
-function setupAI() {
-  $('#ai-form')?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    runAI();
-  });
-  $('#ai-bridge-select')?.addEventListener('change', (event) => {
-    state.ai.bridgeId = event.target.value;
-    renderAISuggestions();
-  });
-  $$('.mode-switch [data-mode]').forEach((button) => {
-    button.addEventListener('click', () => setAIMode(button.dataset.mode));
-  });
-  setupMapEvents();
-  document.addEventListener('click', (event) => {
-    const bridgeButton = event.target.closest('[data-ai-bridge]');
-    if (bridgeButton) {
-      jumpToAI(bridgeButton.dataset.aiBridge);
-      return;
-    }
-    const jump = event.target.closest('[data-ai-jump]');
-    if (jump) {
-      event.preventDefault();
-      const random = state.bridges[Math.floor(Math.random() * state.bridges.length)];
-      jumpToAI(random?.id || null);
-    }
-  });
-}
-
-function populateAIBridges() {
-  const select = $('#ai-bridge-select');
-  if (!select) return;
-  select.innerHTML = state.bridges.map((bridge) => (
-    `<option value="${bridge.id}">${escapeHtml(bridge.name)} · ${escapeHtml(bridge.era?.dynasty || '')}</option>`
-  )).join('');
-  if (state.ai.bridgeId) select.value = state.ai.bridgeId;
-  state.ai.bridgeId = select.value;
-  renderAISuggestions();
-}
-
-function setAIBridge(id) {
-  if (!state.bridgeById.has(id)) return;
-  state.ai.bridgeId = id;
-  const select = $('#ai-bridge-select');
-  if (select) select.value = id;
-  renderAISuggestions();
-  const label = state.bridgeById.get(id);
-  if (label) showToast(`已选择：${label.name}`);
-}
-
-function setAIMode(mode) {
-  state.ai.mode = mode === 'qa' ? 'qa' : 'guide';
-  $$('.mode-switch [data-mode]').forEach((button) => {
-    const active = button.dataset.mode === state.ai.mode;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-selected', String(active));
-  });
-  const input = $('#ai-question');
-  if (input) {
-    input.placeholder = state.ai.mode === 'guide'
-      ? '想重点听什么？可留空，直接生成讲解'
-      : '例如：马厩庙大桥的桥联写了什么？';
-  }
-  renderAISuggestions();
-}
-
-function renderAISuggestions() {
-  const wrap = $('#ai-suggestions');
-  if (!wrap) return;
-  const bridge = state.bridgeById.get(state.ai.bridgeId);
-  const suggestions = state.ai.mode === 'guide'
-    ? [
-        '从形制与尺寸讲起',
-        '把桥联读给我听',
-        '它和这条水脉有什么关系'
-      ]
-    : [
-        `${bridge?.name || '这座桥'}是哪年建的？`,
-        '南河头有哪几座古桥？',
-        '平湖哪座桥的楹联最多？'
-      ];
-  wrap.innerHTML = suggestions.map((text) => `<button type="button" class="suggestion">${escapeHtml(text)}</button>`).join('');
-  wrap.querySelectorAll('.suggestion').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (state.ai.mode === 'guide') {
-        runAI(button.textContent);
-      } else {
-        const input = $('#ai-question');
-        input.value = button.textContent;
-        runAI();
-      }
-    });
-  });
-}
-
-function jumpToAI(id) {
-  if (id) state.pendingAI = id;
-  if (window.location.hash === '#ai') {
-    if (id) setAIBridge(id);
-    $('#ai')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    return;
-  }
-  window.location.hash = '#ai';
-  window.setTimeout(() => {
-    if (id) setAIBridge(id);
-    $('#ai')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    $('#ai-question')?.focus({ preventScroll: true });
-  }, 80);
-}
-
-async function runAI(presetQuestion = '') {
-  if (state.ai.busy) return;
-  const bridge = state.bridgeById.get(state.ai.bridgeId) || state.bridges[0];
-  if (!bridge) return;
-  const input = $('#ai-question');
-  const question = (presetQuestion || input?.value || '').trim();
-  if (state.ai.mode === 'qa' && !question) {
-    showToast('请先输入一个问题。');
-    input?.focus();
-    return;
-  }
-  state.ai.busy = true;
-  const submit = $('#ai-submit');
-  if (submit) submit.disabled = true;
-  if (input) input.value = '';
-  const userText = state.ai.mode === 'guide'
-    ? (question ? `请讲解「${bridge.name}」，重点：${question}` : `请讲解「${bridge.name}」。`)
-    : question;
-  appendMessage('user', escapeHtml(userText), '你');
-  const loading = appendLoading();
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 65000);
-  try {
-    const response = await fetch('api/ai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        mode: state.ai.mode,
-        bridgeId: bridge.id,
-        question
-      }),
-      signal: controller.signal
-    });
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(payload.message || `AI 服务返回 ${response.status}`);
-    }
-    loading.remove();
-    const text = payload.text || '我没有得到可用的回答。';
-    const demo = Boolean(payload.demo);
-    if (demo) {
-      state.ai.model = 'LOCAL DEMO';
-      setApiStatus('demo');
-    }
-    const citations = payload.citations || [];
-    const message = appendMessage('assistant', '', demo ? '本地演示' : (payload.model || state.ai.model), 'bridge');
-    typeInto(message.querySelector('.message-body'), text, () => {
-      if (citations.length) {
-        const cite = document.createElement('div');
-        cite.className = 'message-citations';
-        cite.innerHTML = `参考：${citations.map((item) => item.url
-          ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
-          : escapeHtml(item.title)).join(' · ')}`;
-        message.appendChild(cite);
-      }
-      updateAICitations(citations);
-    });
-  } catch (error) {
-    loading.remove();
-    const message = appendMessage('assistant', '', '本地演示', 'bridge');
-    const fallback = state.ai.mode === 'guide' ? localGuide(bridge) : localAnswer(question, bridge);
-    typeInto(message.querySelector('.message-body'), fallback, () => {
-      const note = document.createElement('p');
-      note.className = 'message-error';
-      note.textContent = error.name === 'AbortError'
-        ? '（AI 服务超时，以上为本站数据的本地备用讲解。）'
-        : `（AI 服务暂不可用，以上为本站数据的本地备用内容。）`;
-      message.appendChild(note);
-    });
-    setApiStatus('demo');
-  } finally {
-    window.clearTimeout(timeout);
-    state.ai.busy = false;
-    if (submit) submit.disabled = false;
-  }
-}
-
-function appendMessage(role, html, meta, kind = '') {
-  const log = $('#console-messages');
-  if (!log) return document.createElement('div');
-  const item = document.createElement('div');
-  item.className = `message ${role} ${kind}`;
-  item.innerHTML = `<div class="message-meta"><span>${escapeHtml(meta || '')}</span><span>${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span></div><div class="message-body">${html}</div>`;
-  log.appendChild(item);
-  log.scrollTop = log.scrollHeight;
-  return item;
-}
-
-function appendLoading() {
-  const log = $('#console-messages');
-  const item = document.createElement('div');
-  item.className = 'message assistant loading';
-  item.innerHTML = `<div class="message-meta"><span>桥见 AI</span><span>检索桥志中</span></div><div class="message-body"><span class="loading-dots"><i></i><i></i><i></i></span><span>正在从本地桥志组织回答…</span></div>`;
-  log.appendChild(item);
-  log.scrollTop = log.scrollHeight;
-  return item;
-}
-
-function typeInto(element, text, done) {
-  const finalHtml = renderAIText(text);
-  if (reducedMotion) {
-    element.innerHTML = finalHtml;
-    done?.();
-    return;
-  }
-  const plain = text.replace(/[*#`]/g, '');
-  let index = 0;
-  const step = Math.max(2, Math.ceil(plain.length / 140));
-  const interval = window.setInterval(() => {
-    index = Math.min(plain.length, index + step);
-    element.textContent = plain.slice(0, index) + (index < plain.length ? '▌' : '');
-    const log = $('#console-messages');
-    if (log) log.scrollTop = log.scrollHeight;
-    if (index >= plain.length) {
-      window.clearInterval(interval);
-      element.innerHTML = finalHtml;
-      done?.();
-      const logEnd = $('#console-messages');
-      if (logEnd) logEnd.scrollTop = logEnd.scrollHeight;
-    }
-  }, 14);
-}
-
-function renderAIText(text) {
-  const escaped = escapeHtml(text.trim());
-  const inline = (value) => value
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
-  const lines = escaped.split(/\n/);
-  let html = '';
-  let inList = false;
-  lines.forEach((rawLine) => {
-    const line = rawLine.replace(/^#{1,4}\s*/, '').trim();
-    if (!line) {
-      if (inList) {
-        html += '</ul>';
-        inList = false;
-      }
-      return;
-    }
-    const bullet = line.match(/^[-•]\s+(.+)$/);
-    const numbered = line.match(/^\d+[.、]\s*(.+)$/);
-    if (bullet || numbered) {
-      if (!inList) {
-        html += '<ul>';
-        inList = true;
-      }
-      html += `<li>${inline((bullet || numbered)[1])}</li>`;
-      return;
-    }
-    if (inList) {
-      html += '</ul>';
-      inList = false;
-    }
-    html += `<p>${inline(line)}</p>`;
-  });
-  if (inList) html += '</ul>';
-  return html;
-}
-
-function updateAICitations(citations) {
-  const wrap = $('#ai-citations');
-  if (!wrap) return;
-  wrap.textContent = citations?.length ? `参考 ${citations.length} 条来源` : '';
-}
-
-function localGuide(bridge) {
-  const a = bridge.architecture || {};
-  const parts = [
-    `${bridge.name}，${bridge.era?.label || '年代待考'}，在${bridge.location?.town || '平湖'}${bridge.location?.village || ''}，跨${bridge.location?.waterway || '一条水'}。`,
-    a.arches ? `它是一座${a.arches}孔${a.type || '石桥'}${a.lengthM ? `，全长${a.lengthM}米` : ''}${a.widthM ? `，桥宽${a.widthM}米` : ''}。` : '',
-    bridge.history?.[0] || '',
-    bridge.couplets?.length ? `桥上有${bridge.couplets.length}副桥联。${bridge.couplets[0].text}。` : (bridge.quotes?.[0]?.text || ''),
-    '这段讲解由本站桥志数据即时组织；若要引用，请回到桥志中的来源与原文。'
-  ];
-  return parts.filter(Boolean).join('\n\n');
-}
-
-function localAnswer(question, bridge) {
-  const compact = String(question || '').replace(/[？?，,。.\s]/g, '');
-  const named = state.bridges.find((item) => (
-    compact.includes(item.name) || (item.aliases || []).some((alias) => compact.includes(alias))
-  ));
-  const target = named || bridge;
-  const history = (target.history || []).join('');
-  const sentences = history.split('。').filter(Boolean);
-  const pick = (words) => sentences.find((sentence) => words.some((word) => sentence.includes(word)));
-  const note = '\n\n（本地演示：未连接大模型，以上由桥志数据直接组织。）';
-
-  if (/南河头/.test(compact) && /(哪|几|哪些)/.test(compact)) {
-    const group = state.bridges.filter((item) => item.group === '南河头古桥群');
-    return `${group.map((item) => item.name).join('、')}，共 ${group.length} 座。${group.map((item) => `${item.name}${item.architecture?.arches ? `为${item.architecture.arches}孔` : ''}${item.architecture?.type || ''}`).join('；')}。${note}`;
-  }
-  if (/楹联|桥联|对联/.test(compact) && !named) {
-    const withCouplets = state.bridges.filter((item) => (item.couplets || []).length);
-    if (withCouplets.length) {
-      return `本站明确收录桥联最多的是马厩庙大桥，共4副；${withCouplets.map((item) => `${item.name}${item.couplets.length}副`).join('、')}。${note}`;
-    }
-  }
-  if (/题记|铭文|刻着|刻了/.test(compact)) {
-    const sentence = pick(['题记', '刻']);
-    if (sentence) return `${target.name}：${sentence}。${target.quotes?.[0]?.text ? `\n\n另见桥志原文：“${target.quotes[0].text}”` : ''}${note}`;
-  }
-  if (/楹联|桥联|对联/.test(compact)) {
-    if ((target.couplets || []).length) {
-      return `${target.name}现存${target.couplets.length}副桥联：\n\n${target.couplets.map((item) => `【${item.side}】${item.text}`).join('\n')}${note}`;
-    }
-    return `${target.name}的桥联资料：${target.coupletNote || '本站桥志未载完整联文。'}${note}`;
-  }
-  if (/哪年|年代|何时|建于|始建|重建|修缮/.test(compact)) {
-    return `${target.name}：${target.era?.label || '年代待考'}。${target.era?.note || ''}${note}`;
-  }
-  if (/几孔|孔数|桥型|什么桥|拱桥|梁桥/.test(compact)) {
-    const a = target.architecture || {};
-    return `${target.name}为${a.arches ? `${a.arches}孔` : ''}${a.type || '形制待考'}${a.lengthM ? `，全长${a.lengthM}米` : ''}${a.widthM ? `，桥宽${a.widthM}米` : ''}。${a.note || ''}${note}`;
-  }
-  if (/在哪|哪里|位置|地址/.test(compact)) {
-    return `${target.name}位于${target.location?.address || `${target.location?.town || ''}${target.location?.village || ''}`}。${target.location?.note || ''}${note}`;
-  }
-  if (/多长|多宽|多高|尺寸|全长|桥宽|矢高/.test(compact)) {
-    const a = target.architecture || {};
-    return `${target.name}：${a.lengthM ? `全长${a.lengthM}米，` : ''}${a.widthM ? `宽${a.widthM}米，` : ''}${a.riseM ? `矢高${a.riseM}米，` : ''}${a.middleSpanM ? `中孔跨${a.middleSpanM}米。` : ''}${a.note || ''}${note}`;
-  }
-
-  const tokens = [...new Set(compact.split('').filter((char) => /[\u4e00-\u9fa5]/.test(char)))];
-  const ranked = state.bridges.map((item) => {
-    const haystack = item.searchText + (item.history || []).join('') + (item.quotes || []).map((quote) => quote.text).join('');
-    const score = tokens.reduce((sum, char) => sum + (haystack.includes(char) ? 1 : 0), 0);
-    return { item, score };
-  }).sort((a, b) => b.score - a.score);
-  const best = ranked[0]?.score > 0 ? ranked.slice(0, 3).map((entry) => entry.item) : [bridge];
-  if (best.length === 1) {
-    return `${best[0].summary}\n\n${best[0].quotes?.[0]?.text || ''}${note}`;
-  }
-  return best.map((item) => `${item.name}：${item.summary}`).join('\n\n') + note;
-}
-
-async function initApiStatus() {
-  try {
-    const response = await fetch('api/ai', { headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error('no endpoint');
-    const payload = await response.json();
-    state.ai.configured = Boolean(payload.configured);
-    state.ai.model = payload.model || (payload.configured ? 'LLM READY' : 'LOCAL DEMO');
-    setApiStatus(payload.configured ? 'ready' : 'demo', payload);
-  } catch {
-    state.ai.configured = false;
-    state.ai.model = 'LOCAL DEMO';
-    setApiStatus('demo');
-  }
-}
-
-function setApiStatus(mode, payload = {}) {
-  const wrap = $('#api-status');
-  const model = $('#console-model');
-  if (!wrap) return;
-  wrap.classList.toggle('is-ready', mode === 'ready');
-  wrap.classList.toggle('is-demo', mode === 'demo');
-  wrap.querySelector('span:last-child').textContent = mode === 'ready'
-    ? `API 已配置 · ${payload.model || state.ai.model}`
-    : '未配置密钥 · 本地演示模式';
-  if (model) {
-    model.textContent = mode === 'ready' ? (payload.model || 'LLM CONFIGURED') : 'LOCAL DEMO';
-    model.classList.toggle('is-live', mode === 'ready');
-  }
 }
 
 /* ---------------------------------------------------------

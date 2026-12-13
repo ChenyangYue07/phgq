@@ -1,12 +1,7 @@
-.env
-.env.*
-!.env.example
 node_modules/
-.npm-cache/
-.chrome-profile/
 .tools/
+.deploy/
 .tmp-*
-.vercel/
 .DS_Store
 Thumbs.db
 *.log

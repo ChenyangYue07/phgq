@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#182725">
-  <meta name="description" content="桥见平湖：以地图、时间线、水脉谱与 AI 讲解员，重访嘉兴平湖的古桥、河道与地方记忆。">
+  <meta name="description" content="桥见平湖：以地图、时间线、水脉谱与冷知识，重访嘉兴平湖的古桥、河道与地方记忆。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="桥见平湖 · 数字古桥志">
   <meta property="og:description" content="一座桥，一页水域的地方志。21 座平湖古桥、8 条水脉、桥联与方志，在数字地图上重新相遇。">
@@ -35,7 +35,6 @@
       <a href="#timeline">桥的年轮</a>
       <a href="#waterways">水脉谱</a>
       <a href="#trivia">冷知识</a>
-      <a href="#ai">问桥 AI</a>
       <a href="#method">数据方法</a>
     </nav>
     <div class="header-tools">
@@ -52,7 +51,6 @@
     <a href="#timeline">桥的年轮</a>
     <a href="#waterways">水脉谱</a>
     <a href="#trivia">冷知识</a>
-    <a href="#ai">问桥 AI</a>
     <a href="#method">数据方法</a>
   </nav>
 
@@ -118,10 +116,10 @@
                 展开桥图
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
               </a>
-              <button class="button button-ghost" type="button" data-ai-jump>
-                让 AI 讲一座桥
+              <a class="button button-ghost" href="#trivia">
+                翻一张冷知识
                 <span class="button-dot"></span>
-              </button>
+              </a>
             </div>
             <p class="hero-note">收录 21 座有文献线索的古桥 · 8 条水脉 · 4 副桥联 · 44 则冷知识</p>
           </div>
@@ -299,74 +297,10 @@
         <div class="trivia-progress"><span id="trivia-progress-bar"></span></div>
       </section>
 
-      <section class="section ai-section" id="ai" aria-labelledby="ai-title">
-        <div class="ai-backdrop" aria-hidden="true">
-          <span>ASK</span><span>THE</span><span>BRIDGE</span>
-        </div>
-        <div class="ai-layout">
-          <div class="ai-copy">
-            <p class="section-index">05 / ASK THE BRIDGE</p>
-            <h2 id="ai-title">问桥</h2>
-            <p class="ai-lede">选一座桥，让 AI 把它讲成一段可听的地方志；或者直接提问——它只依据本站桥志回答，不替历史编故事。</p>
-            <ol class="ai-steps">
-              <li><span>01</span><div><strong>选桥</strong><p>从 21 座桥里挑一座，或让系统随机。</p></div></li>
-              <li><span>02</span><div><strong>提问 / 讲解</strong><p>要一段导览，也可以问“哪年重建、几孔、桥联写了什么”。</p></div></li>
-              <li><span>03</span><div><strong>核对引文</strong><p>回答下方附资料来源；重要事实请回到桥志原文。</p></div></li>
-            </ol>
-            <div class="api-status" id="api-status">
-              <span class="status-dot"></span>
-              <span>正在检查 AI 服务…</span>
-            </div>
-            <p class="ai-security">密钥只保存在服务器环境变量中，浏览器不会收到 API Key。若未配置，将进入“本地演示”模式。</p>
-          </div>
-
-          <div class="ai-console reveal" id="ai-console">
-            <div class="console-bar">
-              <div class="console-title">
-                <span class="console-glyph">桥</span>
-                <div><strong>桥见 AI 讲解员</strong><small>基于本站桥志 · 受控生成</small></div>
-              </div>
-              <span class="console-model" id="console-model">READY</span>
-            </div>
-            <div class="console-controls">
-              <label class="select-label">
-                <span>选择一座桥</span>
-                <select id="ai-bridge-select" aria-label="选择要讲解的古桥"></select>
-              </label>
-              <div class="mode-switch" role="tablist" aria-label="AI 模式">
-                <button type="button" role="tab" aria-selected="true" class="is-active" data-mode="guide">AI 讲解</button>
-                <button type="button" role="tab" aria-selected="false" data-mode="qa">知识问答</button>
-              </div>
-            </div>
-            <div class="console-messages" id="console-messages" aria-live="polite" aria-relevant="additions">
-              <div class="message assistant">
-                <div class="message-meta"><span>桥见 AI</span><span>开场</span></div>
-                <div class="message-body">
-                  <p>你好。这里的水路比公路更早。选一座桥，我可以从形制、年代、桥联或它所在的水脉讲起；也可以直接问我一个关于平湖古桥的问题。</p>
-                </div>
-              </div>
-            </div>
-            <div class="suggestions" id="ai-suggestions"></div>
-            <form class="console-input" id="ai-form">
-              <label class="sr-only" for="ai-question">向 AI 提问</label>
-              <input id="ai-question" type="text" maxlength="300" placeholder="例如：马厩庙大桥的桥联写了什么？" autocomplete="off">
-              <button type="submit" id="ai-submit">
-                <span>发问</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
-              </button>
-            </form>
-            <div class="console-foot">
-              <span>AI 可能出错 · 请以引文与来源为准</span>
-              <span id="ai-citations"></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section method-teaser" id="method" aria-labelledby="method-title">
         <div class="method-grid">
           <div>
-            <p class="section-index">06 / METHOD</p>
+            <p class="section-index">05 / METHOD</p>
             <h2 id="method-title">数据不是背景，<br>它就是叙事的一部分。</h2>
             <p>从政府网站的 CMS 接口抓到本地 JSON，再由前端读取渲染。每一座桥都有来源、坐标精度与核验状态；每一条“最早”“最大”的说法，都允许被质疑。</p>
             <a class="button button-ink" href="#about">阅读数据方法 <span>↗</span></a>
@@ -384,7 +318,7 @@
             <div class="pipeline-arrow" aria-hidden="true">↓</div>
             <div class="pipeline-step">
               <span class="step-no">03</span>
-              <div><strong>读取</strong><code>fetch('data/bridges.json')</code><p>地图、时间线、水脉谱和 AI 上下文共用同一份数据，前端不硬编码。</p></div>
+              <div><strong>读取</strong><code>fetch('data/bridges.json')</code><p>地图、时间线、水脉谱和冷知识共用同一份数据，前端不硬编码。</p></div>
             </div>
           </div>
         </div>

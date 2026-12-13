@@ -100,10 +100,7 @@ function main() {
     'data/extraction-report.json',
     'scripts/extract_bridges.py',
     'server.js',
-    'api/ai.js',
-    'lib/ai-core.js',
-    '.env.example',
-    'vercel.json'
+    'README.md'
   ];
   files.forEach((file) => {
     if (!fs.existsSync(path.join(ROOT, file))) fail(`缺少交付文件：${file}`);
@@ -113,8 +110,8 @@ function main() {
     fs.existsSync(path.join(ROOT, 'index.html')) ? fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8') : '',
     fs.existsSync(path.join(ROOT, 'assets/js/app.js')) ? fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8') : ''
   ].join('\n');
-  if (/sk-[a-zA-Z0-9]{16,}/.test(frontendText)) fail('前端代码疑似包含 API Key。');
-  if (/DEEPSEEK_API_KEY\s*[:=]\s*['"][^'"]+['"]/.test(frontendText)) fail('前端代码疑似包含硬编码密钥。');
+  if (/sk-[a-zA-Z0-9]{16,}/.test(frontendText)) fail('前端代码疑似包含密钥。');
+  if (/api\/ai|AI_API_KEY|Netlify|Vercel/i.test(frontendText)) fail('前端仍包含 API 或部署平台引用。');
   if (!frontendText.includes("fetch('data/bridges.json'")) fail('前端没有从 data/bridges.json 读取数据。');
 
   const totalBytes = ['data/bridges.json', 'data/bridges.csv', 'assets/images/majiumiao.jpg', 'assets/images/xindai-sisters.jpg']
@@ -125,7 +122,7 @@ function main() {
 
   pass(`${data.bridges.length} 座桥，${mapped} 个落图点，${withImages} 张实景图`);
   pass(`${data.sources.length} 个来源，${Object.keys(data.meta?.stats?.dynasties || {}).length} 个年代组`);
-  pass(`前端从 data/bridges.json 读取；未发现密钥硬编码`);
+  pass(`前端从 data/bridges.json 读取；已确认没有 API 或密钥引用`);
   pass(`数据与图片合计 ${(totalBytes / 1024).toFixed(0)} KB`);
 
   finish();
@@ -145,9 +142,8 @@ async function finish() {
     return;
   }
   try {
-    const response = await fetch('http://127.0.0.1:4173/api/ai', { signal: AbortSignal.timeout(1200) });
-    const payload = await response.json();
-    console.log(`  ✓ 本地服务在线：AI ${payload.configured ? '已配置' : '本地演示模式'}（${payload.model}）`);
+    const response = await fetch('http://127.0.0.1:4173/', { signal: AbortSignal.timeout(1200) });
+    console.log(`  ✓ 本地静态服务在线（HTTP ${response.status}）`);
   } catch {
     console.log('  · 本地服务未启动（运行 npm start 后可访问 http://localhost:4173）');
   }
