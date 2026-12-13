@@ -1142,36 +1142,6 @@ hr { border: 0; border-top: 1px solid var(--line); }
   text-align: center;
 }
 
-.offmap-strip {
-  display: grid;
-  grid-template-columns: minmax(250px, .8fr) 1.2fr;
-  gap: 36px;
-  align-items: start;
-  margin-top: 26px;
-  padding-top: 30px;
-  border-top: 1px solid var(--line);
-}
-.offmap-strip h3 {
-  margin-top: 9px;
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 500;
-  line-height: 1.5;
-}
-.offmap-items { display: flex; flex-wrap: wrap; gap: 8px 9px; }
-.offmap-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  background: transparent;
-  font-size: 10px;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.offmap-item:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-.offmap-item small { font-family: var(--mono); font-size: 7px; opacity: .55; }
-
 /* ---------------------------------------------------------
    Timeline
    --------------------------------------------------------- */
@@ -1908,7 +1878,6 @@ hr { border: 0; border-top: 1px solid var(--line); }
   .map-stage, #bridge-map { min-height: 540px; }
   .atlas-panel { padding: 26px; }
   .bridge-list { max-height: 480px; }
-  .offmap-strip { grid-template-columns: 1fr; gap: 18px; }
   .detail-visual { max-width: 650px; }
   .detail-layout { grid-template-columns: 1fr; }
   .detail-side { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -1947,7 +1916,6 @@ hr { border: 0; border-top: 1px solid var(--line); }
   .panel-note { display: none; }
   .filter-row { grid-template-columns: repeat(3, 1fr); }
   .filter-reset { display: none; }
-  .offmap-strip { margin-top: 18px; }
   .era-lane { grid-template-columns: 86px minmax(0, 1fr); }
   .era-label { padding: 22px 10px 22px 0; }
   .era-label .era-name { font-size: 27px; }
@@ -2023,4 +1991,266 @@ hr { border: 0; border-top: 1px solid var(--line); }
   body { background: #fff; }
   .reveal { opacity: 1; transform: none; }
   a { text-decoration: underline; }
+}
+
+/* ---------------------------------------------------------
+   Full-screen paged deck
+   Each primary section is a screen; navigation snaps to its top.
+   --------------------------------------------------------- */
+
+:root { --header-h: 68px; }
+
+html.snap-mode {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--header-h);
+}
+html.snap-mode .snap-page {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: var(--header-h);
+}
+
+.hero.snap-page {
+  height: 100svh;
+  min-height: 100svh;
+}
+
+.atlas-section,
+.timeline-section,
+.water-section,
+.trivia-section {
+  height: calc(100svh - var(--header-h));
+  min-height: 620px;
+  padding-top: 26px;
+  padding-right: calc(var(--pad) + 34px);
+  padding-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.snap-page .section-head {
+  flex: 0 0 auto;
+  margin-bottom: 20px;
+}
+.snap-page .section-index { margin-bottom: 8px; }
+.snap-page .section-head h2 {
+  font-size: clamp(42px, 4.8vw, 66px);
+}
+.snap-page .section-deck {
+  width: min(390px, 100%);
+  padding-bottom: 2px;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.page-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 9px;
+  transform: translateY(-50%);
+  background: rgba(242, 238, 228, .72);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(30, 45, 40, .08);
+  backdrop-filter: blur(10px);
+}
+.page-rail a {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ink-3);
+  border-radius: 50%;
+  transition: background .25s, border-color .25s, transform .25s;
+}
+.page-rail a span {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  padding: 3px 7px;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 9px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.page-rail a:hover span,
+.page-rail a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+.page-rail a:hover { transform: scale(1.25); }
+.page-rail a.is-active {
+  background: var(--seal);
+  border-color: var(--seal);
+  box-shadow: 0 0 0 4px rgba(168, 71, 52, .12);
+}
+
+/* Atlas fills the remaining screen height */
+.atlas-section .atlas-shell {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+}
+.atlas-section .atlas-map-card,
+.atlas-section .atlas-panel { min-height: 0; }
+.atlas-section .map-toolbar { min-height: 50px; padding-top: 10px; padding-bottom: 10px; }
+.atlas-section .map-stage,
+.atlas-section #bridge-map { min-height: 0; }
+.atlas-section .map-caption { min-height: 42px; padding-top: 8px; padding-bottom: 8px; }
+.atlas-section .bridge-list {
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 0;
+}
+.atlas-section .panel-note { padding-top: 10px; }
+.atlas-section .panel-quote { font-size: 13px; }
+
+/* Timeline: five compact lanes fit one screen */
+.timeline-section .timeline-legend { margin-bottom: 7px; }
+.timeline-section .timeline-rails {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.timeline-section .era-lane { flex: 1 1 0; min-height: 0; }
+.timeline-section .era-label { padding: 8px 14px 8px 0; }
+.timeline-section .era-name { font-size: 27px; }
+.timeline-section .era-years { font-size: 6px; }
+.timeline-section .era-count { margin-top: 5px; font-size: 6px; }
+.timeline-section .era-track {
+  height: 100%;
+  padding: 8px 18px;
+  align-items: center;
+  overflow-y: hidden;
+}
+.timeline-section .era-track::before { top: 27px; }
+.timeline-section .time-card {
+  flex-basis: 190px;
+  margin-top: 17px;
+  padding: 10px 12px 9px;
+  max-height: calc(100% - 18px);
+  overflow: hidden;
+}
+.timeline-section .time-card::before { top: -10px; height: 10px; }
+.timeline-section .time-card::after { top: -13px; }
+.timeline-section .time-card h4 { margin-top: 6px; font-size: 19px; }
+.timeline-section .time-card .time-meta { min-height: 0; margin-top: 2px; font-size: 8px; line-height: 1.55; }
+.timeline-section .time-card .time-tags { display: none; }
+
+/* Waterway diagram scales inside the page */
+.water-section .water-frame {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.water-section > .section-head { width: 100%; }
+.water-section .water-frame-head,
+.water-section .water-caption { flex: 0 0 auto; padding-top: 8px; padding-bottom: 8px; }
+.water-section .water-scroll { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.water-section .water-scroll svg {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Trivia cards fill the remaining screen */
+.trivia-section .trivia-actions { padding-bottom: 0; }
+.trivia-section .trivia-rail {
+  flex: 1 1 0;
+  min-height: 0;
+  align-items: stretch;
+  margin-right: 0;
+  padding-bottom: 10px;
+}
+.trivia-section .trivia-card {
+  height: min(420px, 100%);
+  min-height: 0;
+}
+
+@media (max-width: 980px) {
+  html.snap-mode {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 66px;
+  }
+  .atlas-section,
+  .timeline-section,
+  .water-section,
+  .trivia-section {
+    height: auto;
+    min-height: calc(100svh - 66px);
+    padding-top: 74px;
+    padding-right: var(--pad);
+    padding-bottom: 74px;
+    display: block;
+    overflow: visible;
+  }
+  .hero.snap-page { height: 100svh; min-height: 100svh; }
+  .atlas-section .atlas-shell { min-height: 0; height: auto; }
+  .atlas-section .atlas-panel { min-height: 0; }
+  .atlas-section .map-toolbar { min-height: 64px; }
+  .atlas-section .map-stage,
+  .atlas-section #bridge-map { min-height: 430px; }
+  .atlas-section .bridge-list { max-height: 480px; flex: none; }
+  .timeline-section .timeline-rails { display: block; }
+  .timeline-section .era-lane { display: grid; }
+  .timeline-section .era-track { height: auto; overflow-y: visible; }
+  .timeline-section .time-card { max-height: none; }
+  .water-section .water-frame { display: block; }
+  .water-section .water-scroll { overflow-x: auto; overflow-y: hidden; }
+  .water-section .water-scroll svg { width: 100%; height: auto; min-width: 920px; }
+  .trivia-section .trivia-card { height: auto; min-height: 380px; }
+  .page-rail { display: none; }
+}
+
+@media (max-width: 760px) {
+  .atlas-section,
+  .timeline-section,
+  .water-section,
+  .trivia-section { padding-top: 58px; padding-bottom: 58px; }
+  .snap-page .section-head h2 { font-size: clamp(38px, 10.8vw, 56px); }
+  .snap-page .section-deck { font-size: 12px; }
+}
+
+@media (max-height: 800px) and (min-width: 981px) {
+  .atlas-section,
+  .timeline-section,
+  .water-section,
+  .trivia-section { padding-top: 16px; padding-bottom: 12px; min-height: 0; }
+  .snap-page .section-head { margin-bottom: 10px; }
+  .snap-page .section-index { margin-bottom: 3px; }
+  .snap-page .section-head h2 { font-size: 42px; }
+  .snap-page .section-deck { font-size: 10px; line-height: 1.6; }
+  .atlas-section .map-toolbar { min-height: 44px; }
+  .atlas-section .map-legend { font-size: 7px; }
+  .atlas-section .atlas-panel { padding-top: 18px; padding-bottom: 12px; }
+  .atlas-section .search-box { margin-top: 12px; }
+  .atlas-section .filter-row { margin-top: 8px; }
+  .atlas-section .bridge-list { margin-top: 8px; }
+  .atlas-section .panel-note { display: none; }
+  .timeline-section .time-card { padding-top: 8px; padding-bottom: 7px; }
+  .timeline-section .time-card h4 { font-size: 18px; }
+  .timeline-section .time-card .time-meta { font-size: 7px; }
+  .trivia-section .trivia-card { height: 100%; }
+}
+
+@media print {
+  html.snap-mode { scroll-snap-type: none; }
+  .atlas-section,
+  .timeline-section,
+  .water-section,
+  .trivia-section,
+  .hero.snap-page { height: auto; min-height: 0; display: block; overflow: visible; padding: 20px 0; }
+  .page-rail { display: none !important; }
 }

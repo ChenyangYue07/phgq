@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="snap-mode">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,7 +54,7 @@
 
   <main id="app">
     <div id="home-view">
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero snap-page" id="top" aria-labelledby="hero-title">
         <div class="hero-scene" aria-hidden="true">
           <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
             <defs>
@@ -110,7 +110,7 @@
             </h1>
             <p class="hero-deck">水在城下，桥在水上，人在桥上。<br>从一册县志的桥名开始，重访江南水城的来路。</p>
             <div class="hero-actions">
-              <a class="button button-ink" href="#atlas-map">
+              <a class="button button-ink" href="#atlas">
                 展开桥图
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
               </a>
@@ -144,7 +144,7 @@
         </div>
       </section>
 
-      <section class="section atlas-section" id="atlas" aria-labelledby="atlas-title">
+      <section class="section atlas-section snap-page" id="atlas" aria-labelledby="atlas-title">
         <div class="section-head">
           <div>
             <p class="section-index">01 / ATLAS</p>
@@ -153,7 +153,7 @@
           <p class="section-deck">一张市域示意地图，一份可筛选的桥谱。点选水畔的小点，看一座桥的名字、年代与来历。坐标除注明“实测”外，均为村镇位置推算。</p>
         </div>
 
-        <div class="atlas-shell reveal" id="atlas-map">
+        <div class="atlas-shell reveal">
           <div class="atlas-map-card">
             <div class="map-toolbar">
               <div class="map-title">
@@ -232,17 +232,9 @@
             <div class="panel-note" id="panel-note" aria-hidden="true"></div>
           </aside>
         </div>
-
-        <div class="offmap-strip reveal">
-          <div>
-            <p class="micro-label">PAPER BRIDGES / 纸上桥影</p>
-            <h3>没有坐标的桥，也值得留下名字。</h3>
-          </div>
-          <div class="offmap-items" id="offmap-items"></div>
-        </div>
       </section>
 
-      <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <section class="section timeline-section snap-page" id="timeline" aria-labelledby="timeline-title">
         <div class="section-head">
           <div>
             <p class="section-index">02 / CHRONOLOGY</p>
@@ -259,7 +251,7 @@
         <div class="timeline-rails reveal" id="timeline-rails"></div>
       </section>
 
-      <section class="section water-section" id="waterways" aria-labelledby="water-title">
+      <section class="section water-section snap-page" id="waterways" aria-labelledby="water-title">
         <div class="section-head section-head-light">
           <div>
             <p class="section-index">03 / WATERWAYS</p>
@@ -279,7 +271,7 @@
         </div>
       </section>
 
-      <section class="section trivia-section" id="trivia" aria-labelledby="trivia-title">
+      <section class="section trivia-section snap-page" id="trivia" aria-labelledby="trivia-title">
         <div class="section-head">
           <div>
             <p class="section-index">04 / FIELD NOTES</p>
@@ -295,6 +287,13 @@
         <div class="trivia-progress"><span id="trivia-progress-bar"></span></div>
       </section>
 
+      <nav class="page-rail" id="page-rail" aria-label="整屏页面导航">
+        <a href="#top" data-page-link="top" class="is-active" aria-label="回到首屏"><span>序</span></a>
+        <a href="#atlas" data-page-link="atlas" aria-label="古桥图谱"><span>桥图</span></a>
+        <a href="#timeline" data-page-link="timeline" aria-label="桥的年轮"><span>年轮</span></a>
+        <a href="#waterways" data-page-link="waterways" aria-label="水脉谱"><span>水脉</span></a>
+        <a href="#trivia" data-page-link="trivia" aria-label="冷知识"><span>冷知识</span></a>
+      </nav>
     </div>
 
     <div id="detail-view" class="detail-view" hidden></div>

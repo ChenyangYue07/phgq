@@ -141,16 +141,53 @@ function setupGlobalEvents() {
   updateHeader();
 
   window.addEventListener('hashchange', () => handleRoute(false));
+  window.addEventListener('popstate', () => handleRoute(false));
 
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href="#atlas-map"]');
-    if (!link) return;
-    const target = $('#atlas-map');
-    if (!target) return;
+    const link = event.target.closest('a[href]');
+    if (!link || $('#home-view').hidden) return;
+    const href = link.getAttribute('href');
+    if (!PAGE_HASHES.includes(href)) return;
     event.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - 110;
-    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? 'auto' : 'smooth' });
-    window.history.pushState(null, '', '#atlas-map');
+    if ($('#nav-toggle')?.getAttribute('aria-expanded') === 'true') setMenu(false);
+    scrollToPage(href, reducedMotion ? 'auto' : 'smooth');
+    window.history.pushState(null, '', href);
+  });
+
+  let wheelLocked = false;
+  window.addEventListener('wheel', (event) => {
+    if (window.innerWidth <= 980 || $('#home-view').hidden) return;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 4) return;
+    if (event.ctrlKey || event.metaKey) return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+
+    const direction = event.deltaY > 0 ? 1 : -1;
+    const list = event.target.closest('.bridge-list');
+    if (list) {
+      const canScroll = direction > 0
+        ? list.scrollTop + list.clientHeight < list.scrollHeight - 2
+        : list.scrollTop > 2;
+      if (canScroll) return;
+    }
+
+    const index = getPageIndex();
+    if ((direction > 0 && index === PAGE_HASHES.length - 1) || (direction < 0 && index === 0)) return;
+    event.preventDefault();
+    if (wheelLocked) return;
+    wheelLocked = true;
+    goToPage(index + direction);
+    window.setTimeout(() => { wheelLocked = false; }, 700);
+  }, { passive: false });
+
+  document.addEventListener('keydown', (event) => {
+    if (window.innerWidth <= 980 || $('#home-view').hidden) return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (event.key !== 'PageDown' && event.key !== 'PageUp') return;
+    const direction = event.key === 'PageDown' ? 1 : -1;
+    const next = getPageIndex() + direction;
+    if (next < 0 || next >= PAGE_HASHES.length) return;
+    event.preventDefault();
+    goToPage(next);
   });
 
   let resizeTimer;
@@ -167,7 +204,7 @@ function setupGlobalEvents() {
       event.preventDefault();
       if (!$('#home-view').hidden) {
         $('#bridge-search')?.focus();
-        $('#atlas')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
       }
     }
     if (event.key === 'Escape') {
@@ -186,9 +223,52 @@ function setupGlobalEvents() {
       $$('.desktop-nav a').forEach((link) => {
         link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
       });
+      $$('#page-rail a').forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+      });
     });
-  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+  }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 });
   $$('#home-view > section[id]').forEach((section) => navObserver.observe(section));
+}
+
+function scrollToPage(hash, behavior = 'smooth') {
+  const target = document.querySelector(hash);
+  if (!target) return;
+  const top = hash === '#top'
+    ? 0
+    : target.getBoundingClientRect().top + window.scrollY - 68;
+  window.scrollTo({ top: Math.max(0, top), behavior });
+  setActivePage(hash);
+}
+
+const PAGE_HASHES = ['#top', '#atlas', '#timeline', '#waterways', '#trivia'];
+
+function getPageIndex() {
+  const tops = PAGE_HASHES.map((hash, index) => {
+    if (index === 0) return 0;
+    const target = document.querySelector(hash);
+    return target ? Math.max(0, target.offsetTop - 68) : Number.POSITIVE_INFINITY;
+  });
+  let current = 0;
+  tops.forEach((top, index) => {
+    if (window.scrollY >= top - 6) current = index;
+  });
+  return current;
+}
+
+function goToPage(index) {
+  if (index < 0 || index >= PAGE_HASHES.length) return;
+  scrollToPage(PAGE_HASHES[index], reducedMotion ? 'auto' : 'smooth');
+  window.history.pushState(null, '', PAGE_HASHES[index]);
+}
+
+function setActivePage(hash) {
+  $$('.desktop-nav a').forEach((link) => {
+    link.classList.toggle('is-current', link.getAttribute('href') === hash);
+  });
+  $$('#page-rail a').forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('href') === hash);
+  });
 }
 
 function setPage(view) {
@@ -196,9 +276,11 @@ function setPage(view) {
   const detail = $('#detail-view');
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
+  document.documentElement.classList.toggle('snap-mode', view === 'home');
   document.body.classList.remove('no-scroll');
   hideToast();
   $$('.desktop-nav a').forEach((link) => link.classList.remove('is-current'));
+  if (view === 'home') setActivePage('#top');
   if (view !== 'home') {
     $('#site-header').classList.remove('is-inverted');
   }
@@ -216,10 +298,11 @@ function handleRoute(initial = false) {
   const target = hash && hash !== '#' ? document.querySelector(hash) : null;
   if (target) {
     window.setTimeout(() => {
-      target.scrollIntoView({ behavior: initial || reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      scrollToPage(hash, initial || reducedMotion ? 'auto' : 'smooth');
     }, 30);
   } else if (initial) {
     window.scrollTo(0, 0);
+    setActivePage('#top');
   }
 }
 
@@ -869,9 +952,9 @@ function renderWaterMap() {
   const svg = $('#water-map');
   if (!svg || !state.waterSystems.length) return;
   const width = 1280;
-  const rowHeight = 104;
-  const top = 93;
-  const height = top + state.waterSystems.length * rowHeight + 42;
+  const rowHeight = 72;
+  const top = 70;
+  const height = top + state.waterSystems.length * rowHeight + 24;
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   const content = [];
   content.push(`<text class="water-note" x="32" y="37">EIGHT WATER SYSTEMS / 桥—水关系图</text>`);
