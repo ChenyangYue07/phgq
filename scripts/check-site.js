@@ -114,7 +114,12 @@ function main() {
   if (/api\/ai|AI_API_KEY|Netlify|Vercel/i.test(frontendText)) fail('前端仍包含 API 或部署平台引用。');
   if (!frontendText.includes("fetch('data/bridges.json'")) fail('前端没有从 data/bridges.json 读取数据。');
 
-  const totalBytes = ['data/bridges.json', 'data/bridges.csv', 'assets/images/majiumiao.jpg', 'assets/images/xindai-sisters.jpg']
+  const imageFiles = fs.existsSync(path.join(ROOT, 'assets/images'))
+    ? fs.readdirSync(path.join(ROOT, 'assets/images'))
+      .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
+      .map((file) => path.join('assets/images', file))
+    : [];
+  const totalBytes = ['data/bridges.json', 'data/bridges.csv', ...imageFiles]
     .map((file) => path.join(ROOT, file))
     .filter((file) => fs.existsSync(file))
     .reduce((sum, file) => sum + fs.statSync(file).size, 0);

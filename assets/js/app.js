@@ -85,7 +85,6 @@ function renderAll() {
   renderTimeline();
   renderWaterMap();
   renderTrivia();
-  renderAbout();
   setupRevealObserver();
 }
 
@@ -143,6 +142,17 @@ function setupGlobalEvents() {
 
   window.addEventListener('hashchange', () => handleRoute(false));
 
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href="#atlas-map"]');
+    if (!link) return;
+    const target = $('#atlas-map');
+    if (!target) return;
+    event.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 110;
+    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? 'auto' : 'smooth' });
+    window.history.pushState(null, '', '#atlas-map');
+  });
+
   let resizeTimer;
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
@@ -184,10 +194,8 @@ function setupGlobalEvents() {
 function setPage(view) {
   const home = $('#home-view');
   const detail = $('#detail-view');
-  const about = $('#about-view');
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
-  about.hidden = view !== 'about';
   document.body.classList.remove('no-scroll');
   hideToast();
   $$('.desktop-nav a').forEach((link) => link.classList.remove('is-current'));
@@ -203,10 +211,6 @@ function handleRoute(initial = false) {
     showDetail(id);
     return;
   }
-  if (hash === '#about') {
-    showAbout();
-    return;
-  }
   setPage('home');
   document.title = '桥见平湖 · 数字古桥志';
   const target = hash && hash !== '#' ? document.querySelector(hash) : null;
@@ -217,14 +221,6 @@ function handleRoute(initial = false) {
   } else if (initial) {
     window.scrollTo(0, 0);
   }
-}
-
-function showAbout() {
-  setPage('about');
-  renderAbout();
-  document.title = '数据与方法 · 桥见平湖';
-  window.scrollTo({ top: 0, behavior: 'auto' });
-  $('#about-view h1')?.focus({ preventScroll: true });
 }
 
 function showDetail(id, options = {}) {
@@ -1392,194 +1388,6 @@ function dimensionLine(x1, y, x2, y2, label) {
       <line x1="${x2}" y1="${y - 4}" x2="${x2}" y2="${y + 4}"></line>
       <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="#334a44" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
     </g>`;
-}
-
-/* ---------------------------------------------------------
-   About / method
-   --------------------------------------------------------- */
-
-function renderAbout() {
-  const view = $('#about-view');
-  if (!view || !state.data) return;
-  const stats = state.data.meta.stats;
-  const sources = state.sources;
-  const sourceRows = sources.map((source, index) => `
-    <tr>
-      <td>${String(index + 1).padStart(2, '0')}</td>
-      <td><a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a><span class="src-pub">${escapeHtml(source.publisher || '')}</span></td>
-      <td><span class="source-quality">${escapeHtml(source.quality || source.type || '来源')}</span></td>
-      <td>${escapeHtml(source.published || state.data.meta.accessed || '—')}</td>
-    </tr>`).join('');
-  const names = state.data.meta.gazetteerNames || [];
-
-  view.innerHTML = `
-    <header class="about-hero">
-      <div>
-        <p class="section-index">DATA / METHOD / HONESTY</p>
-        <h1 tabindex="-1">这不是一张<br>桥的清单。</h1>
-        <p>它是一套可以被检查、被反驳、被继续补充的地方知识基础设施。数据从政府网站的 CMS 接口与页面出发，落到本地 JSON/CSV，再由地图、时间线、水脉谱和冷知识卡片读取。</p>
-      </div>
-      <div class="about-stats">
-        <div class="about-stat"><strong>${stats.total}</strong><span>BRIDGES / 入谱桥</span></div>
-        <div class="about-stat"><strong>${stats.mapped}</strong><span>MAPPED / 落图点</span></div>
-        <div class="about-stat"><strong>${sources.length}</strong><span>SOURCES / 来源</span></div>
-        <div class="about-stat"><strong>${stats.couplets}</strong><span>COUPLETS / 桥联</span></div>
-      </div>
-    </header>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">01 / PIPELINE</span>
-        <div><h2>提取 → 储存 → 读取</h2><p>源数据不是前端硬编码。前端只认识同一份 <code>data/bridges.json</code>；抓取与合并由脚本完成，原始页面留有快照，任何一次生成都有数据集指纹。</p></div>
-      </div>
-      <div class="about-pipeline">
-        <article class="ap-step">
-          <span class="ap-num">STEP 01</span>
-          <h3>提取</h3>
-          <p>抓取嘉兴市政府省级文保栏目与平湖市政府县市级文保名录，识别平湖古桥词条，保存 HTML/JSON 快照。</p>
-          <code>python scripts/extract_bridges.py --refresh</code>
-        </article>
-        <article class="ap-step">
-          <span class="ap-num">STEP 02</span>
-          <h3>储存</h3>
-          <p>将抓取结果与 <code>data/curated/bridges.seed.json</code> 的人工校注合并，校验桥名、坐标、来源和文保级别，输出 JSON、CSV 与提取报告。</p>
-          <code>data/bridges.json · data/bridges.csv</code>
-        </article>
-        <article class="ap-step">
-          <span class="ap-num">STEP 03</span>
-          <h3>读取</h3>
-          <p>地图、时间线、水脉图与冷知识卡都从 JSON 生成。增删桥梁不需要改任何前端模板。</p>
-          <code>fetch('data/bridges.json')</code>
-        </article>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">02 / MANIFEST</span>
-        <div><h2>项目里有什么</h2><p>所有可提交、可复核的原料和中间产物都在仓库中，网站是纯静态页面，不依赖服务器或密钥。</p></div>
-      </div>
-      <div class="manifest">
-        <article class="manifest-block">
-          <h3>数据与脚本</h3>
-          <p>源数据、采集脚本、原始快照、边界地理数据、提取报告，构成完整证据链。</p>
-          <pre class="file-tree">data/
-├─ bridges.json          ← 网站读取
-├─ bridges.csv           ← 课程提交
-├─ sources.json          ← 来源清单
-├─ extraction-report.json
-├─ curated/
-│  └─ bridges.seed.json  ← 人工校注底稿
-├─ geo/pinghu-boundary.json
-└─ raw/                  ← 原始页面快照
-scripts/
-└─ extract_bridges.py</pre>
-        </article>
-        <article class="manifest-block">
-          <h3>网站文件</h3>
-          <p>纯 HTML/CSS/JS，无前端框架、无构建步骤；本地 Node 服务器只用于静态预览。</p>
-          <pre class="file-tree">index.html
-assets/
-├─ css/styles.css
-├─ js/app.js
-└─ images/
-server.js                ← 本地静态预览
-README.md</pre>
-        </article>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">03 / SOURCES</span>
-        <div><h2>每一条说法，都有来处</h2><p>官方名录用于核对名称、时代、地址与保护级别；建筑尺寸、桥联、历史细节来自方志、地方文史或公开报道，并在桥志内逐条列出。民间整理与官方记录并置，不把“据说”伪装成定论。</p></div>
-      </div>
-      <table class="source-table">
-        <thead><tr><th>#</th><th>来源</th><th>类型</th><th>日期</th></tr></thead>
-        <tbody>${sourceRows}</tbody>
-      </table>
-    </section>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">04 / HOW TO EDIT</span>
-        <div><h2>怎么增删一座桥</h2><p>只改源数据，不改页面。推荐编辑 <code>data/curated/bridges.seed.json</code>，再重新运行脚本；这样人工校注与官方抓取会重新合并。</p></div>
-      </div>
-      <div class="howto">
-        <article class="howto-card">
-          <h3>新增一座桥</h3>
-          <p>复制一条现有记录，至少填写 <code>id, name, status, protection, era, location, architecture, summary, history, sources</code>。坐标不确定时，把 <code>mapVisible</code> 设为 <code>false</code>，不要让桥“假装”有坐标。</p>
-          <pre class="code-block">{
-  "id": "my-new-bridge",
-  "name": "某某桥",
-  "status": "extant",
-  "mapVisible": true,
-  "location": {
-    "town": "当湖街道",
-    "waterway": "市河",
-    "waterSystem": "danghu",
-    "lat": 30.7000,
-    "lng": 121.0100,
-    "precision": "approximate"
-  },
-  "sources": ["ph-city-list"]
-}</pre>
-        </article>
-        <article class="howto-card">
-          <h3>改完后重新生成</h3>
-          <p>脚本会检查重复 ID、坐标越界、来源是否存在、地图点是否有坐标，并重新计算统计量。若有错误，它会停下且不覆盖输出。</p>
-          <pre class="code-block"># 使用缓存，快速重建
-python scripts/extract_bridges.py
-
-# 重新抓取政府网站
-python scripts/extract_bridges.py --refresh
-
-# 打开本地网站
-npm start</pre>
-        </article>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">05 / LIMITS</span>
-        <div><h2>保留不确定性</h2><p>数字人文不是把所有东西做成漂亮图，而是让材料的来路、断裂和矛盾仍然可见。</p></div>
-      </div>
-      <div class="limit-grid">
-        <article class="limit-card"><span>01 / COORDINATES</span><h3>桥点是示意，不是测绘</h3><p>除个别公开坐标外，桥点按村、镇位置推算。地图用来理解分布关系，不能用于导航、考古定位或文物保护范围判断。</p></article>
-        <article class="limit-card"><span>02 / CHRONOLOGY</span><h3>“年代”不等于“现存桥体”</h3><p>方志记载、始建年代、重建年代和现存构件可能相隔数百年。时间线优先使用“现存桥体的重建/始建年”，并在桥志中说明原始记载。</p></article>
-        <article class="limit-card"><span>03 / CONFLICT</span><h3>“最早”需要统计口径</h3><p>沈庄桥被地方报道称为“平湖最早石拱桥”，但秀源桥始建于明嘉靖。本站保留这条矛盾，不替它选择一个漂亮答案。</p></article>
-        <article class="limit-card"><span>04 / SOURCES</span><h3>来源也会失效</h3><p>地方政府页面、地方报刊和微信公众号文章可能迁移或限制访问。关键引文已保存在桥志中，来源链接仅作为进一步核对的入口。</p></article>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">06 / NAME WALL</span>
-        <div><h2>纸上桥名</h2><p>${escapeHtml(state.data.meta.gazetteerNote || '')} 这些桥名来自方志与地方文史，部分桥体已消失或尚待查证。</p></div>
-      </div>
-      <div class="gazetteer-wall">${names.map((name) => `<span>${escapeHtml(name)}</span>`).join('')}</div>
-    </section>
-
-    <section class="about-section">
-      <div class="about-section-head">
-        <span class="as-index">07 / DEMO</span>
-        <div><h2>课堂演示，一条路径</h2><p>不需要背稿：让数据、地图和引文自己说话。</p></div>
-      </div>
-      <ol class="presentation-list">
-        <li><div><strong>先打开“数据方法”</strong><p>说明提取、储存、读取三步，指出 JSON/CSV、脚本与原始快照。</p></div></li>
-        <li><div><strong>在桥谱里筛选“省级 + 石拱”</strong><p>解释为什么地图上有些桥是聚合圆：南河头五桥距离太近。</p></div></li>
-        <li><div><strong>打开马厩庙大桥</strong><p>从立面图、尺寸、四副桥联讲到糯米汁与铁构件。</p></div></li>
-        <li><div><strong>把沈庄桥的“最早”矛盾讲出来</strong><p>展示本站如何保留冲突，而不是删掉一条。</p></div></li>
-        <li><div><strong>抽一张冷知识，再回到桥志</strong><p>从卡片进入对应桥梁，打开来源，展示“叙事”与“史料”的边界。</p></div></li>
-      </ol>
-    </section>
-
-    <div class="about-callout">
-      <div><h2>水还在流，桥谱还没写完。</h2><p>数据集版本 ${escapeHtml(state.data.meta.version)} · 指纹 ${escapeHtml(state.data.meta.datasetHash)} · 生成于 ${escapeHtml(state.data.meta.generatedAt)}</p></div>
-      <a class="button button-light" href="#atlas">回到桥谱 <span>↗</span></a>
-    </div>
-  `;
 }
 
 /* ---------------------------------------------------------

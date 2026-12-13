@@ -35,7 +35,6 @@
       <a href="#timeline">桥的年轮</a>
       <a href="#waterways">水脉谱</a>
       <a href="#trivia">冷知识</a>
-      <a href="#method">数据方法</a>
     </nav>
     <div class="header-tools">
       <span class="header-count" id="header-count">— 桥 · — 水脉</span>
@@ -51,7 +50,6 @@
     <a href="#timeline">桥的年轮</a>
     <a href="#waterways">水脉谱</a>
     <a href="#trivia">冷知识</a>
-    <a href="#method">数据方法</a>
   </nav>
 
   <main id="app">
@@ -112,7 +110,7 @@
             </h1>
             <p class="hero-deck">水在城下，桥在水上，人在桥上。<br>从一册县志的桥名开始，重访江南水城的来路。</p>
             <div class="hero-actions">
-              <a class="button button-ink" href="#atlas">
+              <a class="button button-ink" href="#atlas-map">
                 展开桥图
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
               </a>
@@ -155,7 +153,7 @@
           <p class="section-deck">一张市域示意地图，一份可筛选的桥谱。点选水畔的小点，看一座桥的名字、年代与来历。坐标除注明“实测”外，均为村镇位置推算。</p>
         </div>
 
-        <div class="atlas-shell reveal">
+        <div class="atlas-shell reveal" id="atlas-map">
           <div class="atlas-map-card">
             <div class="map-toolbar">
               <div class="map-title">
@@ -297,36 +295,9 @@
         <div class="trivia-progress"><span id="trivia-progress-bar"></span></div>
       </section>
 
-      <section class="section method-teaser" id="method" aria-labelledby="method-title">
-        <div class="method-grid">
-          <div>
-            <p class="section-index">05 / METHOD</p>
-            <h2 id="method-title">数据不是背景，<br>它就是叙事的一部分。</h2>
-            <p>从政府网站的 CMS 接口抓到本地 JSON，再由前端读取渲染。每一座桥都有来源、坐标精度与核验状态；每一条“最早”“最大”的说法，都允许被质疑。</p>
-            <a class="button button-ink" href="#about">阅读数据方法 <span>↗</span></a>
-          </div>
-          <div class="pipeline" aria-label="数据处理流程">
-            <div class="pipeline-step">
-              <span class="step-no">01</span>
-              <div><strong>提取</strong><code>scripts/extract_bridges.py</code><p>抓取栏目 API、8 条市保名录、2 篇省保词条；缓存原始 HTML。</p></div>
-            </div>
-            <div class="pipeline-arrow" aria-hidden="true">↓</div>
-            <div class="pipeline-step">
-              <span class="step-no">02</span>
-              <div><strong>储存</strong><code>data/bridges.json + .csv</code><p>合并人工校注，校验坐标、来源与桥名；形成可提交的源数据。</p></div>
-            </div>
-            <div class="pipeline-arrow" aria-hidden="true">↓</div>
-            <div class="pipeline-step">
-              <span class="step-no">03</span>
-              <div><strong>读取</strong><code>fetch('data/bridges.json')</code><p>地图、时间线、水脉谱和冷知识共用同一份数据，前端不硬编码。</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <div id="detail-view" class="detail-view" hidden></div>
-    <div id="about-view" class="about-view" hidden></div>
   </main>
 
   <footer class="site-footer">
@@ -339,7 +310,7 @@
         <a href="#atlas">古桥图谱</a>
         <a href="#timeline">桥的年轮</a>
         <a href="#waterways">水脉谱</a>
-        <a href="#about">数据方法</a>
+        <a href="#trivia">冷知识</a>
       </div>
       <p class="footer-note">数字人文课程作业 · 源数据与采集脚本随项目提交<br>地图底图 © DataV.GeoAtlas · 照片版权归原网站及原作者</p>
     </div>

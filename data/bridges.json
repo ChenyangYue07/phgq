@@ -148,9 +148,9 @@
       }
     ],
     "version": "1.0.0",
-    "generatedAt": "2026-12-13T06:30:53+00:00",
+    "generatedAt": "2026-12-13T09:58:09+00:00",
     "generatedBy": "scripts/extract_bridges.py",
-    "datasetHash": "a2c66d7dfa8be5c6",
+    "datasetHash": "eae3562ccc614f0c",
     "accessed": "2026-12-13",
     "stats": {
       "total": 21,
@@ -163,7 +163,7 @@
       "protectionPoints": 5,
       "ungraded": 5,
       "waterSystems": 8,
-      "photos": 2,
+      "photos": 11,
       "couplets": 4,
       "trivia": 44,
       "dynasties": {
@@ -421,6 +421,54 @@
       "type": "course-compilation",
       "quality": "课程给定资料",
       "note": "明代《平湖县志》载县城境内127座有名石桥；清代《平湖县志》载全县有桥名者309座。"
+    },
+    {
+      "id": "sohu-xindai-sisters",
+      "title": "历史风韵 | 省级文物保护单位新埭“姐妹桥”：屹立百年 承载古今",
+      "publisher": "平湖市新埭镇（搜狐号）",
+      "url": "https://www.sohu.com/a/454039341_783677",
+      "published": "2021-03-04",
+      "type": "local-media",
+      "quality": "地方发布",
+      "note": "提供太平桥、青云桥实景照片与保护信息。"
+    },
+    {
+      "id": "sohu-lisheng",
+      "title": "【嘉兴古桥三人行】（76）平湖利生桥",
+      "publisher": "虎斋（搜狐号）",
+      "url": "https://www.sohu.com/a/358402179_100014684",
+      "published": "2019-12-05",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "提供利生桥及周边实景照片。"
+    },
+    {
+      "id": "sohu-chengmei",
+      "title": "有的根本找不到！金山这些“老地方”，你去过吗？",
+      "publisher": "搜狐号 · 金山地方文史",
+      "url": "https://www.sohu.com/a/1081106263_122014422",
+      "type": "local-media",
+      "quality": "地方文史",
+      "note": "文中包含成美桥现状照片。"
+    },
+    {
+      "id": "wikimedia-danghu",
+      "title": "The First Bridge of Danghu Residential District 01 2014-06",
+      "publisher": "Wikimedia Commons（作者：猫猫的日记本）",
+      "url": "https://commons.wikimedia.org/wiki/File:The_First_Bridge_of_Danghu_Residential_District_01_2014-06.jpg",
+      "published": "2014-06-07",
+      "type": "open-image",
+      "quality": "开放授权图片",
+      "note": "CC BY-SA 4.0；当湖第一桥三孔石拱实景。"
+    },
+    {
+      "id": "photo-search",
+      "title": "公开网络图片检索（360 / 百度 / 搜狐）",
+      "publisher": "公开网络",
+      "url": "https://image.so.com/",
+      "type": "image-search",
+      "quality": "图片检索",
+      "note": "用于核对古桥实景图；部分图片原始作者与页面待考，仅用于课程学习与展示。"
     }
   ],
   "bridges": [
@@ -639,9 +687,16 @@
         "石拱桥",
         "新埭姐妹桥"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/taiping-qiao.jpg",
+        "alt": "太平桥单孔石拱鸟瞰",
+        "credit": "平湖市新埭镇《新埭姐妹桥》/ 搜狐",
+        "sourceId": "sohu-xindai-sisters",
+        "note": "图为太平桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
-        "jx-xindai"
+        "jx-xindai",
+        "sohu-xindai-sisters"
       ],
       "verification": {
         "municipalMatched": false,
@@ -835,11 +890,18 @@
         "石梁桥",
         "南河头"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/yongning-qiao.jpg",
+        "alt": "永凝桥三孔石梁横跨日晖漾",
+        "credit": "搜狐号“虎斋”《嘉兴古桥三人行·永凝桥》",
+        "sourceId": "photo-search",
+        "note": "图为永凝桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-yongning"
+        "ph-yongning",
+        "photo-search"
       ],
       "verification": {
         "municipalMatched": false,
@@ -1279,11 +1341,18 @@
         "石拱桥",
         "当湖"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/danghu-diyi-qiao.jpg",
+        "alt": "当湖第一桥三孔石拱横跨市河",
+        "credit": "猫猫的日记本 / Wikimedia Commons / CC BY-SA 4.0",
+        "sourceId": "wikimedia-danghu",
+        "note": "图为当湖第一桥；遵循 CC BY-SA 4.0 署名与相同方式共享。"
+      },
       "sources": [
         "ph-city-list",
         "ph-old-bridges",
-        "ph-wanan"
+        "ph-wanan",
+        "wikimedia-danghu"
       ],
       "verification": {
         "municipalMatched": true,
@@ -1327,7 +1396,7 @@
         "town": "曹桥街道",
         "village": "孔家堰村",
         "address": "曹桥街道孔家堰村丁店自然村",
-        "waterway": "曹桥乡野河港",
+        "waterway": "丁店港",
         "waterSystem": "caoqiao",
         "lat": 30.659,
         "lng": 120.982,
@@ -1336,20 +1405,25 @@
       },
       "architecture": {
         "type": "石梁桥",
-        "arches": null,
-        "lengthM": null,
-        "widthM": null,
+        "arches": 3,
+        "lengthM": 14.7,
+        "widthM": 1.08,
         "riseM": null,
         "steps": null,
         "material": "石",
         "features": [
-          "平湖现存年代最早的石梁桥（地方报道）"
+          "三孔石梁桥",
+          "六块条石分三组并列铺成桥面",
+          "四块长条石分两组并列为桥柱",
+          "方形桥耳",
+          "桥柱浮雕圭形如意纹",
+          "阴刻“隆庆二年信士丁恩重建”铭文"
         ],
-        "note": "具体孔数与尺寸未在所用资料中展开。"
+        "note": "尺寸与形制据桥边文物保护碑；照片中可见修缮后的金属栏杆。"
       },
-      "summary": "明隆庆二年（1568）建，是平湖现存有明确纪年的早期石梁桥。它没有拱桥的弧线，只有几条石板与桥墩，却把“桥”的最朴素形态留到了今天。",
+      "summary": "明隆庆二年（1568）重建的三孔石梁桥，跨丁店港。桥面六块条石、桥柱四块条石，桥柱上还留有“隆庆二年信士丁恩重建”铭文。",
       "history": [
-        "丁店桥位于曹桥街道孔家堰村丁店自然村，明隆庆二年（1568）建。",
+        "丁店桥位于曹桥街道孔家堰村丁店自然村，三孔石梁桥，南北跨丁店港，全长14.7米，宽1.08米。桥面由六块长条石分三组并列铺成；四块长条石分两组并列为桥柱，方形桥耳。",
         "2015年1月13日公布为平湖市文物保护单位。",
         "平湖市桥文化记忆馆展陈及地方报道称，丁店桥是平湖现存年代最早的石梁桥。"
       ],
@@ -1372,11 +1446,18 @@
         "明代",
         "曹桥"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/dingdian-qiao.jpg",
+        "alt": "丁店桥三孔石梁与两岸民居",
+        "credit": "公开网络图片（曹桥街道丁店桥）",
+        "sourceId": "photo-search",
+        "note": "图为修缮后的丁店桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
         "ph-culture-2023",
-        "ph-huiguan"
+        "ph-huiguan",
+        "photo-search"
       ],
       "verification": {
         "municipalMatched": true,
@@ -1563,10 +1644,17 @@
         "界河",
         "新仓"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/chengmei-qiao.jpg",
+        "alt": "成美桥三孔石梁横跨山塘河",
+        "credit": "搜狐号《有的根本找不到！金山这些“老地方”》",
+        "sourceId": "sohu-chengmei",
+        "note": "图为成美桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
-        "ph-chengmei"
+        "ph-chengmei",
+        "sohu-chengmei"
       ],
       "verification": {
         "municipalMatched": true,
@@ -1658,9 +1746,16 @@
         "民国",
         "新仓"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/renshou-qiao.jpg",
+        "alt": "仁寿桥五孔石梁横跨杉青港",
+        "credit": "公开网络图片（平湖仁寿桥）",
+        "sourceId": "photo-search",
+        "note": "图为仁寿桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
-        "ph-city-list"
+        "ph-city-list",
+        "photo-search"
       ],
       "verification": {
         "municipalMatched": true,
@@ -1751,7 +1846,13 @@
         "石梁桥",
         "钟埭"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/zhongnan-renshou-qiao.jpg",
+        "alt": "钟南仁寿桥五孔石梁横跨河面",
+        "credit": "携程社区《钟南仁寿桥—桥行（16）》",
+        "sourceId": "ph-zhongnan",
+        "note": "图为钟南仁寿桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
         "ph-zhongnan"
@@ -1847,10 +1948,17 @@
         "石拱桥",
         "钟埭"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/lisheng-qiao.jpg",
+        "alt": "利生桥单孔石拱与福臻寺",
+        "credit": "搜狐号“虎斋”《嘉兴古桥三人行》（76）",
+        "sourceId": "sohu-lisheng",
+        "note": "图为利生桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
-        "ph-lisheng"
+        "ph-lisheng",
+        "sohu-lisheng"
       ],
       "verification": {
         "municipalMatched": true,
@@ -1941,10 +2049,17 @@
         "林埭",
         "旧构件"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/qingxi-qiao.jpg",
+        "alt": "清溪桥石梁与石栏近景",
+        "credit": "公开网络图片（清溪桥）",
+        "sourceId": "photo-search",
+        "note": "图为清溪桥；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
-        "ph-qingxi"
+        "ph-qingxi",
+        "photo-search"
       ],
       "verification": {
         "municipalMatched": true,
