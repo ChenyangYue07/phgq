@@ -240,7 +240,7 @@
             <p class="section-index">02 / CHRONOLOGY</p>
             <h2 id="timeline-title">桥的年轮</h2>
           </div>
-          <p class="section-deck">以现存桥体的始建或重建年代排序，从元代的文字记载，到1950年代的旧构件重组。年代不详者，只标朝代，不硬凑年份。</p>
+          <p class="section-deck">以现存桥体的始建或重建年代排序，上起元代的文字记载，下至1950年代的旧构件重组。年代无确切纪年者，标注所属朝代。</p>
         </div>
         <div class="timeline-legend">
           <span><i class="legend-dot provincial"></i>省级文保</span>
@@ -262,7 +262,13 @@
         <div class="water-frame reveal">
           <div class="water-frame-head">
             <span>平湖桥—水关系图</span>
-            <span>桥点 = 古桥 · 曲线 = 水脉 · 标签 = 所属水系</span>
+            <div class="water-tour">
+              <span class="water-tour-status" id="water-tour-status" aria-live="polite">8 条水脉 · 点击桥点进入桥志</span>
+              <button class="water-tour-button" type="button" id="water-tour" aria-pressed="false">
+                <span class="tour-icon" aria-hidden="true">▶</span>
+                <span class="tour-label">水脉漫游</span>
+              </button>
+            </div>
           </div>
           <div class="water-scroll" id="water-scroll">
             <svg id="water-map" viewBox="0 0 1280 940" role="img" aria-label="平湖古桥与八条水系的关系图"></svg>

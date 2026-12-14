@@ -84,6 +84,7 @@ function renderAll() {
   renderMap();
   renderTimeline();
   renderWaterMap();
+  setupWaterTour();
   renderTrivia();
   setupRevealObserver();
 }
@@ -234,6 +235,7 @@ function setupGlobalEvents() {
 function scrollToPage(hash, behavior = 'smooth') {
   const target = document.querySelector(hash);
   if (!target) return;
+  if (hash !== '#waterways' && waterTourActive) stopWaterTour(false);
   const top = hash === '#top'
     ? 0
     : target.getBoundingClientRect().top + window.scrollY - 68;
@@ -274,6 +276,7 @@ function setActivePage(hash) {
 function setPage(view) {
   const home = $('#home-view');
   const detail = $('#detail-view');
+  if (view !== 'home' && waterTourActive) stopWaterTour(false);
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
   document.documentElement.classList.toggle('snap-mode', view === 'home');
@@ -976,9 +979,12 @@ function renderWaterMap() {
       pathPoints.push([x, y]);
     }
     const d = sampleRiverPath(pathPoints);
-    content.push(`<path class="water-system-line-glow" d="${d}" stroke="${system.color}"></path>`);
-    content.push(`<path class="water-system-line" d="${d}" stroke="${system.color}"></path>`);
-    content.push(`
+    const systemParts = [];
+    systemParts.push(`<rect class="water-system-band" x="14" y="${baseY - 37}" width="1252" height="64" rx="2"></rect>`);
+    systemParts.push(`<path class="water-system-line-glow" d="${d}" stroke="${system.color}"></path>`);
+    systemParts.push(`<path class="water-system-line" d="${d}" stroke="${system.color}"></path>`);
+    systemParts.push(`<path class="water-system-scan" d="${d}" stroke="#f0d6a4"></path>`);
+    systemParts.push(`
       <text class="water-system-count" x="32" y="${baseY - 23}">${String(systemIndex + 1).padStart(2, '0')}</text>
       <text class="water-system-label" x="32" y="${baseY - 3}">${escapeHtml(system.name)}</text>
       <text class="water-system-sub" x="32" y="${baseY + 15}">${escapeHtml(system.subtitle)}</text>
@@ -990,17 +996,102 @@ function renderWaterMap() {
       const labelY = above ? y - 17 : y + 25;
       const level = levelGroup(bridge);
       const status = bridge.status === 'uncertain' ? 'uncertain' : level === 'provincial' ? 'provincial' : '';
-      content.push(`
+      systemParts.push(`
         <a href="#bridge/${encodeURIComponent(bridge.id)}" class="water-bridge ${status}" aria-label="${escapeAttr(bridge.name)}，${escapeAttr(system.name)}">
           <circle class="water-node-halo" cx="${x}" cy="${y}" r="11"></circle>
           <circle class="water-node" cx="${x}" cy="${y}" r="4"></circle>
           <text class="water-label" x="${x}" y="${labelY}" text-anchor="middle">${escapeHtml(bridge.name)}</text>
-          <text class="water-year" x="${x}" y="${above ? labelY + 12 : labelY + 12}" text-anchor="middle">${bridge.era?.year || '约'}</text>
+          <text class="water-year" x="${x}" y="${above ? labelY + 12 : labelY + 12}" text-anchor="middle">${bridge.era?.year || bridge.era?.dynasty || '待考'}</text>
         </a>`);
     });
+    content.push(`<g class="water-system" data-system-id="${escapeAttr(system.id)}" data-system-index="${systemIndex}">${systemParts.join('')}</g>`);
   });
   content.push(`<text class="water-note" x="32" y="${height - 16}">SURFACE: 桥点按水脉归类 · 横向为阅读顺序，非实际地理流向 · 点击桥名进入桥志</text>`);
   svg.innerHTML = content.join('');
+}
+
+let waterTourTimer = null;
+let waterTourActive = false;
+let waterTourIndex = 0;
+let waterTourSeen = false;
+
+function setupWaterTour() {
+  const button = $('#water-tour');
+  if (!button || button.dataset.bound === 'true') return;
+  button.dataset.bound = 'true';
+  button.addEventListener('click', () => {
+    if (waterTourActive) stopWaterTour(false);
+    else startWaterTour();
+  });
+
+  const section = $('#waterways');
+  if (section && !reducedMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting) || waterTourSeen) return;
+      waterTourSeen = true;
+      window.setTimeout(() => {
+        if (!waterTourActive && !$('#home-view').hidden) startWaterTour();
+      }, 1200);
+    }, { threshold: 0.55 });
+    observer.observe(section);
+  }
+}
+
+function startWaterTour() {
+  const svg = $('#water-map');
+  const button = $('#water-tour');
+  const status = $('#water-tour-status');
+  const groups = $$('#water-map .water-system');
+  if (!svg || !button || !groups.length) return;
+
+  window.clearTimeout(waterTourTimer);
+  waterTourActive = true;
+  waterTourIndex = 0;
+  waterTourSeen = true;
+  svg.classList.add('is-touring');
+  button.classList.add('is-active');
+  button.setAttribute('aria-pressed', 'true');
+  $('.tour-icon', button).textContent = '■';
+  $('.tour-label', button).textContent = '停止漫游';
+
+  const tick = () => {
+    if (!waterTourActive) return;
+    groups.forEach((group, index) => group.classList.toggle('is-active', index === waterTourIndex));
+    const system = state.waterSystems[waterTourIndex];
+    if (system && status) {
+      status.textContent = `${String(waterTourIndex + 1).padStart(2, '0')} / ${system.name} · ${(system.bridgeIds || []).length} 桥`;
+    }
+    waterTourIndex += 1;
+    if (waterTourIndex >= groups.length) {
+      waterTourTimer = window.setTimeout(() => stopWaterTour(true), 1600);
+      return;
+    }
+    waterTourTimer = window.setTimeout(tick, 1600);
+  };
+  tick();
+}
+
+function stopWaterTour(completed = false) {
+  waterTourActive = false;
+  window.clearTimeout(waterTourTimer);
+  const svg = $('#water-map');
+  const button = $('#water-tour');
+  const status = $('#water-tour-status');
+  if (svg) {
+    svg.classList.remove('is-touring');
+    $$('#water-map .water-system').forEach((group) => group.classList.remove('is-active'));
+  }
+  if (button) {
+    button.classList.remove('is-active');
+    button.setAttribute('aria-pressed', 'false');
+    $('.tour-icon', button).textContent = '▶';
+    $('.tour-label', button).textContent = '水脉漫游';
+  }
+  if (status) {
+    status.textContent = completed
+      ? '漫游完成 · 点击桥点进入桥志'
+      : '8 条水脉 · 点击桥点进入桥志';
+  }
 }
 
 /* ---------------------------------------------------------

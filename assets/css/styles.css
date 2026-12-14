@@ -2129,7 +2129,7 @@ html.snap-mode .snap-page {
 .timeline-section .era-count { margin-top: 5px; font-size: 6px; }
 .timeline-section .era-track {
   height: 100%;
-  padding: 8px 18px;
+  padding: 5px 18px 8px;
   align-items: center;
   overflow-y: hidden;
 }
@@ -2254,3 +2254,109 @@ html.snap-mode .snap-page {
   .hero.snap-page { height: auto; min-height: 0; display: block; overflow: visible; padding: 20px 0; }
   .page-rail { display: none !important; }
 }
+
+/* Waterway tour + flowing-water interaction */
+.water-tour {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+.water-tour-status {
+  max-width: 290px;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: .05em;
+  color: rgba(242, 238, 228, .42);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.water-tour-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  color: #d8b982;
+  background: rgba(216, 185, 130, .08);
+  border: 1px solid rgba(216, 185, 130, .38);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: color .25s, background .25s, border-color .25s;
+}
+.water-tour-button:hover,
+.water-tour-button:focus-visible {
+  color: #172624;
+  background: #d8b982;
+  border-color: #d8b982;
+}
+.water-tour-button.is-active {
+  color: #172624;
+  background: #d8b982;
+  border-color: #d8b982;
+}
+.tour-icon { font-size: 7px; line-height: 1; }
+
+.water-system { transition: opacity .45s ease; }
+.water-system-band {
+  fill: rgba(216, 185, 130, .06);
+  stroke: rgba(216, 185, 130, .2);
+  stroke-width: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s;
+}
+.water-system-line {
+  stroke-dasharray: 3 9;
+  animation: waterDrift 16s linear infinite;
+}
+.water-system-scan {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 36 1400;
+  pointer-events: none;
+  opacity: 0;
+}
+.water-system:nth-child(2n) .water-system-line { animation-delay: -4s; }
+.water-system:nth-child(3n) .water-system-line { animation-delay: -8s; }
+.water-system.is-active .water-system-line {
+  stroke-width: 2.8;
+  stroke-dasharray: 8 5;
+  animation-duration: 3.5s;
+  filter: drop-shadow(0 0 4px rgba(216, 185, 130, .55));
+}
+.water-system.is-active .water-system-band { opacity: 1; }
+.water-system.is-active .water-system-scan {
+  opacity: .9;
+  animation: waterScan 3s linear infinite;
+}
+.water-system.is-active .water-system-line-glow { opacity: .18; }
+.water-system.is-active .water-system-label { fill: #fff8e8; }
+.water-system.is-active .water-node-halo {
+  stroke: rgba(216, 185, 130, .8);
+  animation: waterHalo 1.25s ease-out infinite;
+}
+.water-map.is-touring .water-system:not(.is-active) { opacity: .18; }
+@keyframes waterDrift { to { stroke-dashoffset: -180; } }
+@keyframes waterScan { to { stroke-dashoffset: -1436; } }
+@keyframes waterHalo {
+  0%, 100% { opacity: .18; }
+  50% { opacity: .85; }
+}
+
+@media (max-width: 760px) {
+  .water-frame-head { align-items: flex-start; flex-wrap: wrap; }
+  .water-tour { justify-content: space-between; width: 100%; }
+  .water-tour-status { max-width: 62%; font-size: 6px; }
+}
+
+/* Keep timeline content close to the top of each lane on tall screens */
+.timeline-section .era-track { align-items: flex-start; }
+.timeline-section .time-card { margin-top: 8px; padding-top: 7px; }
+.timeline-section .time-card h4 { margin-top: 4px; }
+.timeline-section .era-track::before { top: 18px; }
