@@ -2255,108 +2255,206 @@ html.snap-mode .snap-page {
   .page-rail { display: none !important; }
 }
 
-/* Waterway tour + flowing-water interaction */
-.water-tour {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  min-width: 0;
-}
-.water-tour-status {
-  max-width: 290px;
-  overflow: hidden;
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: .05em;
-  color: rgba(242, 238, 228, .42);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.water-tour-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-  padding: 6px 10px;
-  color: #d8b982;
-  background: rgba(216, 185, 130, .08);
-  border: 1px solid rgba(216, 185, 130, .38);
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: .08em;
-  cursor: pointer;
-  transition: color .25s, background .25s, border-color .25s;
-}
-.water-tour-button:hover,
-.water-tour-button:focus-visible {
-  color: #172624;
-  background: #d8b982;
-  border-color: #d8b982;
-}
-.water-tour-button.is-active {
-  color: #172624;
-  background: #d8b982;
-  border-color: #d8b982;
-}
-.tour-icon { font-size: 7px; line-height: 1; }
-
-.water-system { transition: opacity .45s ease; }
-.water-system-band {
-  fill: rgba(216, 185, 130, .06);
-  stroke: rgba(216, 185, 130, .2);
-  stroke-width: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .35s;
-}
-.water-system-line {
-  stroke-dasharray: 3 9;
-  animation: waterDrift 16s linear infinite;
-}
-.water-system-scan {
-  fill: none;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 36 1400;
-  pointer-events: none;
-  opacity: 0;
-}
-.water-system:nth-child(2n) .water-system-line { animation-delay: -4s; }
-.water-system:nth-child(3n) .water-system-line { animation-delay: -8s; }
-.water-system.is-active .water-system-line {
-  stroke-width: 2.8;
-  stroke-dasharray: 8 5;
-  animation-duration: 3.5s;
-  filter: drop-shadow(0 0 4px rgba(216, 185, 130, .55));
-}
-.water-system.is-active .water-system-band { opacity: 1; }
-.water-system.is-active .water-system-scan {
-  opacity: .9;
-  animation: waterScan 3s linear infinite;
-}
-.water-system.is-active .water-system-line-glow { opacity: .18; }
-.water-system.is-active .water-system-label { fill: #fff8e8; }
-.water-system.is-active .water-node-halo {
-  stroke: rgba(216, 185, 130, .8);
-  animation: waterHalo 1.25s ease-out infinite;
-}
-.water-map.is-touring .water-system:not(.is-active) { opacity: .18; }
-@keyframes waterDrift { to { stroke-dashoffset: -180; } }
-@keyframes waterScan { to { stroke-dashoffset: -1436; } }
-@keyframes waterHalo {
-  0%, 100% { opacity: .18; }
-  50% { opacity: .85; }
-}
-
-@media (max-width: 760px) {
-  .water-frame-head { align-items: flex-start; flex-wrap: wrap; }
-  .water-tour { justify-content: space-between; width: 100%; }
-  .water-tour-status { max-width: 62%; font-size: 6px; }
-}
-
 /* Keep timeline content close to the top of each lane on tall screens */
 .timeline-section .era-track { align-items: flex-start; }
 .timeline-section .time-card { margin-top: 8px; padding-top: 7px; }
 .timeline-section .time-card h4 { margin-top: 4px; }
-.timeline-section .era-track::before { top: 18px; }
+.timeline-section .era-track::before { display: none; }
+.timeline-section .time-card::before,
+.timeline-section .time-card::after { display: none; }
+
+/* Map interaction: flowing rivers, zoom controls, bridge inspector */
+.map-river-flow {
+  fill: none;
+  stroke: rgba(197, 227, 214, .55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 3 18;
+  pointer-events: none;
+  opacity: 0;
+}
+#bridge-map.is-flow-on .map-river-flow {
+  opacity: 1;
+  animation: mapRiverFlow 9s linear infinite;
+}
+@keyframes mapRiverFlow { to { stroke-dashoffset: -120; } }
+
+.map-controls {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(12, 28, 25, .76);
+  border: 1px solid rgba(242, 238, 228, .16);
+  backdrop-filter: blur(8px);
+}
+.map-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 6px;
+  color: rgba(242, 238, 228, .78);
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.map-controls button:hover,
+.map-controls button:focus-visible {
+  color: #172624;
+  background: #d7b37d;
+}
+#map-flow-toggle { width: auto; font-size: 8px; letter-spacing: .04em; }
+#map-flow-toggle.is-on {
+  color: #172624;
+  background: #d7b37d;
+}
+.map-zoom-level {
+  min-width: 31px;
+  padding: 0 3px;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: rgba(242, 238, 228, .42);
+  text-align: center;
+}
+
+.map-marker.is-active .marker-halo {
+  animation: markerSonar 1.8s ease-out infinite;
+}
+@keyframes markerSonar {
+  0% { opacity: .9; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(2.1); }
+}
+
+.map-inspector {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 7;
+  width: min(310px, calc(100% - 36px));
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  border-left: 2px solid #d7b37d;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .34);
+  opacity: 0;
+  transform: translateY(12px) scale(.97);
+  transition: opacity .3s var(--ease), transform .35s var(--ease);
+}
+.map-inspector[hidden] { display: none; }
+.map-inspector.is-visible { opacity: 1; transform: none; }
+.map-inspector-close {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  color: var(--paper);
+  background: rgba(20, 35, 33, .42);
+  border: 0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.map-inspector-close:hover { background: rgba(20, 35, 33, .72); }
+.map-inspector-visual {
+  position: relative;
+  height: 158px;
+  overflow: hidden;
+  background: #172a27;
+}
+.map-inspector-visual img,
+.map-inspector-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.map-inspector-visual::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: -20%;
+  width: 1px;
+  background: rgba(242, 238, 228, .7);
+  box-shadow: 0 0 12px rgba(242, 238, 228, .6);
+  animation: inspectorScan 4.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes inspectorScan { from { transform: translateX(0); } to { transform: translateX(360px); } }
+.map-inspector-stamp {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  z-index: 1;
+  padding: 3px 6px;
+  color: rgba(242, 238, 228, .72);
+  background: rgba(20, 35, 33, .6);
+  font-family: var(--mono);
+  font-size: 6px;
+  letter-spacing: .1em;
+}
+.map-inspector-body { padding: 13px 16px 14px; }
+.map-inspector-kicker {
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: .08em;
+  color: var(--seal);
+}
+.map-inspector-body h4 {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.map-inspector-meta {
+  margin-top: 4px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.map-inspector-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.map-inspector-actions a {
+  color: var(--seal);
+  font-family: var(--serif);
+  font-size: 15px;
+  text-decoration: none;
+}
+.map-inspector-actions a span { font-family: var(--mono); font-size: 10px; }
+.map-inspector-actions a:hover { text-decoration: underline; }
+.map-inspector-actions button {
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  font-size: 8px;
+  cursor: pointer;
+}
+.map-inspector-actions button:hover { color: var(--seal); }
+
+@media (max-width: 760px) {
+  .map-controls { top: 10px; right: 10px; }
+  .map-controls button { min-width: 25px; height: 25px; }
+  .map-inspector { left: 10px; bottom: 10px; width: calc(100% - 20px); }
+  .map-inspector-visual { height: 132px; }
+}

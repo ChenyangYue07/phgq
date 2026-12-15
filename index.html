@@ -175,10 +175,17 @@
                   <pattern id="mapGrid" width="72" height="72" patternUnits="userSpaceOnUse">
                     <path d="M72 0H0V72" fill="none" stroke="#cfdcd4" stroke-opacity=".055" stroke-width=".7"/>
                   </pattern>
-                </defs>
+              </defs>
                 <rect width="900" height="920" fill="url(#mapGrid)"/>
                 <g id="map-content"></g>
               </svg>
+              <div class="map-controls" role="group" aria-label="地图视图控制">
+                <button type="button" id="map-zoom-in" aria-label="放大地图">＋</button>
+                <button type="button" id="map-zoom-out" aria-label="缩小地图">－</button>
+                <button type="button" id="map-zoom-reset" aria-label="回到全图">⌂</button>
+                <span class="map-zoom-level" id="map-zoom-level">1.0×</span>
+                <button type="button" id="map-flow-toggle" class="is-on" aria-pressed="true">流线</button>
+              </div>
               <div class="map-coord">30°42′N<br>121°01′E</div>
               <div class="map-scale"><span></span>5 km</div>
               <div class="map-tip" id="map-tip" hidden></div>
@@ -186,7 +193,7 @@
             </div>
             <div class="map-caption">
               <p><span class="caption-mark">※</span> 地图为研究示意，非测绘成果；“南河头桥群”等密集点位以聚合圆表示。</p>
-              <button type="button" class="text-button" id="map-reset">重置视图</button>
+              <button type="button" class="text-button" id="map-reset">清除筛选</button>
             </div>
           </div>
 
@@ -262,13 +269,7 @@
         <div class="water-frame reveal">
           <div class="water-frame-head">
             <span>平湖桥—水关系图</span>
-            <div class="water-tour">
-              <span class="water-tour-status" id="water-tour-status" aria-live="polite">8 条水脉 · 点击桥点进入桥志</span>
-              <button class="water-tour-button" type="button" id="water-tour" aria-pressed="false">
-                <span class="tour-icon" aria-hidden="true">▶</span>
-                <span class="tour-label">水脉漫游</span>
-              </button>
-            </div>
+            <span>桥点 = 古桥 · 曲线 = 水脉 · 标签 = 所属水系</span>
           </div>
           <div class="water-scroll" id="water-scroll">
             <svg id="water-map" viewBox="0 0 1280 940" role="img" aria-label="平湖古桥与八条水系的关系图"></svg>
