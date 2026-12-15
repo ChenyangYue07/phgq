@@ -20,7 +20,6 @@ const state = {
   mapInspector: null,
   mapView: { x: 0, y: 0, w: 900, h: 920 },
   mapRaf: null,
-  mapFlow: true,
   trivia: [],
   triviaIndex: 0
 };
@@ -839,17 +838,6 @@ function setupMapEvents() {
   const stage = $('#map-stage');
   if (!map || !stage) return;
 
-  const flowToggle = $('#map-flow-toggle');
-  const setFlow = (on) => {
-    state.mapFlow = on;
-    map.classList.toggle('is-flow-on', on);
-    if (flowToggle) {
-      flowToggle.classList.toggle('is-on', on);
-      flowToggle.setAttribute('aria-pressed', String(on));
-    }
-  };
-  flowToggle?.addEventListener('click', () => setFlow(!state.mapFlow));
-  setFlow(state.mapFlow);
   $('#map-zoom-in')?.addEventListener('click', () => zoomMap(0.78));
   $('#map-zoom-out')?.addEventListener('click', () => zoomMap(1.28));
   $('#map-zoom-reset')?.addEventListener('click', () => {
@@ -985,22 +973,41 @@ function showClusterPopover(ids) {
   if (!stage || !bridges.length) return;
   const groupNames = [...new Set(bridges.map((bridge) => bridge.group).filter(Boolean))];
   const title = groupNames.length === 1 ? groupNames[0] : `${bridges.length} 座相邻古桥`;
+  const photos = bridges.filter((bridge) => bridge.image?.src).slice(0, 3);
+  const visualSet = photos.length ? photos : [bridges[0]];
   const popover = document.createElement('div');
-  popover.className = 'map-popover';
+  popover.className = 'map-popover map-popover-cluster';
   popover.innerHTML = `
     <button class="map-popover-close" type="button" aria-label="关闭桥群列表">×</button>
+    <div class="cluster-visual" style="grid-template-columns:repeat(${visualSet.length}, 1fr)">
+      ${visualSet.map((bridge) => `
+        <figure class="cluster-photo">
+          ${bridge.image?.src
+            ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="lazy">`
+            : bridgeScene(bridge)}
+          <figcaption>${escapeHtml(bridge.name)}</figcaption>
+        </figure>`).join('')}
+      <span class="cluster-photo-count">${photos.length ? `${photos.length} 张实景` : '桥影示意'} · ${bridges.length} 桥</span>
+    </div>
     <p class="map-popover-label">BRIDGE CLUSTER</p>
     <h4>${escapeHtml(title)}</h4>
     <div class="map-popover-list">
       ${bridges.map((bridge) => `
-        <a href="#bridge/${encodeURIComponent(bridge.id)}">
-          <span>${escapeHtml(bridge.name)}</span>
-          <small>${escapeHtml(bridge.era?.label || '年代待考')}</small>
+        <a class="cluster-item" href="#bridge/${encodeURIComponent(bridge.id)}">
+          <span class="cluster-thumb">${bridge.image?.src
+            ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="lazy">`
+            : bridgeScene(bridge)}</span>
+          <span class="cluster-item-text">
+            <span>${escapeHtml(bridge.name)}</span>
+            <small>${escapeHtml(bridge.era?.label || '年代待考')}</small>
+          </span>
           <i>↗</i>
         </a>`).join('')}
     </div>`;
   stage.appendChild(popover);
   state.mapPopover = popover;
+  const cluster = $$('#map-content .map-cluster').find((node) => node.dataset.ids === ids.join(','));
+  cluster?.classList.add('is-open');
   popover.querySelector('.map-popover-close').focus({ preventScroll: true });
 }
 
@@ -1009,6 +1016,7 @@ function closeMapPopover() {
     state.mapPopover.remove();
     state.mapPopover = null;
   }
+  $$('#map-content .map-cluster.is-open').forEach((cluster) => cluster.classList.remove('is-open'));
 }
 
 function openBridgeInspector(bridge) {
