@@ -157,6 +157,16 @@ function setupGlobalEvents() {
     window.history.pushState(null, '', href);
   });
 
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-detail-map-expand]')) {
+      openDetailMap();
+      return;
+    }
+    if (event.target.closest('[data-detail-map-close]') || event.target.classList.contains('map-lightbox')) {
+      closeDetailMap();
+    }
+  });
+
   let wheelLocked = false;
   window.addEventListener('wheel', (event) => {
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
@@ -213,6 +223,7 @@ function setupGlobalEvents() {
     if (event.key === 'Escape') {
       closeMapPopover();
       closeMapInspector();
+      closeDetailMap();
       hideMapTip();
       if ($('#nav-toggle')?.getAttribute('aria-expanded') === 'true') {
         $('#nav-toggle').click();
@@ -278,6 +289,7 @@ function setActivePage(hash) {
 function setPage(view) {
   const home = $('#home-view');
   const detail = $('#detail-view');
+  if (view !== 'detail') closeDetailMap();
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
   document.documentElement.classList.toggle('snap-mode', view === 'home');
@@ -1364,7 +1376,19 @@ function renderDetail(bridge) {
     <nav class="detail-pager" aria-label="相邻古桥">
       <a href="#bridge/${encodeURIComponent(prev.id)}"><span>← PREVIOUS</span><strong>${escapeHtml(prev.name)}</strong></a>
       <a href="#bridge/${encodeURIComponent(next.id)}"><span>NEXT →</span><strong>${escapeHtml(next.name)}</strong></a>
-    </nav>`;
+    </nav>
+
+    <div class="map-lightbox" id="detail-map-lightbox" hidden>
+      <div class="map-lightbox-card" role="dialog" aria-modal="true" aria-labelledby="detail-map-title">
+        <button class="map-lightbox-close" type="button" data-detail-map-close aria-label="关闭放大的位置图">×</button>
+        <div class="map-lightbox-head">
+          <span>LOCATION / 位置示意</span>
+          <h3 id="detail-map-title">${escapeHtml(bridge.name)} · 位置图</h3>
+        </div>
+        <div class="map-lightbox-map">${miniMapSVG(bridge, true)}</div>
+        <p class="map-lightbox-note">${escapeHtml(bridge.location?.note || '地图为研究示意，非测绘成果。')}</p>
+      </div>
+    </div>`;
 }
 
 function renderTextSection(bridge) {
@@ -1374,7 +1398,7 @@ function renderTextSection(bridge) {
   if (!quotes.length && !couplets.length && !poems.length && !bridge.coupletNote) return '';
   return `
     <section class="detail-section">
-      <div class="detail-section-head"><span class="ds-index">03</span><h3>石上的文字</h3><span class="ds-line"></span></div>
+      <div class="detail-section-head"><span class="ds-index">03</span><h3>文献与题咏</h3><span class="ds-line"></span></div>
       ${quotes.length ? `<div class="quote-stack">${quotes.map((quote) => `
         <article class="quote-card">
           <blockquote>${escapeHtml(quote.text)}</blockquote>
@@ -1429,28 +1453,66 @@ function formatCoords(bridge) {
 }
 
 function miniMap(bridge) {
+  return `<div class="mini-location">
+    <button class="mini-map-expand" type="button" data-detail-map-expand aria-label="放大${escapeAttr(bridge.name)}位置图">
+      <span aria-hidden="true">⤢</span><span>放大</span>
+    </button>
+    ${miniMapSVG(bridge)}
+    <span class="mini-label">${escapeHtml(bridge.location?.town || '')} / SCHEMATIC</span>
+  </div>`;
+}
+
+function miniMapSVG(bridge, focus = false) {
   if (!state.projection) return '';
   const path = geometryToPath(
     state.geometry.features ? state.geometry.features[0].geometry : state.geometry.geometry,
     state.projection.project
   );
   let point = '';
+  let focusX = null;
+  let focusY = null;
   if (bridge.location?.lat != null) {
     const [x, y] = state.projection.project(bridge.location.lng, bridge.location.lat);
+    focusX = x;
+    focusY = y;
     point = `
       <line x1="${x}" y1="${y - 55}" x2="${x}" y2="${y - 13}" stroke="rgba(215,179,125,.7)" stroke-width=".8" stroke-dasharray="2 2"/>
       <circle cx="${x}" cy="${y}" r="11" fill="none" stroke="rgba(215,179,125,.5)"></circle>
       <circle cx="${x}" cy="${y}" r="4" fill="#d7b37d"></circle>
       <text x="${x + 16}" y="${y + 4}" fill="#d7b37d" font-size="9" font-family="serif">${escapeHtml(bridge.name)}</text>`;
   }
-  return `<div class="mini-location">
-    <svg viewBox="0 0 900 920" role="img" aria-label="${escapeAttr(bridge.name)}位置示意">
-      <rect width="900" height="920" fill="#172a27"></rect>
-      <path d="${path}" fill="rgba(137,165,151,.1)" stroke="rgba(200,216,204,.42)" stroke-width="1.2"></path>
-      ${point}
-    </svg>
-    <span class="mini-label">${escapeHtml(bridge.location?.town || '')} / SCHEMATIC</span>
-  </div>`;
+  let viewBox = '0 0 900 920';
+  if (focus && focusX != null) {
+    const zoomW = 480;
+    const zoomH = (zoomW * 920) / 900;
+    const vx = Math.min(Math.max(0, focusX - zoomW / 2), 900 - zoomW);
+    const vy = Math.min(Math.max(0, focusY - zoomH / 2), 920 - zoomH);
+    viewBox = `${vx} ${vy} ${zoomW} ${zoomH}`;
+  }
+  return `<svg viewBox="${viewBox}" role="img" aria-label="${escapeAttr(bridge.name)}位置示意">
+    <rect width="900" height="920" fill="#172a27"></rect>
+    <path d="${path}" fill="rgba(137,165,151,.1)" stroke="rgba(200,216,204,.42)" stroke-width="1.2"></path>
+    ${point}
+  </svg>`;
+}
+
+function openDetailMap() {
+  const modal = $('#detail-map-lightbox');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('map-modal-open');
+  window.requestAnimationFrame(() => {
+    modal.classList.add('is-open');
+    modal.querySelector('.map-lightbox-close')?.focus({ preventScroll: true });
+  });
+}
+
+function closeDetailMap() {
+  const modal = $('#detail-map-lightbox');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.hidden = true;
+  document.body.classList.remove('map-modal-open');
 }
 
 /* ---------------------------------------------------------

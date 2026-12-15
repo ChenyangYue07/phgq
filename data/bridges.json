@@ -148,9 +148,9 @@
       }
     ],
     "version": "1.0.0",
-    "generatedAt": "2026-12-13T09:58:09+00:00",
+    "generatedAt": "2026-12-15T12:32:40+00:00",
     "generatedBy": "scripts/extract_bridges.py",
-    "datasetHash": "eae3562ccc614f0c",
+    "datasetHash": "2cd713164b1aacd3",
     "accessed": "2026-12-13",
     "stats": {
       "total": 21,
@@ -165,7 +165,7 @@
       "waterSystems": 8,
       "photos": 11,
       "couplets": 4,
-      "trivia": 44,
+      "trivia": 43,
       "dynasties": {
         "民国": 2,
         "清": 12,
@@ -2337,8 +2337,7 @@
       "couplets": [],
       "poems": [],
       "trivia": [
-        "一座桥能成为“景”：说明它的价值不只在交通，也在视觉与地方情感。",
-        "没有坐标的历史桥，是否还应该出现在地图上？本站选择让它暂时缺席，改用文字定位。"
+        "一座桥能成为“景”：说明它的价值不只在交通，也在视觉与地方情感。"
       ],
       "tags": [
         "文献存名",

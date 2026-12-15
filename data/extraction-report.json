@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T09:58:09+00:00",
-  "datasetHash": "eae3562ccc614f0c",
+  "generatedAt": "2026-12-15T12:32:40+00:00",
+  "datasetHash": "2cd713164b1aacd3",
   "pipeline": [
     "嘉兴市政府 CMS 列表 API → data/raw/jiaxing_col1536217_list.json",
     "平湖古桥词条 → data/raw/*.html",
@@ -21,7 +21,7 @@
     "waterSystems": 8,
     "photos": 11,
     "couplets": 4,
-    "trivia": 44,
+    "trivia": 43,
     "dynasties": {
       "民国": 2,
       "清": 12,
