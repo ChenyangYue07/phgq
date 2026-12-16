@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', init);
 async function init() {
   setupHeader();
   setupGlobalEvents();
+  setupAtlasChrome();
   setupMapEvents();
   try {
     await loadData();
@@ -171,9 +172,11 @@ function setupGlobalEvents() {
   let wheelLocked = false;
   window.addEventListener('wheel', (event) => {
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
+    if (document.body.classList.contains('map-immersive')) return;
+    if ($('#atlas-panel')?.classList.contains('is-open')) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 4) return;
     if (event.ctrlKey || event.metaKey) return;
-    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
 
     const direction = event.deltaY > 0 ? 1 : -1;
     const list = event.target.closest('.bridge-list');
@@ -195,7 +198,9 @@ function setupGlobalEvents() {
 
   document.addEventListener('keydown', (event) => {
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
-    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (document.body.classList.contains('map-immersive')) return;
+    if ($('#atlas-panel')?.classList.contains('is-open')) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key !== 'PageDown' && event.key !== 'PageUp') return;
     const direction = event.key === 'PageDown' ? 1 : -1;
     const next = getPageIndex() + direction;
@@ -217,14 +222,16 @@ function setupGlobalEvents() {
     if (meta && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (!$('#home-view').hidden) {
-        $('#bridge-search')?.focus();
         scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
+        setAtlasDrawer(true);
       }
     }
     if (event.key === 'Escape') {
       closeMapPopover();
       closeMapInspector();
       closeDetailMap();
+      setAtlasDrawer(false);
+      setAtlasImmersive(false);
       hideMapTip();
       if ($('#nav-toggle')?.getAttribute('aria-expanded') === 'true') {
         $('#nav-toggle').click();
@@ -236,6 +243,7 @@ function setupGlobalEvents() {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const id = entry.target.id;
+      document.body.classList.toggle('atlas-active', id === 'atlas');
       $$('.desktop-nav a').forEach((link) => {
         link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
       });
@@ -250,6 +258,10 @@ function setupGlobalEvents() {
 function scrollToPage(hash, behavior = 'smooth') {
   const target = document.querySelector(hash);
   if (!target) return;
+  if (hash !== '#atlas') {
+    setAtlasDrawer(false);
+    if (document.body.classList.contains('map-immersive')) setAtlasImmersive(false);
+  }
   const top = hash === '#top'
     ? 0
     : target.getBoundingClientRect().top + window.scrollY - 68;
@@ -287,6 +299,47 @@ function setActivePage(hash) {
   });
 }
 
+function setAtlasDrawer(open) {
+  const panel = $('#atlas-panel');
+  if (!panel) return;
+  const scrim = $('#atlas-panel-scrim');
+  const toggle = $('#atlas-panel-toggle');
+  panel.classList.toggle('is-open', open);
+  scrim?.classList.toggle('is-open', open);
+  toggle?.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('atlas-drawer-open', open);
+  if ('inert' in panel) panel.inert = !open;
+  if (open) {
+    window.setTimeout(() => $('#bridge-search')?.focus({ preventScroll: true }), 260);
+  }
+}
+
+function setAtlasImmersive(on) {
+  const section = $('#atlas');
+  const button = $('#map-immersive');
+  if (!section) return;
+  section.classList.toggle('is-immersive', on);
+  document.body.classList.toggle('map-immersive', on);
+  if (button) {
+    button.setAttribute('aria-pressed', String(on));
+    button.setAttribute('aria-label', on ? '退出沉浸模式' : '沉浸模式');
+    button.setAttribute('title', on ? '退出沉浸模式' : '沉浸模式');
+    button.textContent = on ? '⤢' : '⛶';
+  }
+  if (on) setAtlasDrawer(false);
+}
+
+function setupAtlasChrome() {
+  const panel = $('#atlas-panel');
+  if (panel && 'inert' in panel) panel.inert = true;
+  $('#atlas-panel-toggle')?.addEventListener('click', () => setAtlasDrawer(!panel?.classList.contains('is-open')));
+  $('#atlas-panel-close')?.addEventListener('click', () => setAtlasDrawer(false));
+  $('#atlas-panel-scrim')?.addEventListener('click', () => setAtlasDrawer(false));
+  const immersive = $('#map-immersive');
+  immersive?.setAttribute('aria-pressed', 'false');
+  immersive?.addEventListener('click', () => setAtlasImmersive(!document.body.classList.contains('map-immersive')));
+}
+
 function setPage(view) {
   const home = $('#home-view');
   const detail = $('#detail-view');
@@ -299,9 +352,12 @@ function setPage(view) {
   $$('.desktop-nav a').forEach((link) => link.classList.remove('is-current'));
   if (view === 'home') setActivePage('#top');
   if (view !== 'home') {
+    document.body.classList.remove('atlas-active');
     closeMapPopover();
     closeMapInspector();
     resetMapView(false);
+    setAtlasDrawer(false);
+    setAtlasImmersive(false);
     $('#site-header').classList.remove('is-inverted');
   }
 }
