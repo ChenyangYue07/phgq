@@ -87,6 +87,7 @@ function renderAll() {
   renderMap();
   renderTimeline();
   renderWaterMap();
+  setupWaterHover();
   renderTrivia();
   setupRevealObserver();
 }
@@ -1188,6 +1189,29 @@ function renderWaterMap() {
   });
   content.push(`<text class="water-note" x="32" y="${height - 16}">SURFACE: 桥点按水脉归类 · 横向为阅读顺序，非实际地理流向 · 点击桥名进入桥志</text>`);
   svg.innerHTML = content.join('');
+}
+
+function setupWaterHover() {
+  const svg = $('#water-map');
+  if (!svg || svg.dataset.hoverBound === 'true') return;
+  svg.dataset.hoverBound = 'true';
+  const clear = () => $$('#water-map .water-system.is-flowing').forEach((group) => group.classList.remove('is-flowing'));
+  const activate = (target) => {
+    const bridge = target.closest?.('.water-bridge');
+    clear();
+    if (bridge) bridge.closest('.water-system')?.classList.add('is-flowing');
+  };
+  svg.addEventListener('pointerover', (event) => activate(event.target));
+  svg.addEventListener('pointerout', (event) => {
+    if (event.relatedTarget?.closest?.('.water-bridge')) return;
+    clear();
+  });
+  svg.addEventListener('pointerleave', clear);
+  svg.addEventListener('focusin', (event) => activate(event.target));
+  svg.addEventListener('focusout', (event) => {
+    if (event.relatedTarget?.closest?.('.water-bridge')) return;
+    clear();
+  });
 }
 
 /* ---------------------------------------------------------

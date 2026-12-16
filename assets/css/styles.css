@@ -1331,6 +1331,24 @@ hr { border: 0; border-top: 1px solid var(--line); }
 }
 .water-system-line { fill: none; stroke-width: 1.2; opacity: .48; }
 .water-system-line-glow { fill: none; stroke-width: 12; opacity: .04; }
+.water-system-line { transition: stroke-width .25s, opacity .25s; }
+.water-system.is-flowing .water-system-line {
+  stroke-width: 2.1;
+  stroke-dasharray: 5 9;
+  animation: waterHoverFlow 1.25s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(216, 185, 130, .45));
+}
+.water-system.is-flowing .water-system-line-glow { opacity: .16; }
+.water-system.is-flowing .water-system-label { fill: #fff8e8; }
+.water-system.is-flowing .water-node-halo {
+  stroke: rgba(216, 185, 130, .75);
+  animation: waterHoverPulse 1.25s ease-out infinite;
+}
+@keyframes waterHoverFlow { to { stroke-dashoffset: -56; } }
+@keyframes waterHoverPulse {
+  0%, 100% { opacity: .18; }
+  50% { opacity: .85; }
+}
 .water-system-label {
   font-family: var(--serif);
   font-size: 16px;
@@ -1411,8 +1429,8 @@ hr { border: 0; border-top: 1px solid var(--line); }
   position: relative;
   display: flex;
   flex-direction: column;
-  flex: 0 0 min(405px, 82vw);
-  min-height: 420px;
+  flex: 0 0 min(425px, 82vw);
+  min-height: 450px;
   padding: 26px 26px 24px;
   overflow: hidden;
   scroll-snap-align: start;
@@ -1455,7 +1473,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .trivia-card p {
   margin-top: 14px;
   font-family: var(--serif);
-  font-size: clamp(20px, 2vw, 25px);
+  font-size: clamp(23px, 2.2vw, 28px);
   line-height: 1.65;
   letter-spacing: .01em;
 }
@@ -1469,7 +1487,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
   border-top: 1px solid currentColor;
   border-color: rgba(127, 127, 120, .22);
 }
-.trivia-card-foot strong { display: block; font-family: var(--serif); font-size: 14px; font-weight: 500; }
+.trivia-card-foot strong { display: block; font-family: var(--serif); font-size: 16px; font-weight: 500; }
 .trivia-card-foot small { display: block; margin-top: 3px; font-family: var(--mono); font-size: 6px; letter-spacing: .08em; opacity: .48; }
 .trivia-open {
   flex: 0 0 auto;
@@ -1928,8 +1946,8 @@ hr { border: 0; border-top: 1px solid var(--line); }
   .water-frame-head { display: block; line-height: 1.9; }
   .water-frame-head span:last-child { display: block; opacity: .6; }
   .water-scroll svg { min-width: 920px; }
-  .trivia-card { min-height: 380px; padding: 22px; }
-  .trivia-card p { font-size: 21px; }
+  .trivia-card { min-height: 400px; padding: 22px; }
+  .trivia-card p { font-size: 23px; }
   .trivia-card .trivia-topic { margin-top: 32px; }
   .trivia-actions .text-button { display: none; }
   .select-label select { width: 100%; }
@@ -2177,7 +2195,7 @@ html.snap-mode .snap-page {
   padding-bottom: 10px;
 }
 .trivia-section .trivia-card {
-  height: min(420px, 100%);
+  height: min(450px, 100%);
   min-height: 0;
 }
 
@@ -2658,6 +2676,21 @@ body.map-modal-open { overflow: hidden; }
   overflow: hidden;
   border: 1px solid var(--line);
   background: #172a27;
+}
+.map-lightbox.is-open .map-lightbox-map {
+  animation: detailMapReveal .62s cubic-bezier(.22, 1, .36, 1) both;
+}
+.map-lightbox.is-open .map-lightbox-map svg {
+  transform-origin: center;
+  animation: detailMapZoom .82s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes detailMapReveal {
+  from { clip-path: inset(0 100% 0 0); opacity: .35; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes detailMapZoom {
+  from { transform: scale(1.07); filter: blur(2px); }
+  to { transform: scale(1); filter: blur(0); }
 }
 .map-lightbox-map svg {
   width: 100%;
