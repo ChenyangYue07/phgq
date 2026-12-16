@@ -660,11 +660,12 @@ function renderBridgeList() {
   }
   list.innerHTML = state.filtered.map((bridge, index) => {
     const mapped = bridge.mapVisible && bridge.location?.lat != null;
+    const hasPhoto = Boolean(bridge.image?.src);
     return `
       <a class="bridge-row" href="#bridge/${encodeURIComponent(bridge.id)}" data-bridge-id="${bridge.id}" role="listitem">
         <span class="row-no">${String(index + 1).padStart(2, '0')}</span>
         <span class="row-main">
-          <h4>${escapeHtml(bridge.name)}${mapped ? '' : '<span class="row-badge unmapped">未落图</span>'}</h4>
+          <h4>${escapeHtml(bridge.name)}${mapped ? '' : '<span class="row-badge unmapped" title="暂无可靠坐标，未落图">未落图</span>'}${hasPhoto ? '' : '<span class="row-badge no-photo" title="暂无可靠实景照片，使用桥影示意">无实景</span>'}</h4>
           <p>${escapeHtml(bridge.era?.label || '年代待考')} · ${escapeHtml(bridge.location?.town || '')} · ${escapeHtml(bridge.architecture?.type || '形制待考')}</p>
         </span>
         <span class="row-side">
@@ -1430,6 +1431,40 @@ function renderTrivia() {
   });
   rail.addEventListener('scroll', updateTriviaProgress, { passive: true });
   updateTriviaProgress();
+  setupTriviaTilt();
+}
+
+function setupTriviaTilt() {
+  const rail = $('#trivia-rail');
+  if (!rail || rail.dataset.tiltBound === 'true' || reducedMotion) return;
+  rail.dataset.tiltBound = 'true';
+  const reset = (card) => {
+    if (!card) return;
+    card.style.removeProperty('--rx');
+    card.style.removeProperty('--ry');
+    card.style.removeProperty('--mx');
+    card.style.removeProperty('--my');
+  };
+  rail.addEventListener('pointermove', (event) => {
+    const card = event.target.closest?.('.trivia-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    card.style.setProperty('--rx', `${((0.5 - y) * 5).toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
+  });
+  rail.addEventListener('pointerout', (event) => {
+    const card = event.target.closest?.('.trivia-card');
+    if (!card) return;
+    const next = event.relatedTarget?.closest?.('.trivia-card');
+    if (next !== card) reset(card);
+  });
+  rail.addEventListener('pointerleave', () => {
+    $$('.trivia-card', rail).forEach(reset);
+  });
 }
 
 function scrollTrivia(direction) {
