@@ -75,9 +75,31 @@ async function loadData() {
   state.sources = data.sources || [];
   state.sourceById = new Map(state.sources.map((source) => [source.id, source]));
   state.waterSystems = data.meta?.waterSystems || [];
-  state.geometry = await geoResponse.json();
+  state.geometry = keepMainland(await geoResponse.json());
   state.projection = makeProjection(state.geometry);
   state.filtered = state.bridges.slice();
+}
+
+function keepMainland(geo) {
+  const feature = geo?.features?.[0];
+  const geometry = feature?.geometry;
+  if (!geometry || geometry.type !== 'MultiPolygon' || !geometry.coordinates?.length) return geo;
+  let largest = null;
+  let largestArea = -1;
+  geometry.coordinates.forEach((polygon) => {
+    const ring = polygon[0] || [];
+    let area = 0;
+    for (let i = 0; i < ring.length - 1; i += 1) {
+      area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+    }
+    area = Math.abs(area);
+    if (area > largestArea) {
+      largestArea = area;
+      largest = polygon;
+    }
+  });
+  if (largest) feature.geometry = { ...geometry, coordinates: [largest] };
+  return geo;
 }
 
 function renderAll() {
