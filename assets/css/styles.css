@@ -3153,22 +3153,28 @@ body.map-immersive .page-rail { display: none; }
   backdrop-filter: blur(8px);
 }
 
-/* Timeline and trivia interaction */
+/* Timeline and trivia interaction: flowing water */
 .era-lane {
-  transition: background .3s ease;
+  transition: background .4s ease;
 }
 .era-lane:hover {
-  background: linear-gradient(90deg, rgba(216, 185, 130, .08), transparent 52%);
+  background-image: linear-gradient(100deg, transparent 0%, rgba(120, 149, 138, .1) 25%, rgba(216, 185, 130, .09) 50%, rgba(120, 149, 138, .1) 75%, transparent 100%);
+  background-size: 220% 100%;
+  animation: eraCurrent 7s linear infinite;
+}
+@keyframes eraCurrent {
+  from { background-position: 190% 0; }
+  to { background-position: -90% 0; }
 }
 .era-label .era-name {
-  transition: color .25s ease, transform .25s var(--ease);
+  transition: color .4s ease, transform .45s var(--ease);
 }
 .era-lane:hover .era-label .era-name {
   color: var(--seal);
   transform: translateX(4px);
 }
 .timeline-section .time-card {
-  transition: transform .25s var(--ease), opacity .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  transition: transform .5s var(--ease), opacity .35s ease, border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
 }
 .timeline-section .era-lane:has(.time-card:hover) .time-card:not(:hover) {
   opacity: .58;
@@ -3176,24 +3182,33 @@ body.map-immersive .page-rail { display: none; }
 .timeline-section .time-card:hover {
   z-index: 3;
   opacity: 1;
-  transform: translateY(-5px) scale(1.025);
-  border-color: var(--seal);
-  box-shadow: 0 18px 38px rgba(40, 54, 48, .16);
+  border-color: rgba(168, 131, 75, .52);
+  background-color: var(--white);
+  background-image: linear-gradient(105deg, transparent 35%, rgba(216, 185, 130, .16) 50%, transparent 65%);
+  background-size: 210% 100%;
+  box-shadow: 0 16px 34px rgba(40, 54, 48, .12);
+  animation: timeCardFloat 4.8s ease-in-out infinite, timeCardSheen 4.2s linear infinite;
+}
+@keyframes timeCardFloat {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes timeCardSheen {
+  from { background-position: 190% 0; }
+  to { background-position: -80% 0; }
 }
 .timeline-section .time-card:hover h4 { color: var(--seal); }
 .timeline-section .time-card:hover .time-year { letter-spacing: .13em; }
-.timeline-section .time-card:active { transform: translateY(-1px) scale(.985); }
 
 .trivia-card {
-  --rx: 0deg;
-  --ry: 0deg;
   --mx: 50%;
   --my: 50%;
-  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform .18s ease-out, box-shadow .35s ease, background .35s ease, border-color .35s ease;
+  transform: none;
+  transition: transform .45s var(--ease), box-shadow .4s ease, background .4s ease, border-color .4s ease;
 }
 .trivia-card:hover {
-  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+  transform: translateY(-3px);
+  animation: triviaFloat 5.4s ease-in-out infinite;
 }
 .trivia-card::after {
   content: "";
@@ -3201,15 +3216,43 @@ body.map-immersive .page-rail { display: none; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(216, 185, 130, .2), transparent 62%);
+  background:
+    radial-gradient(300px circle at var(--mx) var(--my), rgba(216, 185, 130, .23), transparent 62%),
+    linear-gradient(105deg, transparent 30%, rgba(242, 238, 228, .1) 50%, transparent 70%);
+  background-size: auto, 210% 100%;
+  background-position: center, 190% 0;
   opacity: 0;
-  transition: opacity .25s ease;
+  transition: opacity .4s ease;
 }
-.trivia-card:hover::after { opacity: 1; }
+.trivia-card:hover::after {
+  opacity: 1;
+  animation: triviaFlow 5s linear infinite;
+}
+@keyframes triviaFlow {
+  from { background-position: center, 190% 0; }
+  to { background-position: center, -80% 0; }
+}
+@keyframes triviaFloat {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(-6px); }
+}
 .trivia-card > * { position: relative; z-index: 1; }
 
+.map-marker:focus,
+.map-cluster:focus { outline: none; }
+.map-marker:focus-visible,
+.map-cluster:focus-visible {
+  outline: 1px solid rgba(215, 179, 125, .9);
+  outline-offset: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .timeline-section .time-card:hover { transform: none; }
+  .era-lane:hover,
+  .timeline-section .time-card:hover,
+  .trivia-card:hover,
+  .trivia-card:hover::after { animation: none; }
+  .timeline-section .time-card:hover { transform: translateY(-3px); }
   .trivia-card,
   .trivia-card:hover { transform: none; }
+  .trivia-card:hover::after { opacity: .7; }
 }

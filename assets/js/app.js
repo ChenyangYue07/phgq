@@ -1440,8 +1440,6 @@ function setupTriviaTilt() {
   rail.dataset.tiltBound = 'true';
   const reset = (card) => {
     if (!card) return;
-    card.style.removeProperty('--rx');
-    card.style.removeProperty('--ry');
     card.style.removeProperty('--mx');
     card.style.removeProperty('--my');
   };
@@ -1453,8 +1451,6 @@ function setupTriviaTilt() {
     const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
     card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
     card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-    card.style.setProperty('--rx', `${((0.5 - y) * 5).toFixed(2)}deg`);
-    card.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
   });
   rail.addEventListener('pointerout', (event) => {
     const card = event.target.closest?.('.trivia-card');
@@ -1769,6 +1765,10 @@ function bridgeScene(bridge) {
   } else {
     archCenters.push(450);
   }
+  const pierCenters = [];
+  for (let i = 1; i < arches; i += 1) {
+    pierCenters.push(450 + (i - arches / 2) * 115);
+  }
   const bodyPath = 'M90 500 C215 488 293 454 363 405 C422 365 481 361 541 362 C600 363 659 389 710 430 C748 460 778 483 810 500 L810 570 L90 570 Z';
   const archesMarkup = archCenters.map((x, index) => {
     const edge = arches > 2 && (index === 0 || index === arches - 1);
@@ -1778,7 +1778,7 @@ function bridgeScene(bridge) {
     ? `<g>
         <rect x="120" y="459" width="660" height="17" fill="${palette[2]}" opacity=".92"></rect>
         <rect x="120" y="476" width="660" height="4" fill="${palette[3]}" opacity=".28"></rect>
-        ${archCenters.map((x) => `<rect x="${x - 8}" y="476" width="16" height="94" fill="${palette[2]}" opacity=".9"></rect>`).join('')}
+        ${pierCenters.map((x) => `<rect x="${x - 8}" y="476" width="16" height="94" fill="${palette[2]}" opacity=".9"></rect>`).join('')}
       </g>`
     : `<g mask="url(#sceneMask-${bridge.id})">
         <path d="${bodyPath}" fill="${palette[2]}" opacity=".93"></path>
@@ -1812,12 +1812,6 @@ function bridgeScene(bridge) {
       </g>
       <g opacity=".92">
         ${bridgeShape}
-        <g stroke="${palette[2]}" stroke-width="2" opacity=".7">
-          <line x1="180" y1="486" x2="180" y2="570"></line>
-          <line x1="278" y1="468" x2="278" y2="570"></line>
-          <line x1="628" y1="478" x2="628" y2="570"></line>
-          <line x1="734" y1="493" x2="734" y2="570"></line>
-        </g>
       </g>
       <g fill="${palette[2]}" opacity=".5">
         <path d="M140 618h90l-13 14h-66Z"></path>
