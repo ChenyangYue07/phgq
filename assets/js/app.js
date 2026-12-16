@@ -595,6 +595,38 @@ function applyFilters(renderMapToo = true) {
   $('#result-count').textContent = count;
   if ($('#atlas-panel-count')) $('#atlas-panel-count').textContent = count;
   $('#list-foot-count').textContent = count;
+  updateSearchFeedback(count);
+  if (state.filters.q.trim()) $('#map-empty').hidden = true;
+  const query = state.filters.q.trim();
+  if (renderMapToo && query && count === 1) {
+    const bridge = state.filtered[0];
+    if (bridge.mapVisible && bridge.location?.lat != null && bridge.location?.lng != null) {
+      window.setTimeout(() => {
+        if (state.filters.q.trim() === query) focusMapOnBridge(bridge);
+      }, 180);
+    }
+  }
+}
+
+function updateSearchFeedback(count) {
+  const feedback = $('#search-feedback');
+  if (!feedback) return;
+  const query = state.filters.q.trim();
+  if (!query) {
+    feedback.hidden = true;
+    feedback.textContent = '';
+    return;
+  }
+  const mapped = state.filtered.filter((bridge) => bridge.mapVisible && bridge.location?.lat != null).length;
+  feedback.hidden = false;
+  feedback.classList.toggle('is-empty', count === 0);
+  if (count === 0) {
+    feedback.textContent = `没有找到“${query}”相关古桥，试试“太平桥”或“南河头”`;
+    return;
+  }
+  const names = state.filtered.slice(0, 3).map((bridge) => bridge.name).join('、');
+  const suffix = count > 3 ? ' 等' : '';
+  feedback.textContent = `找到 ${count} 座相关古桥${mapped < count ? '（部分未落图）' : ''}：${names}${suffix}`;
 }
 
 function renderBridgeList() {
@@ -839,7 +871,11 @@ function renderMap() {
     ${markers}
     <text class="map-note" x="26" y="890">PINGHU / SCHEMATIC MAP · NOT FOR NAVIGATION</text>
   `;
-  $('#map-empty').hidden = visible.length > 0;
+  const searching = Boolean(state.filters.q.trim());
+  if (searching) {
+    $$('#map-content .map-marker, #map-content .map-cluster').forEach((node) => node.classList.add('is-search-hit'));
+  }
+  $('#map-empty').hidden = searching || visible.length > 0;
   $('#map-empty').textContent = state.filtered.length
     ? '当前筛选下没有落图桥点'
     : '水面空空，试试清除筛选';
@@ -853,7 +889,7 @@ function renderMapLiterature() {
   if (!host) return;
   const picks = [];
   const add = (item) => {
-    if (!item?.text || item.text.length < 10 || item.text.length > 68) return;
+    if (!item?.text || item.text.length < 6 || item.text.length > 50) return;
     if (picks.some((entry) => entry.text === item.text)) return;
     picks.push(item);
   };
