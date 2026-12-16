@@ -167,7 +167,12 @@
                 <span><i class="legend-dot point"></i>文保点 / 其他</span>
                 <span><i class="legend-ring"></i>桥群</span>
               </div>
-              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span>21</span></button>
+              <div class="search-box map-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <input type="search" id="bridge-search" placeholder="搜桥名、别名、村镇或河道" aria-label="搜索古桥" autocomplete="off">
+                <kbd>⌘ K</kbd>
+              </div>
+              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span id="atlas-panel-count">21</span></button>
             </div>
             <div class="map-stage" id="map-stage">
               <svg id="bridge-map" viewBox="0 0 900 920" role="img" aria-label="平湖古桥分布示意地图">
@@ -180,6 +185,7 @@
                 <rect width="900" height="920" fill="url(#mapGrid)"/>
                 <g id="map-content"></g>
               </svg>
+              <div class="map-literature" id="map-literature" aria-hidden="true"></div>
               <div class="atlas-vertical-title" aria-hidden="true"><span>古桥图谱</span><small>PINGHU / BRIDGE ATLAS</small></div>
               <div class="map-controls" role="group" aria-label="地图视图控制">
                 <button type="button" id="map-zoom-in" aria-label="放大地图">＋</button>
@@ -210,12 +216,6 @@
                 <span class="panel-hash" id="panel-hash">DATA / —</span>
                 <button class="atlas-panel-close" id="atlas-panel-close" type="button" aria-label="关闭桥谱">×</button>
               </div>
-            </div>
-
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-              <input type="search" id="bridge-search" placeholder="搜桥名、别名、村镇或河道" aria-label="搜索古桥" autocomplete="off">
-              <kbd>⌘ K</kbd>
             </div>
 
             <div class="filter-row" role="group" aria-label="筛选古桥">

@@ -86,6 +86,7 @@ function renderAll() {
   renderFilters();
   applyFilters(false);
   renderMap();
+  renderMapLiterature();
   renderTimeline();
   renderWaterMap();
   setupWaterHover();
@@ -123,11 +124,16 @@ function setupGlobalEvents() {
     const header = $('#site-header');
     header.classList.toggle('is-scrolled', window.scrollY > 22);
     const darkSection = $('.water-section');
+    const atlasSection = $('.atlas-section');
     const footer = $('.site-footer');
     let inverted = false;
     if (darkSection && !$('#home-view').hidden) {
       const rect = darkSection.getBoundingClientRect();
       inverted = rect.top < 76 && rect.bottom > 0;
+    }
+    if (atlasSection && !$('#home-view').hidden) {
+      const rect = atlasSection.getBoundingClientRect();
+      if (rect.top < 76 && rect.bottom > 0) inverted = true;
     }
     if (footer) {
       const rect = footer.getBoundingClientRect();
@@ -223,7 +229,8 @@ function setupGlobalEvents() {
       event.preventDefault();
       if (!$('#home-view').hidden) {
         scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
-        setAtlasDrawer(true);
+        setAtlasDrawer(false);
+        window.setTimeout(() => $('#bridge-search')?.focus({ preventScroll: true }), 120);
       }
     }
     if (event.key === 'Escape') {
@@ -310,7 +317,7 @@ function setAtlasDrawer(open) {
   document.body.classList.toggle('atlas-drawer-open', open);
   if ('inert' in panel) panel.inert = !open;
   if (open) {
-    window.setTimeout(() => $('#bridge-search')?.focus({ preventScroll: true }), 260);
+    window.setTimeout(() => $('#atlas-panel-close')?.focus({ preventScroll: true }), 260);
   }
 }
 
@@ -586,6 +593,7 @@ function applyFilters(renderMapToo = true) {
   }
   const count = state.filtered.length;
   $('#result-count').textContent = count;
+  if ($('#atlas-panel-count')) $('#atlas-panel-count').textContent = count;
   $('#list-foot-count').textContent = count;
 }
 
@@ -838,6 +846,50 @@ function renderMap() {
   if (state.mapRaf) window.cancelAnimationFrame(state.mapRaf);
   state.mapRaf = null;
   applyMapView({ ...FULL_MAP_VIEW });
+}
+
+function renderMapLiterature() {
+  const host = $('#map-literature');
+  if (!host) return;
+  const picks = [];
+  const add = (item) => {
+    if (!item?.text || item.text.length < 10 || item.text.length > 68) return;
+    if (picks.some((entry) => entry.text === item.text)) return;
+    picks.push(item);
+  };
+
+  for (const bridge of state.bridges) {
+    const couplet = (bridge.couplets || []).find((item) => item.text && item.text.length <= 68);
+    if (couplet) {
+      add({ type: '桥联', text: couplet.text, source: `${bridge.name} · 桥联` });
+      break;
+    }
+  }
+  for (const bridge of state.bridges) {
+    const poem = (bridge.poems || [])[0];
+    const line = poem?.lines?.[0];
+    if (line) {
+      add({ type: '题咏', text: line, source: `${poem.author || ''}《${poem.title || ''}》`.trim() });
+      break;
+    }
+  }
+  for (const bridge of state.bridges) {
+    if (picks.length >= 6) break;
+    const quote = (bridge.quotes || []).find((item) => item.text && item.text.length <= 68);
+    if (quote) add({ type: '文献', text: quote.text, source: quote.source || bridge.name });
+  }
+  if (picks.length < 6) {
+    state.bridges.forEach((bridge) => {
+      (bridge.quotes || []).forEach((quote) => {
+        if (picks.length < 6) add({ type: '文献', text: quote.text, source: quote.source || bridge.name });
+      });
+    });
+  }
+  host.innerHTML = picks.slice(0, 6).map((item, index) => `
+    <figure class="map-quote map-quote-${index + 1}">
+      <blockquote>${escapeHtml(item.text)}</blockquote>
+      <figcaption><span>${item.type}</span>${escapeHtml(item.source)}</figcaption>
+    </figure>`).join('');
 }
 
 function clusterPoints(points, threshold) {
