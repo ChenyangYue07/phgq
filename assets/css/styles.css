@@ -2373,7 +2373,7 @@ body.atlas-active .page-rail { opacity: 0; pointer-events: none; }
   left: 18px;
   bottom: 18px;
   z-index: 7;
-  width: min(310px, calc(100% - 36px));
+  width: min(380px, calc(100% - 36px));
   overflow: hidden;
   color: var(--ink);
   background: var(--paper);
@@ -2387,22 +2387,22 @@ body.atlas-active .page-rail { opacity: 0; pointer-events: none; }
 .map-inspector.is-visible { opacity: 1; transform: none; }
 .map-inspector-close {
   position: absolute;
-  top: 7px;
-  right: 8px;
+  top: 9px;
+  right: 10px;
   z-index: 2;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   color: var(--paper);
   background: rgba(20, 35, 33, .42);
   border: 0;
-  font-size: 18px;
+  font-size: 21px;
   line-height: 1;
   cursor: pointer;
 }
 .map-inspector-close:hover { background: rgba(20, 35, 33, .72); }
 .map-inspector-visual {
   position: relative;
-  height: 158px;
+  height: 190px;
   overflow: hidden;
   background: #172a27;
 }
@@ -2438,23 +2438,23 @@ body.atlas-active .page-rail { opacity: 0; pointer-events: none; }
   font-size: 6px;
   letter-spacing: .1em;
 }
-.map-inspector-body { padding: 13px 16px 14px; }
+.map-inspector-body { padding: 16px 20px 18px; }
 .map-inspector-kicker {
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: .08em;
   color: var(--seal);
 }
 .map-inspector-body h4 {
   margin-top: 4px;
   font-family: var(--serif);
-  font-size: 25px;
+  font-size: 29px;
   font-weight: 500;
   line-height: 1.2;
 }
 .map-inspector-meta {
   margin-top: 4px;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -2463,14 +2463,14 @@ body.atlas-active .page-rail { opacity: 0; pointer-events: none; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 .map-inspector-actions a {
   color: var(--seal);
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 16px;
   text-decoration: none;
 }
 .map-inspector-actions a span { font-family: var(--mono); font-size: 10px; }
@@ -3158,11 +3158,22 @@ body.map-immersive .page-rail { display: none; }
   transition: background .4s ease;
 }
 .era-lane:hover {
-  background-image: linear-gradient(100deg, transparent 0%, rgba(120, 149, 138, .1) 25%, rgba(216, 185, 130, .09) 50%, rgba(120, 149, 138, .1) 75%, transparent 100%);
+  background-image: linear-gradient(100deg, transparent 0%, rgba(120, 149, 138, .14) 25%, rgba(216, 185, 130, .16) 50%, rgba(120, 149, 138, .14) 75%, transparent 100%);
   background-size: 220% 100%;
   animation: eraCurrent 7s linear infinite;
 }
 @keyframes eraCurrent {
+  from { background-position: 190% 0; }
+  to { background-position: -90% 0; }
+}
+.timeline-section .era-lane:hover .era-track::before {
+  top: 51px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(216, 185, 130, .12) 20%, rgba(240, 214, 164, .95) 50%, rgba(216, 185, 130, .12) 80%, transparent 100%);
+  background-size: 220% 100%;
+  animation: trackLineFlow 2.8s linear infinite;
+}
+@keyframes trackLineFlow {
   from { background-position: 190% 0; }
   to { background-position: -90% 0; }
 }
@@ -3176,15 +3187,12 @@ body.map-immersive .page-rail { display: none; }
 .timeline-section .time-card {
   transition: transform .5s var(--ease), opacity .35s ease, border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
 }
-.timeline-section .era-lane:has(.time-card:hover) .time-card:not(:hover) {
-  opacity: .58;
-}
 .timeline-section .time-card:hover {
   z-index: 3;
   opacity: 1;
   border-color: rgba(168, 131, 75, .52);
   background-color: var(--white);
-  background-image: linear-gradient(105deg, transparent 35%, rgba(216, 185, 130, .16) 50%, transparent 65%);
+  background-image: linear-gradient(105deg, transparent 35%, rgba(232, 196, 135, .32) 50%, transparent 65%);
   background-size: 210% 100%;
   box-shadow: 0 16px 34px rgba(40, 54, 48, .12);
   animation: timeCardFloat 4.8s ease-in-out infinite, timeCardSheen 4.2s linear infinite;
@@ -3201,8 +3209,6 @@ body.map-immersive .page-rail { display: none; }
 .timeline-section .time-card:hover .time-year { letter-spacing: .13em; }
 
 .trivia-card {
-  --mx: 50%;
-  --my: 50%;
   transform: none;
   transition: transform .45s var(--ease), box-shadow .4s ease, background .4s ease, border-color .4s ease;
 }
@@ -3213,30 +3219,64 @@ body.map-immersive .page-rail { display: none; }
 .trivia-card::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(300px circle at var(--mx) var(--my), rgba(216, 185, 130, .23), transparent 62%),
-    linear-gradient(105deg, transparent 30%, rgba(242, 238, 228, .1) 50%, transparent 70%);
-  background-size: auto, 210% 100%;
-  background-position: center, 190% 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(216, 185, 130, .1) 20%, rgba(240, 214, 164, .9) 50%, rgba(216, 185, 130, .1) 80%, transparent 100%);
+  background-size: 220% 100%;
+  background-position: 190% 0;
   opacity: 0;
   transition: opacity .4s ease;
 }
 .trivia-card:hover::after {
   opacity: 1;
-  animation: triviaFlow 5s linear infinite;
+  animation: triviaLineFlow 3s linear infinite;
 }
-@keyframes triviaFlow {
-  from { background-position: center, 190% 0; }
-  to { background-position: center, -80% 0; }
+@keyframes triviaLineFlow {
+  from { background-position: 190% 0; }
+  to { background-position: -90% 0; }
 }
 @keyframes triviaFloat {
   0%, 100% { transform: translateY(-3px); }
   50% { transform: translateY(-6px); }
 }
 .trivia-card > * { position: relative; z-index: 1; }
+
+.map-marker .marker-ripple {
+  fill: none;
+  stroke: #e4c88e;
+  stroke-width: .9;
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-marker.is-selected .marker-ripple {
+  animation: markerRipple 2.8s cubic-bezier(.2, .65, .3, 1) infinite;
+}
+.map-marker.is-selected .ripple-2 { animation-delay: .9s; }
+.map-marker.is-selected .marker-halo {
+  stroke: #f0d7a9;
+  animation: markerSonar 2.8s ease-out infinite;
+}
+.map-marker.is-selected .marker-core {
+  fill: #f5dfb4;
+  filter: drop-shadow(0 0 7px rgba(240, 215, 169, .85));
+}
+.map-marker.is-selected .marker-name {
+  opacity: 1;
+  fill: #fff8e8;
+  stroke: none;
+  paint-order: normal;
+}
+@keyframes markerRipple {
+  0% { opacity: .88; transform: scale(.75); }
+  68% { opacity: .22; transform: scale(2.35); }
+  100% { opacity: 0; transform: scale(2.85); }
+}
 
 .map-marker:focus,
 .map-cluster:focus { outline: none; }
@@ -3249,10 +3289,13 @@ body.map-immersive .page-rail { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .era-lane:hover,
   .timeline-section .time-card:hover,
+  .timeline-section .era-lane:hover .era-track::before,
   .trivia-card:hover,
   .trivia-card:hover::after { animation: none; }
   .timeline-section .time-card:hover { transform: translateY(-3px); }
   .trivia-card,
   .trivia-card:hover { transform: none; }
   .trivia-card:hover::after { opacity: .7; }
+  .map-marker.is-selected .marker-ripple,
+  .map-marker.is-selected .marker-halo { animation: none; opacity: .65; }
 }

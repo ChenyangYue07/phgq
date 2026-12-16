@@ -16,6 +16,7 @@ const state = {
   filters: { q: '', era: 'all', type: 'all', level: 'all' },
   filtered: [],
   activeMapId: null,
+  selectedMapId: null,
   mapPopover: null,
   mapInspector: null,
   mapView: { x: 0, y: 0, w: 900, h: 920 },
@@ -985,6 +986,8 @@ function singleMarker(bridge, x, y) {
        tabindex="0" role="link" aria-label="${escapeAttr(bridge.name)}，${escapeAttr(bridge.era?.label || '')}">
       <circle class="marker-hit" r="18"></circle>
       <circle class="marker-halo" r="${haloRadius}"></circle>
+      <circle class="marker-ripple ripple-1" r="${haloRadius}"></circle>
+      <circle class="marker-ripple ripple-2" r="${haloRadius}"></circle>
       <circle class="marker-core" r="${coreRadius}"></circle>
       <line class="marker-stem" x1="0" y1="0" x2="0" y2="-18"></line>
       <text class="marker-name" x="${dx}" y="-10" text-anchor="${anchor}">${escapeHtml(bridge.name)}</text>
@@ -1059,6 +1062,7 @@ function setupMapEvents() {
       if (bridge) {
         openBridgeInspector(bridge);
         focusMapOnBridge(bridge);
+        selectMapBridge(bridge.id);
       }
       return;
     }
@@ -1077,6 +1081,7 @@ function setupMapEvents() {
       if (bridge) {
         openBridgeInspector(bridge);
         focusMapOnBridge(bridge);
+        selectMapBridge(bridge.id);
       }
       return;
     }
@@ -1239,10 +1244,18 @@ function openBridgeInspector(bridge) {
 }
 
 function closeMapInspector() {
+  selectMapBridge(null);
   if (state.mapInspector) {
     state.mapInspector.remove();
     state.mapInspector = null;
   }
+}
+
+function selectMapBridge(id) {
+  state.selectedMapId = id;
+  $$('#map-content .map-marker').forEach((marker) => {
+    marker.classList.toggle('is-selected', marker.dataset.id === id);
+  });
 }
 
 function sampleRiverPath(points) {
@@ -1431,36 +1444,6 @@ function renderTrivia() {
   });
   rail.addEventListener('scroll', updateTriviaProgress, { passive: true });
   updateTriviaProgress();
-  setupTriviaTilt();
-}
-
-function setupTriviaTilt() {
-  const rail = $('#trivia-rail');
-  if (!rail || rail.dataset.tiltBound === 'true' || reducedMotion) return;
-  rail.dataset.tiltBound = 'true';
-  const reset = (card) => {
-    if (!card) return;
-    card.style.removeProperty('--mx');
-    card.style.removeProperty('--my');
-  };
-  rail.addEventListener('pointermove', (event) => {
-    const card = event.target.closest?.('.trivia-card');
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-  });
-  rail.addEventListener('pointerout', (event) => {
-    const card = event.target.closest?.('.trivia-card');
-    if (!card) return;
-    const next = event.relatedTarget?.closest?.('.trivia-card');
-    if (next !== card) reset(card);
-  });
-  rail.addEventListener('pointerleave', () => {
-    $$('.trivia-card', rail).forEach(reset);
-  });
 }
 
 function scrollTrivia(direction) {
