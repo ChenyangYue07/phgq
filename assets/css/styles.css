@@ -117,7 +117,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
   height: 76px;
   padding: 0 var(--pad);
   border-bottom: 1px solid transparent;
-  transition: background .4s var(--ease), border-color .4s, height .4s var(--ease);
+  transition: background .25s var(--ease), border-color .25s, height .4s var(--ease);
 }
 .site-header.is-scrolled {
   height: 68px;
@@ -604,7 +604,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
    Atlas
    --------------------------------------------------------- */
 
-.atlas-section { scroll-margin-top: 70px; }
+.atlas-section { scroll-margin-top: 0; }
 .atlas-shell {
   display: grid;
   grid-template-columns: minmax(0, 1.42fr) minmax(350px, .9fr);
@@ -1527,6 +1527,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
    --------------------------------------------------------- */
 
 .site-footer {
+  scroll-snap-align: end;
   color: rgba(242, 238, 228, .7);
   background: #101d1b;
   padding: 62px var(--pad) 22px;
@@ -1785,15 +1786,16 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .poem-card .poem-author { margin-top: 4px; font-size: 8px; color: var(--muted); letter-spacing: .06em; }
 .poem-card .poem-lines { margin-top: 18px; font-family: var(--serif); font-size: 21px; line-height: 2.15; letter-spacing: .08em; }
 .poem-card .poem-note { max-width: 460px; margin: 16px auto 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 9px; line-height: 1.8; color: var(--muted); }
-.trivia-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+.trivia-tags { display: grid; gap: 12px; justify-items: start; }
 .trivia-tags span {
-  padding: 10px 13px;
-  border: 1px solid var(--line);
+  display: block;
+  padding: 0;
+  border: 0;
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.75;
   color: var(--ink-3);
-  background: rgba(251, 248, 240, .25);
+  background: none;
 }
 .detail-side { min-width: 0; }
 .detail-aside-block {
@@ -2044,7 +2046,7 @@ html.snap-mode {
 html.snap-mode .snap-page {
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  scroll-margin-top: var(--header-h);
+  scroll-margin-top: 0;
 }
 
 .hero.snap-page {
@@ -3158,7 +3160,7 @@ body.map-immersive .page-rail { display: none; }
   transition: background .4s ease;
 }
 .era-lane:hover {
-  background-image: linear-gradient(100deg, transparent 0%, rgba(120, 149, 138, .14) 25%, rgba(216, 185, 130, .16) 50%, rgba(120, 149, 138, .14) 75%, transparent 100%);
+  background-image: linear-gradient(100deg, transparent 0%, rgba(120, 149, 138, .2) 20%, rgba(232, 196, 135, .28) 50%, rgba(120, 149, 138, .2) 80%, transparent 100%);
   background-size: 220% 100%;
   animation: eraCurrent 7s linear infinite;
 }
@@ -3168,9 +3170,10 @@ body.map-immersive .page-rail { display: none; }
 }
 .timeline-section .era-lane:hover .era-track::before {
   top: 51px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(216, 185, 130, .12) 20%, rgba(240, 214, 164, .95) 50%, rgba(216, 185, 130, .12) 80%, transparent 100%);
+  height: 4px;
+  background: linear-gradient(90deg, rgba(216, 185, 130, .35) 0%, #f3dba8 50%, rgba(216, 185, 130, .35) 100%);
   background-size: 220% 100%;
+  box-shadow: 0 0 16px rgba(240, 214, 164, .6);
   animation: trackLineFlow 2.8s linear infinite;
 }
 @keyframes trackLineFlow {
@@ -3184,29 +3187,71 @@ body.map-immersive .page-rail { display: none; }
   color: var(--seal);
   transform: translateX(4px);
 }
+.timeline-section .era-track::before {
+  top: 51px;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(216, 185, 130, .3) 0%, #f0d7a9 50%, rgba(216, 185, 130, .3) 100%);
+  background-size: 220% 100%;
+  box-shadow: 0 0 10px rgba(240, 214, 164, .35);
+  animation: trackLineFlow 7s linear infinite;
+}
+.timeline-section .era-track::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(216, 185, 130, .18) 0%, rgba(240, 214, 164, .8) 50%, rgba(216, 185, 130, .18) 100%);
+  background-size: 220% 100%;
+  opacity: .45;
+  pointer-events: none;
+  animation: trackLineFlow 14s linear infinite reverse;
+}
+.timeline-section .era-lane:hover .era-track::after {
+  height: 3px;
+  opacity: 1;
+  box-shadow: 0 0 12px rgba(240, 214, 164, .45);
+  animation: trackLineFlow 3.6s linear infinite reverse;
+}
 .timeline-section .time-card {
   transition: transform .5s var(--ease), opacity .35s ease, border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
+}
+.timeline-section .time-card .time-year { white-space: nowrap; }
+.timeline-section .time-card:hover::before {
+  background: linear-gradient(to bottom, rgba(240, 214, 164, .05), rgba(240, 214, 164, .95), rgba(240, 214, 164, .05));
+  background-size: 100% 220%;
+  box-shadow: 0 0 12px rgba(240, 214, 164, .55);
+  animation: cardStemFlow 2.2s linear infinite;
+}
+@keyframes cardStemFlow {
+  from { background-position: 0 -120%; }
+  to { background-position: 0 120%; }
 }
 .timeline-section .time-card:hover {
   z-index: 3;
   opacity: 1;
   border-color: rgba(168, 131, 75, .52);
   background-color: var(--white);
-  background-image: linear-gradient(105deg, transparent 35%, rgba(232, 196, 135, .32) 50%, transparent 65%);
-  background-size: 210% 100%;
-  box-shadow: 0 16px 34px rgba(40, 54, 48, .12);
+  background-image:
+    linear-gradient(105deg, transparent 35%, rgba(232, 196, 135, .45) 50%, transparent 65%),
+    linear-gradient(90deg, rgba(216, 185, 130, .25) 0%, #f4dfb1 50%, rgba(216, 185, 130, .25) 100%),
+    linear-gradient(90deg, rgba(216, 185, 130, .25) 0%, #f4dfb1 50%, rgba(216, 185, 130, .25) 100%);
+  background-size: 210% 100%, 220% 3px, 220% 3px;
+  background-position: 190% 0, 190% 0, 190% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 20px 44px rgba(40, 54, 48, .16);
   animation: timeCardFloat 4.8s ease-in-out infinite, timeCardSheen 4.2s linear infinite;
 }
 @keyframes timeCardFloat {
-  0%, 100% { transform: translateY(-1px); }
-  50% { transform: translateY(-5px); }
+  0%, 100% { transform: translateY(-1px) scale(1); }
+  50% { transform: translateY(-5px) scale(1.025); }
 }
 @keyframes timeCardSheen {
-  from { background-position: 190% 0; }
-  to { background-position: -80% 0; }
+  from { background-position: 190% 0, 190% 0, 190% 100%; }
+  to { background-position: -80% 0, -90% 0, -90% 100%; }
 }
 .timeline-section .time-card:hover h4 { color: var(--seal); }
-.timeline-section .time-card:hover .time-year { letter-spacing: .13em; }
 
 .trivia-card {
   transform: none;
@@ -3219,25 +3264,27 @@ body.map-immersive .page-rail { display: none; }
 .trivia-card::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(216, 185, 130, .1) 20%, rgba(240, 214, 164, .9) 50%, rgba(216, 185, 130, .1) 80%, transparent 100%);
-  background-size: 220% 100%;
-  background-position: 190% 0;
-  opacity: 0;
+  background-image:
+    linear-gradient(90deg, rgba(216, 185, 130, .3) 0%, #f6e2b8 50%, rgba(216, 185, 130, .3) 100%),
+    linear-gradient(90deg, rgba(216, 185, 130, .3) 0%, #f6e2b8 50%, rgba(216, 185, 130, .3) 100%);
+  background-size: 220% 4px, 220% 4px;
+  background-position: 190% 0, 190% 100%;
+  background-repeat: no-repeat;
+  opacity: .62;
   transition: opacity .4s ease;
+  filter: drop-shadow(0 0 6px rgba(240, 214, 164, .42));
+  animation: triviaLineFlow 9s linear infinite;
 }
 .trivia-card:hover::after {
   opacity: 1;
-  animation: triviaLineFlow 3s linear infinite;
+  animation: triviaLineFlow 2.6s linear infinite;
 }
 @keyframes triviaLineFlow {
-  from { background-position: 190% 0; }
-  to { background-position: -90% 0; }
+  from { background-position: 190% 0, 190% 100%; }
+  to { background-position: -90% 0, -90% 100%; }
 }
 @keyframes triviaFloat {
   0%, 100% { transform: translateY(-3px); }
@@ -3287,6 +3334,8 @@ body.map-immersive .page-rail { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .timeline-section .era-track::before,
+  .trivia-card::after,
   .era-lane:hover,
   .timeline-section .time-card:hover,
   .timeline-section .era-lane:hover .era-track::before,

@@ -146,21 +146,22 @@ function setupGlobalEvents() {
   const updateHeader = () => {
     const header = $('#site-header');
     header.classList.toggle('is-scrolled', window.scrollY > 22);
-    const darkSection = $('.water-section');
-    const atlasSection = $('.atlas-section');
     const footer = $('.site-footer');
+    const headerH = header.offsetHeight || 68;
+    const probe = headerH;
     let inverted = false;
-    if (darkSection && !$('#home-view').hidden) {
-      const rect = darkSection.getBoundingClientRect();
-      inverted = rect.top < 76 && rect.bottom > 0;
-    }
-    if (atlasSection && !$('#home-view').hidden) {
-      const rect = atlasSection.getBoundingClientRect();
-      if (rect.top < 76 && rect.bottom > 0) inverted = true;
+    if (!$('#home-view').hidden) {
+      let currentSection = null;
+      $$('#home-view > section[id]').forEach((section) => {
+        if (section.getBoundingClientRect().top <= probe + 0.5) currentSection = section;
+      });
+      inverted = Boolean(
+        currentSection && (currentSection.classList.contains('water-section') || currentSection.classList.contains('atlas-section'))
+      );
     }
     if (footer) {
       const rect = footer.getBoundingClientRect();
-      if (rect.top < 76) inverted = true;
+      if (rect.top <= probe) inverted = true;
     }
     if (!$('#home-view').hidden) header.classList.toggle('is-inverted', inverted);
     else header.classList.remove('is-inverted');
@@ -199,6 +200,32 @@ function setupGlobalEvents() {
   });
 
   let wheelLocked = false;
+  let wheelTarget = null;
+  let wheelStartedAt = 0;
+  let lastWheelAt = 0;
+  let wheelCooldownUntil = 0;
+  let wheelCheckTimer = null;
+  const unlockWheelWhenSettled = () => {
+    if (!wheelLocked) return;
+    const target = wheelTarget ? document.querySelector(wheelTarget) : null;
+    const expectedTop = wheelTarget === '#top' ? 0 : 68;
+    const atTarget = !target || Math.abs(target.getBoundingClientRect().top - expectedTop) <= 2;
+    const quiet = performance.now() - lastWheelAt > 180;
+    const elapsed = performance.now() - wheelStartedAt;
+    if (elapsed > 1800 && target && !atTarget) {
+      window.scrollTo({ top: wheelTarget === '#top' ? 0 : target.offsetTop - 68, behavior: 'auto' });
+      wheelStartedAt = performance.now();
+    }
+    if (atTarget && quiet) {
+      wheelLocked = false;
+      wheelTarget = null;
+      wheelCheckTimer = null;
+      wheelCooldownUntil = performance.now() + 260;
+      updateHeader();
+      return;
+    }
+    wheelCheckTimer = window.setTimeout(unlockWheelWhenSettled, 60);
+  };
   window.addEventListener('wheel', (event) => {
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
     if (document.body.classList.contains('map-immersive')) return;
@@ -208,6 +235,13 @@ function setupGlobalEvents() {
     if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
 
     const direction = event.deltaY > 0 ? 1 : -1;
+    const now = performance.now();
+    lastWheelAt = now;
+    if (wheelLocked || now < wheelCooldownUntil) {
+      if (now < wheelCooldownUntil) wheelCooldownUntil = now + 260;
+      event.preventDefault();
+      return;
+    }
     const list = event.target.closest('.bridge-list');
     if (list) {
       const canScroll = direction > 0
@@ -219,10 +253,12 @@ function setupGlobalEvents() {
     const index = getPageIndex();
     if ((direction > 0 && index === PAGE_HASHES.length - 1) || (direction < 0 && index === 0)) return;
     event.preventDefault();
-    if (wheelLocked) return;
     wheelLocked = true;
+    wheelTarget = PAGE_HASHES[index + direction];
+    wheelStartedAt = performance.now();
     goToPage(index + direction);
-    window.setTimeout(() => { wheelLocked = false; }, 700);
+    window.clearTimeout(wheelCheckTimer);
+    unlockWheelWhenSettled();
   }, { passive: false });
 
   document.addEventListener('keydown', (event) => {
