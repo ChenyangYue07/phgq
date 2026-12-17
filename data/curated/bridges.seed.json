@@ -573,11 +573,18 @@
         "石梁桥",
         "南河头"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/mingxi-qiao.jpg",
+        "alt": "鸣喜桥横跨甘河，桥面与倒影",
+        "credit": "中国桥梁网《平湖市当湖街道鸣喜桥》/ 赤松里 摄影",
+        "sourceId": "china-qiao-mingxi",
+        "note": "桥身与水面倒影；照片带“赤松里 摄影”水印，仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-mingxi"
+        "ph-mingxi",
+        "china-qiao-mingxi"
       ]
     },
     {
@@ -738,11 +745,18 @@
         "南河头",
         "八字桥"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/yingrui-qiao.jpg",
+        "alt": "迎瑞桥石梁、石柱与水面",
+        "credit": "中国桥梁网《平湖市当湖街道迎瑞桥》/ 赤松里 摄影",
+        "sourceId": "china-qiao-yingrui",
+        "note": "桥身侧面与水面；照片带“赤松里 摄影”水印，仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-nanhetou-memory"
+        "ph-nanhetou-memory",
+        "china-qiao-yingrui"
       ]
     },
     {
@@ -822,11 +836,18 @@
         "南河头",
         "水城门"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/xiuyuan-qiao.jpg",
+        "alt": "秀源桥单孔石拱、石阶与藤蔓",
+        "credit": "中国桥梁网《平湖市当湖街道秀源桥》/ 赤松里 摄影",
+        "sourceId": "china-qiao-xiuyuan",
+        "note": "桥身与藤蔓；照片带“赤松里 摄影”水印，仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-xiuyuan"
+        "ph-xiuyuan",
+        "china-qiao-xiuyuan"
       ]
     },
     {
@@ -1083,11 +1104,18 @@
         "曹桥",
         "数据存疑"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/shenzhuang-qiao.jpg",
+        "alt": "沈庄桥单孔石拱远景",
+        "credit": "中国桥梁网《平湖市曹桥街道沈庄桥》",
+        "sourceId": "china-qiao-shenzhuang",
+        "note": "单孔石拱远景；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
         "ph-culture-2023",
-        "zjol-nanhetou"
+        "zjol-nanhetou",
+        "china-qiao-shenzhuang"
       ]
     },
     {
@@ -1604,7 +1632,13 @@
         "明代记载",
         "当湖"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/tuze-qiao.jpg",
+        "alt": "图泽桥单孔石梁与水面",
+        "credit": "中国桥梁网《平湖市曹桥街道图泽桥》",
+        "sourceId": "china-qiao-tuze",
+        "note": "远景照片，水面上有船只；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "china-qiao-tuze",
         "gazetteer-counts"

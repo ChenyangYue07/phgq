@@ -19,7 +19,7 @@
     "protectionPoints": 5,
     "ungraded": 5,
     "waterSystems": 8,
-    "photos": 11,
+    "photos": 16,
     "couplets": 4,
     "trivia": 43,
     "dynasties": {
@@ -30,7 +30,8 @@
       "元": 1
     },
     "officialMunicipalMatched": 8,
-    "officialArticleMatched": 3
+    "officialArticleMatched": 3,
+    "sources": 35
   },
   "sourceFetches": [
     {

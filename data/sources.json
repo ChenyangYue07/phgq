@@ -160,7 +160,7 @@
       "url": "http://china-qiao.com/ql15/jxql/jxql114.htm",
       "type": "reference",
       "quality": "民间桥谱",
-      "note": "记录图泽桥单孔梁式、长13米、宽1.5米、12级阶石及明天启《平湖县志》已载。"
+      "note": "记录图泽桥单孔梁式、长13米、宽1.5米、12级阶石及明天启《平湖县志》已载；页面配远景照片。"
     },
     {
       "id": "ph-chengmei",
@@ -292,6 +292,42 @@
       "type": "image-search",
       "quality": "图片检索",
       "note": "用于核对古桥实景图；部分图片原始作者与页面待考，仅用于课程学习与展示。"
+    },
+    {
+      "id": "china-qiao-mingxi",
+      "title": "平湖市当湖街道鸣喜桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql089.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录鸣喜桥单孔梁式石平桥、桥面四块条石等；页面配桥面现状照片，照片署名赤松里。"
+    },
+    {
+      "id": "china-qiao-yingrui",
+      "title": "平湖市当湖街道迎瑞桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql091.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录迎瑞桥三孔石板桥、长13米、宽2米；页面配石阶与石栏照片，照片署名赤松里。"
+    },
+    {
+      "id": "china-qiao-xiuyuan",
+      "title": "平湖市当湖街道秀源桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql088.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录秀源桥单孔石拱桥与河道旧影。"
+    },
+    {
+      "id": "china-qiao-shenzhuang",
+      "title": "平湖市曹桥街道沈庄桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql109.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录沈庄桥单孔石拱桥；页面配桥身照片。"
     }
   ]
 }

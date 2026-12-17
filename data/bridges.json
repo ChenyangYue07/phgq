@@ -163,7 +163,7 @@
       "protectionPoints": 5,
       "ungraded": 5,
       "waterSystems": 8,
-      "photos": 11,
+      "photos": 16,
       "couplets": 4,
       "trivia": 43,
       "dynasties": {
@@ -174,7 +174,8 @@
         "元": 1
       },
       "officialMunicipalMatched": 8,
-      "officialArticleMatched": 3
+      "officialArticleMatched": 3,
+      "sources": 35
     },
     "dataStatement": "本数据为数字人文课程作业数据集。官方名录用于核对保护级别、名称、时代与地址；深度描述由人工据方志、地方文史与公开报道整理，并逐条标注来源。桥点除注明“exact”者外均为示意坐标，不可用于测绘、导航或文物认定。"
   },
@@ -337,7 +338,7 @@
       "url": "http://china-qiao.com/ql15/jxql/jxql114.htm",
       "type": "reference",
       "quality": "民间桥谱",
-      "note": "记录图泽桥单孔梁式、长13米、宽1.5米、12级阶石及明天启《平湖县志》已载。"
+      "note": "记录图泽桥单孔梁式、长13米、宽1.5米、12级阶石及明天启《平湖县志》已载；页面配远景照片。"
     },
     {
       "id": "ph-chengmei",
@@ -469,6 +470,42 @@
       "type": "image-search",
       "quality": "图片检索",
       "note": "用于核对古桥实景图；部分图片原始作者与页面待考，仅用于课程学习与展示。"
+    },
+    {
+      "id": "china-qiao-mingxi",
+      "title": "平湖市当湖街道鸣喜桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql089.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录鸣喜桥单孔梁式石平桥、桥面四块条石等；页面配桥面现状照片，照片署名赤松里。"
+    },
+    {
+      "id": "china-qiao-yingrui",
+      "title": "平湖市当湖街道迎瑞桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql091.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录迎瑞桥三孔石板桥、长13米、宽2米；页面配石阶与石栏照片，照片署名赤松里。"
+    },
+    {
+      "id": "china-qiao-xiuyuan",
+      "title": "平湖市当湖街道秀源桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql088.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录秀源桥单孔石拱桥与河道旧影。"
+    },
+    {
+      "id": "china-qiao-shenzhuang",
+      "title": "平湖市曹桥街道沈庄桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql109.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "记录沈庄桥单孔石拱桥；页面配桥身照片。"
     }
   ],
   "bridges": [
@@ -985,11 +1022,18 @@
         "石梁桥",
         "南河头"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/mingxi-qiao.jpg",
+        "alt": "鸣喜桥横跨甘河，桥面与倒影",
+        "credit": "中国桥梁网《平湖市当湖街道鸣喜桥》/ 赤松里 摄影",
+        "sourceId": "china-qiao-mingxi",
+        "note": "桥身与水面倒影；照片带“赤松里 摄影”水印，仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-mingxi"
+        "ph-mingxi",
+        "china-qiao-mingxi"
       ],
       "verification": {
         "municipalMatched": false,
@@ -1162,11 +1206,18 @@
         "南河头",
         "八字桥"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/yingrui-qiao.jpg",
+        "alt": "迎瑞桥石梁、石柱与水面",
+        "credit": "中国桥梁网《平湖市当湖街道迎瑞桥》/ 赤松里 摄影",
+        "sourceId": "china-qiao-yingrui",
+        "note": "桥身侧面与水面；照片带“赤松里 摄影”水印，仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-nanhetou-memory"
+        "ph-nanhetou-memory",
+        "china-qiao-yingrui"
       ],
       "verification": {
         "municipalMatched": false,
@@ -1252,11 +1303,18 @@
         "南河头",
         "水城门"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/xiuyuan-qiao.jpg",
+        "alt": "秀源桥单孔石拱、石阶与藤蔓",
+        "credit": "中国桥梁网《平湖市当湖街道秀源桥》/ 赤松里 摄影",
+        "sourceId": "china-qiao-xiuyuan",
+        "note": "桥身与藤蔓；照片带“赤松里 摄影”水印，仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-nanhetou-plan",
         "zjol-nanhetou",
-        "ph-xiuyuan"
+        "ph-xiuyuan",
+        "china-qiao-xiuyuan"
       ],
       "verification": {
         "municipalMatched": false,
@@ -1547,11 +1605,18 @@
         "曹桥",
         "数据存疑"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/shenzhuang-qiao.jpg",
+        "alt": "沈庄桥单孔石拱远景",
+        "credit": "中国桥梁网《平湖市曹桥街道沈庄桥》",
+        "sourceId": "china-qiao-shenzhuang",
+        "note": "单孔石拱远景；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "ph-city-list",
         "ph-culture-2023",
-        "zjol-nanhetou"
+        "zjol-nanhetou",
+        "china-qiao-shenzhuang"
       ],
       "verification": {
         "municipalMatched": true,
@@ -2152,7 +2217,13 @@
         "明代记载",
         "当湖"
       ],
-      "image": null,
+      "image": {
+        "src": "assets/images/tuze-qiao.jpg",
+        "alt": "图泽桥单孔石梁与水面",
+        "credit": "中国桥梁网《平湖市曹桥街道图泽桥》",
+        "sourceId": "china-qiao-tuze",
+        "note": "远景照片，水面上有船只；仅用于课程学习，版权归原作者。"
+      },
       "sources": [
         "china-qiao-tuze",
         "gazetteer-counts"
