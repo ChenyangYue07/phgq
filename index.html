@@ -150,7 +150,7 @@
             <p class="section-index">01 / ATLAS</p>
             <h2 id="atlas-title">把桥，放回水里</h2>
           </div>
-          <p class="section-deck">一张嘉兴市域示意地图，把桥谱、年轮、水脉和冷知识放在同一个工作台里。先点县市进入，再点水畔小点；右侧切换模式，地图随之联动。</p>
+          <p class="section-deck">一张嘉兴市域示意地图。先点县市进入，再点水畔小点；地图上的四个小图标和河名会打开桥谱、年轮、水脉与冷知识，收起后仍回到同一张图。</p>
         </div>
 
         <div class="atlas-shell">
@@ -174,7 +174,24 @@
                 <input type="search" id="bridge-search" placeholder="搜桥名 / 县市 / 村镇 / 河道" aria-label="搜索古桥" autocomplete="off">
                 <kbd>⌘ K</kbd>
               </div>
-              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span id="atlas-panel-count">156</span></button>
+              <div class="map-lens-tools" role="group" aria-label="图谱视图">
+                <button class="map-lens-button" type="button" data-lens="index" aria-label="桥谱" title="桥谱">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><path d="M17 10c1.5 1.6 1.5 4.4 0 6"/></svg>
+                  <span>桥谱</span>
+                </button>
+                <button class="map-lens-button" type="button" data-lens="timeline" aria-label="桥的年轮" title="桥的年轮">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+                  <span>年轮</span>
+                </button>
+                <button class="map-lens-button" type="button" data-lens="water" aria-label="水脉谱" title="水脉谱">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0"/></svg>
+                  <span>水脉</span>
+                </button>
+                <button class="map-lens-button" type="button" data-lens="trivia" aria-label="冷知识" title="冷知识">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-4l-4 3v-3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M7 9h8M7 12h5"/></svg>
+                  <span>冷知识</span>
+                </button>
+              </div>
             </div>
             <div class="map-stage" id="map-stage">
               <svg id="bridge-map" viewBox="0 0 900 920" role="img" aria-label="嘉兴古桥分布示意地图">
@@ -202,6 +219,78 @@
               <div class="search-feedback" id="search-feedback" aria-live="polite" hidden></div>
               <div class="map-empty" id="map-empty" hidden>当前筛选下没有落图桥点</div>
               <div class="map-mode-chip" id="map-mode-chip" hidden></div>
+              <div class="map-lens" id="map-lens" hidden>
+                <button class="map-lens-backdrop" type="button" data-lens-close aria-label="关闭图谱视图"></button>
+                <section class="map-lens-card" id="map-lens-card" role="dialog" aria-modal="true" aria-labelledby="map-lens-title">
+                  <header class="map-lens-head">
+                    <div>
+                      <p class="map-lens-kicker" id="map-lens-kicker">BRIDGE INDEX</p>
+                      <h3 id="map-lens-title"><span id="map-lens-title-text">古桥图谱</span> <span id="result-count">156</span></h3>
+                    </div>
+                    <div class="map-lens-head-tools">
+                      <span class="panel-hash" id="panel-hash">DATA / —</span>
+                      <button class="map-lens-close" id="map-lens-close" type="button" aria-label="关闭图谱视图">×</button>
+                    </div>
+                  </header>
+                  <div class="map-lens-body" id="map-lens-body">
+                    <div class="atlas-pane is-active" data-atlas-pane="index">
+                      <div class="filter-row" role="group" aria-label="筛选古桥">
+                        <label>
+                          <span>年代</span>
+                          <select id="filter-era">
+                            <option value="all">全部年代</option>
+                          </select>
+                        </label>
+                        <label>
+                          <span>桥型</span>
+                          <select id="filter-type">
+                            <option value="all">全部桥型</option>
+                          </select>
+                        </label>
+                        <label>
+                          <span>级别</span>
+                          <select id="filter-level">
+                            <option value="all">全部级别</option>
+                          </select>
+                        </label>
+                        <button type="button" class="filter-reset" id="filter-reset" aria-label="清除筛选">↺</button>
+                      </div>
+                      <div class="bridge-list" id="bridge-list" role="list"></div>
+                      <p class="list-foot"><span id="list-foot-count">—</span> 条记录 · 未落图 = 无坐标 · 无实景 = 桥影示意</p>
+                      <div class="panel-note" id="panel-note" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="atlas-pane" data-atlas-pane="timeline" hidden>
+                      <div class="year-ring-layout">
+                        <div class="year-ring-panel">
+                          <div class="year-ring" id="year-ring" aria-label="按朝代分层的年轮图"></div>
+                          <p class="year-ring-caption">每一圈是一个年代，圈上的点是一座桥。点一圈，或点右边的年代。</p>
+                        </div>
+                        <div class="year-ring-main">
+                          <p class="pane-note">点一个年代，地图只保留这一朝的桥。</p>
+                          <div class="era-filter-list" id="timeline-steps"></div>
+                          <div class="pane-bridge-list" id="timeline-list"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="atlas-pane" data-atlas-pane="water" hidden>
+                      <p class="pane-note">点一条水脉，地图只保留属于它的桥。</p>
+                      <div class="water-system-list" id="water-system-list"></div>
+                      <div class="water-system-detail" id="water-system-detail"></div>
+                      <div class="pane-bridge-list" id="water-bridge-list"></div>
+                    </div>
+
+                    <div class="atlas-pane" data-atlas-pane="trivia" hidden>
+                      <div class="pane-note-row">
+                        <p class="pane-note">点一条冷知识，地图会跳到那座桥。</p>
+                        <button class="text-button" type="button" id="trivia-random">抽一条</button>
+                      </div>
+                      <div class="pane-bridge-list" id="trivia-map-list"></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
             </div>
             <div class="map-caption">
               <p><span class="caption-mark">※</span> 地图为研究示意，非测绘成果；先点县市进入，密集桥点以聚合圆表示。</p>
@@ -209,73 +298,6 @@
             </div>
           </div>
 
-          <aside class="atlas-panel" id="atlas-panel" aria-label="古桥目录与筛选">
-            <div class="panel-head">
-              <div>
-                <p class="panel-kicker">BRIDGE INDEX</p>
-                <h3>古桥图谱 <span id="result-count">156</span></h3>
-              </div>
-              <div class="panel-head-tools">
-                <span class="panel-hash" id="panel-hash">DATA / —</span>
-                <button class="atlas-panel-close" id="atlas-panel-close" type="button" aria-label="关闭桥谱">×</button>
-              </div>
-            </div>
-
-            <div class="atlas-mode-tabs" role="tablist" aria-label="图谱视图">
-              <button class="atlas-mode-tab is-active" type="button" role="tab" aria-selected="true" data-atlas-mode="index" data-atlas-pane="index">桥谱</button>
-              <button class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-atlas-mode="timeline" data-atlas-pane="timeline">年轮</button>
-              <button class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-atlas-mode="water" data-atlas-pane="water">水脉</button>
-              <button class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-atlas-mode="trivia" data-atlas-pane="trivia">冷知识</button>
-            </div>
-
-            <div class="atlas-pane is-active" data-atlas-pane="index" role="tabpanel">
-            <div class="filter-row" role="group" aria-label="筛选古桥">
-              <label>
-                <span>年代</span>
-                <select id="filter-era">
-                  <option value="all">全部年代</option>
-                </select>
-              </label>
-              <label>
-                <span>桥型</span>
-                <select id="filter-type">
-                  <option value="all">全部桥型</option>
-                </select>
-              </label>
-              <label>
-                <span>级别</span>
-                <select id="filter-level">
-                  <option value="all">全部级别</option>
-                </select>
-              </label>
-              <button type="button" class="filter-reset" id="filter-reset" aria-label="清除筛选">↺</button>
-            </div>
-
-            <div class="bridge-list" id="bridge-list" role="list"></div>
-            <p class="list-foot"><span id="list-foot-count">—</span> 条记录 · 未落图 = 无坐标 · 无实景 = 桥影示意</p>
-            <div class="panel-note" id="panel-note" aria-hidden="true"></div>
-            </div>
-
-            <div class="atlas-pane" data-atlas-pane="timeline" role="tabpanel" hidden>
-              <p class="pane-note">点一个年代，地图只保留这一朝的桥。</p>
-              <div class="era-filter-list" id="timeline-steps"></div>
-              <div class="pane-bridge-list" id="timeline-list"></div>
-            </div>
-
-            <div class="atlas-pane" data-atlas-pane="water" role="tabpanel" hidden>
-              <p class="pane-note">点一条水脉，地图只保留属于它的桥。</p>
-              <div class="water-system-list" id="water-system-list"></div>
-              <div class="pane-bridge-list" id="water-bridge-list"></div>
-            </div>
-
-            <div class="atlas-pane" data-atlas-pane="trivia" role="tabpanel" hidden>
-              <div class="pane-note-row">
-                <p class="pane-note">点一条冷知识，地图会跳到那座桥。</p>
-                <button class="text-button" type="button" id="trivia-random">抽一条</button>
-              </div>
-              <div class="pane-bridge-list" id="trivia-map-list"></div>
-            </div>
-          </aside>
         </div>
       </section>
 

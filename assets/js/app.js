@@ -190,12 +190,11 @@ function setupGlobalEvents() {
     const modeLink = event.target.closest('a[data-atlas-mode]');
     if (modeLink && !$('#home-view').hidden) {
       event.preventDefault();
-      setAtlasMode(modeLink.dataset.atlasMode);
-      scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
+      scrollToPage('#atlas', 'instant');
       window.history.pushState(null, '', '#atlas');
+      openMapLens(modeLink.dataset.atlasMode);
       if ($('#nav-toggle')?.getAttribute('aria-expanded') === 'true') $('#nav-toggle').click();
-      setAtlasDrawer(true);
-      if (modeLink.hasAttribute('data-trivia-random')) window.setTimeout(() => $('#trivia-random')?.click(), 120);
+      if (modeLink.hasAttribute('data-trivia-random')) window.setTimeout(randomTriviaCard, 220);
       return;
     }
     const link = event.target.closest('a[href]');
@@ -249,7 +248,7 @@ function setupGlobalEvents() {
     if (!document.documentElement.classList.contains('snap-mode')) return;
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
     if (document.body.classList.contains('map-immersive')) return;
-    if ($('#atlas-panel')?.classList.contains('is-open')) return;
+    if ($('#map-lens') && !$('#map-lens').hidden) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 4) return;
     if (event.ctrlKey || event.metaKey) return;
     if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
@@ -285,7 +284,7 @@ function setupGlobalEvents() {
     if (!document.documentElement.classList.contains('snap-mode')) return;
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
     if (document.body.classList.contains('map-immersive')) return;
-    if ($('#atlas-panel')?.classList.contains('is-open')) return;
+    if ($('#map-lens') && !$('#map-lens').hidden) return;
     if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key !== 'PageDown' && event.key !== 'PageUp') return;
     const direction = event.key === 'PageDown' ? 1 : -1;
@@ -309,15 +308,18 @@ function setupGlobalEvents() {
       event.preventDefault();
       if (!$('#home-view').hidden) {
         scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
-        setAtlasDrawer(false);
+        closeMapLens();
         window.setTimeout(() => $('#bridge-search')?.focus({ preventScroll: true }), 120);
       }
     }
     if (event.key === 'Escape') {
+      if ($('#map-lens') && !$('#map-lens').hidden) {
+        closeMapLens();
+        return;
+      }
       closeMapPopover();
       closeMapInspector();
       closeDetailMap();
-      setAtlasDrawer(false);
       setAtlasImmersive(false);
       hideMapTip();
       if ($('#nav-toggle')?.getAttribute('aria-expanded') === 'true') {
@@ -347,7 +349,7 @@ function scrollToPage(hash, behavior = 'smooth') {
   const target = document.querySelector(hash);
   if (!target) return;
   if (hash !== '#atlas') {
-    setAtlasDrawer(false);
+    closeMapLens();
     if (document.body.classList.contains('map-immersive')) setAtlasImmersive(false);
   }
   const top = hash === '#top'
@@ -388,18 +390,12 @@ function setActivePage(hash) {
   });
 }
 
-function setAtlasDrawer(open) {
-  const panel = $('#atlas-panel');
-  if (!panel) return;
-  const scrim = $('#atlas-panel-scrim');
-  const toggle = $('#atlas-panel-toggle');
-  panel.classList.toggle('is-open', open);
-  scrim?.classList.toggle('is-open', open);
-  toggle?.setAttribute('aria-expanded', String(open));
-  document.body.classList.toggle('atlas-drawer-open', open);
-  if (open && window.innerWidth <= 980) {
-    window.setTimeout(() => $('#atlas-panel-close')?.focus({ preventScroll: true }), 260);
-  }
+function closeMapLens() {
+  const lens = $('#map-lens');
+  if (!lens || lens.hidden) return;
+  lens.hidden = true;
+  const active = $(`.map-lens-button[data-lens="${state.atlasMode}"]`);
+  active?.focus({ preventScroll: true });
 }
 
 function setAtlasImmersive(on) {
@@ -414,14 +410,10 @@ function setAtlasImmersive(on) {
     button.setAttribute('title', on ? '退出沉浸模式' : '沉浸模式');
     button.textContent = on ? '⤢' : '⛶';
   }
-  if (on) setAtlasDrawer(false);
+  if (on) closeMapLens();
 }
 
 function setupAtlasChrome() {
-  const panel = $('#atlas-panel');
-  $('#atlas-panel-toggle')?.addEventListener('click', () => setAtlasDrawer(!panel?.classList.contains('is-open')));
-  $('#atlas-panel-close')?.addEventListener('click', () => setAtlasDrawer(false));
-  $('#atlas-panel-scrim')?.addEventListener('click', () => setAtlasDrawer(false));
   const immersive = $('#map-immersive');
   immersive?.setAttribute('aria-pressed', 'false');
   immersive?.addEventListener('click', () => setAtlasImmersive(!document.body.classList.contains('map-immersive')));
@@ -446,7 +438,7 @@ function setPage(view) {
     closeMapInspector();
     resetMapView(false);
     renderMap();
-    setAtlasDrawer(false);
+    closeMapLens();
     setAtlasImmersive(false);
     $('#site-header').classList.remove('is-inverted');
   }
@@ -644,7 +636,10 @@ function renderFilters() {
     });
   });
   $('#filter-reset').addEventListener('click', resetFilters);
-  $('#map-reset').addEventListener('click', resetFilters);
+  $('#map-reset').addEventListener('click', () => {
+    closeMapLens();
+    resetFilters();
+  });
 }
 
 function resetFilters() {
@@ -655,7 +650,11 @@ function resetFilters() {
   $('#filter-level').value = 'all';
   state.selectedCounty = null;
   state.activeMapId = null;
+  state.atlasMode = 'index';
+  state.timelineEra = 'all';
+  state.waterSystemFilter = null;
   applyFilters();
+  if (document.body.classList.contains('atlas-active')) setActivePage('#atlas');
   showToast('已回到全部桥谱。');
 }
 
@@ -667,6 +666,13 @@ const TIMELINE_ERAS = [
   { name: '近现代', years: '1949—' },
   { name: '待考', years: '年代待考' },
 ];
+
+const LENS_META = {
+  index: { kicker: 'BRIDGE INDEX', title: '古桥图谱' },
+  timeline: { kicker: 'CHRONOLOGY', title: '桥的年轮' },
+  water: { kicker: 'WATERWAYS', title: '水脉谱' },
+  trivia: { kicker: 'FIELD NOTES', title: '冷知识' },
+};
 
 function paneBridgeCard(bridge) {
   const thumb = bridge.image?.src
@@ -680,6 +686,47 @@ function paneBridgeCard(bridge) {
     </span>
     <span class="pbc-era">${escapeHtml(bridge.era?.dynasty || '待考')}</span>
   </button>`;
+}
+
+function renderYearRing(pool) {
+  const host = $('#year-ring');
+  if (!host) return;
+  const colors = {
+    元: '#d7b37d',
+    明: '#9db4a5',
+    清: '#e4c58f',
+    民国: '#b6a7c0',
+    近现代: '#8fb4be',
+    待考: '#7d8a83',
+  };
+  const rings = TIMELINE_ERAS.map((era, index) => {
+    const bridges = pool
+      .filter((bridge) => (bridge.era?.dynasty || '待考') === era.name)
+      .sort((a, b) => (a.era?.sortYear || 0) - (b.era?.sortYear || 0));
+    const radius = 150 - index * 22;
+    const count = bridges.length;
+    const dots = bridges.map((bridge, bridgeIndex) => {
+      const angle = -Math.PI / 2 + (count === 1 ? 0 : (bridgeIndex / count) * Math.PI * 2);
+      const x = 180 + Math.cos(angle) * radius;
+      const y = 180 + Math.sin(angle) * radius;
+      return `<circle class="year-ring-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${count > 36 ? 1.35 : 1.8}" fill="${colors[era.name]}"></circle>`;
+    }).join('');
+    return `<g class="year-ring-group${state.timelineEra === era.name ? ' is-active' : ''}" data-era="${escapeAttr(era.name)}" tabindex="0" role="button" aria-label="${escapeAttr(era.name)}，${count} 座桥">
+      <circle class="year-ring-hit" cx="180" cy="180" r="${radius}" stroke-width="18"></circle>
+      <circle class="year-ring-line" cx="180" cy="180" r="${radius}" stroke="${colors[era.name]}"></circle>
+      ${dots}
+    </g>`;
+  }).join('');
+  const selected = state.timelineEra === 'all' ? null : TIMELINE_ERAS.find((era) => era.name === state.timelineEra);
+  const selectedCount = selected
+    ? pool.filter((bridge) => (bridge.era?.dynasty || '待考') === selected.name).length
+    : pool.length;
+  host.innerHTML = `<svg viewBox="0 0 360 360" role="img" aria-label="按朝代分层的年轮图">
+    <circle class="year-ring-paper" cx="180" cy="180" r="160"></circle>
+    ${rings}
+    <text class="year-ring-center-label" x="180" y="174">${escapeHtml(selected ? selected.name : '全部')}</text>
+    <text class="year-ring-center-count" x="180" y="199">${selectedCount} 座</text>
+  </svg>`;
 }
 
 function renderTimelinePane() {
@@ -709,28 +756,61 @@ function renderTimelinePane() {
   list.innerHTML = bridges.length
     ? bridges.map(paneBridgeCard).join('')
     : '<div class="list-empty">这一朝暂时没有桥。</div>';
+  renderYearRing(pool);
 }
 
 function renderWaterPane() {
   const systemsHost = $('#water-system-list');
   const list = $('#water-bridge-list');
+  const detail = $('#water-system-detail');
   if (!systemsHost || !list) return;
   const pool = state.filtered;
   const counts = new Map();
+  const bridgesBySystem = new Map();
   pool.forEach((bridge) => {
     const id = bridge.location?.waterSystem;
     counts.set(id, (counts.get(id) || 0) + 1);
+    if (!bridgesBySystem.has(id)) bridgesBySystem.set(id, []);
+    bridgesBySystem.get(id).push(bridge);
   });
+  const dots = (bridges, color) => bridges
+    .slice()
+    .sort((a, b) => (a.era?.sortYear || 0) - (b.era?.sortYear || 0))
+    .map(() => `<b style="--system-color:${escapeAttr(color)}"></b>`)
+    .join('');
   systemsHost.innerHTML = [
-    `<button class="water-system-button ${!state.waterSystemFilter ? 'is-active' : ''}" type="button" data-water-system="all"><i style="--system-color:#8b9d90"></i><span>全部水脉</span><em>${pool.length}</em></button>`,
-    ...state.waterSystems.map((system) => `<button class="water-system-button ${state.waterSystemFilter === system.id ? 'is-active' : ''}" type="button" data-water-system="${escapeAttr(system.id)}"><i style="--system-color:${escapeAttr(system.color)}"></i><span>${escapeHtml(system.name)}</span><em>${counts.get(system.id) || 0}</em></button>`),
+    `<button class="water-system-button ${!state.waterSystemFilter ? 'is-active' : ''}" type="button" data-water-system="all" aria-pressed="${!state.waterSystemFilter}">
+      <i class="water-system-dot" style="--system-color:#8b9d90"></i>
+      <span class="water-system-name">全部水脉</span>
+      <span class="water-system-track" aria-hidden="true">${dots(pool, '#8b9d90')}</span>
+      <em>${pool.length}</em>
+    </button>`,
+    ...state.waterSystems.map((system) => {
+      const bridges = bridgesBySystem.get(system.id) || [];
+      const active = state.waterSystemFilter === system.id;
+      return `<button class="water-system-button ${active ? 'is-active' : ''}" type="button" data-water-system="${escapeAttr(system.id)}" aria-pressed="${active}">
+        <i class="water-system-dot" style="--system-color:${escapeAttr(system.color)}"></i>
+        <span class="water-system-name">${escapeHtml(system.name)}</span>
+        <span class="water-system-track" aria-hidden="true">${dots(bridges, system.color)}</span>
+        <em>${counts.get(system.id) || 0}</em>
+      </button>`;
+    }),
   ].join('');
+  const selected = state.waterSystems.find((system) => system.id === state.waterSystemFilter);
+  if (detail) {
+    detail.innerHTML = selected
+      ? `<p class="water-detail-kicker">WATER SYSTEM / ${selected.bridgeCount || 0} BRIDGES</p>
+         <h4>${escapeHtml(selected.name)}</h4>
+         <p class="water-detail-sub">${escapeHtml(selected.subtitle || '')}</p>
+         <p class="water-detail-desc">${escapeHtml(selected.description || '')}</p>`
+      : '<p class="water-detail-empty">点一条水脉，看它串起哪些桥；地图会同步只留下这一条水脉。</p>';
+  }
   const bridges = state.waterSystemFilter
     ? pool.filter((bridge) => bridge.location?.waterSystem === state.waterSystemFilter)
     : [];
-  list.innerHTML = bridges.length
-    ? bridges.map(paneBridgeCard).join('')
-    : `<div class="list-empty">${state.waterSystemFilter ? '这条水脉当前没有桥。' : '点上面的一条水脉，地图会只保留它。<br>再点桥名，地图跳到桥点。'}</div>`;
+  list.innerHTML = state.waterSystemFilter
+    ? (bridges.length ? bridges.map(paneBridgeCard).join('') : '<div class="list-empty">这条水脉当前没有桥。</div>')
+    : '';
 }
 
 function renderTriviaPane() {
@@ -748,11 +828,15 @@ function renderTriviaPane() {
     </button>`).join('');
 }
 
-function updateAtlasModeTabs() {
-  $$('.atlas-mode-tab').forEach((tab) => {
-    const active = tab.dataset.atlasMode === state.atlasMode;
-    tab.classList.toggle('is-active', active);
-    tab.setAttribute('aria-selected', String(active));
+function updateAtlasModeView() {
+  const meta = LENS_META[state.atlasMode] || LENS_META.index;
+  if ($('#map-lens-kicker')) $('#map-lens-kicker').textContent = meta.kicker;
+  if ($('#map-lens-title-text')) $('#map-lens-title-text').textContent = meta.title;
+  if ($('#result-count')) $('#result-count').hidden = state.atlasMode !== 'index';
+  $$('.map-lens-button').forEach((button) => {
+    const active = button.dataset.lens === state.atlasMode;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
   $$('.atlas-pane').forEach((pane) => {
     const active = pane.dataset.atlasPane === state.atlasMode;
@@ -765,23 +849,36 @@ function renderAtlasModes() {
   renderTimelinePane();
   renderWaterPane();
   renderTriviaPane();
-  updateAtlasModeTabs();
+  updateAtlasModeView();
 }
 
-function setAtlasMode(mode) {
+function setAtlasMode(mode, options = {}) {
   if (!['index', 'timeline', 'water', 'trivia'].includes(mode)) return;
   state.atlasMode = mode;
   if (mode !== 'timeline') state.timelineEra = 'all';
   if (mode !== 'water') state.waterSystemFilter = null;
+  if (mode === 'water' && options.waterSystemId) state.waterSystemFilter = options.waterSystemId;
   closeMapPopover();
   closeMapInspector();
   renderAtlasModes();
   renderMap();
-  if (window.location.hash === '#atlas') setActivePage('#atlas');
+  if (window.location.hash === '#atlas' || document.body.classList.contains('atlas-active')) {
+    setActivePage('#atlas');
+  }
+}
+
+function openMapLens(mode, options = {}) {
+  if (!LENS_META[mode]) return;
+  setAtlasMode(mode, options);
+  const lens = $('#map-lens');
+  if (!lens) return;
+  lens.hidden = false;
+  window.setTimeout(() => $('#map-lens-close')?.focus({ preventScroll: true }), 80);
 }
 
 function previewBridgeOnMap(bridge) {
   if (!bridge) return;
+  closeMapLens();
   if (bridge.location?.lat == null || bridge.location?.lng == null) {
     showToast('这座桥暂无可靠坐标，已打开桥志。');
     window.location.hash = `#bridge/${encodeURIComponent(bridge.id)}`;
@@ -797,18 +894,61 @@ function previewBridgeOnMap(bridge) {
   selectMapBridge(bridge.id);
 }
 
+function selectTimelineEra(era) {
+  state.timelineEra = era || 'all';
+  closeMapPopover();
+  closeMapInspector();
+  renderTimelinePane();
+  renderMap();
+}
+
+function selectWaterSystem(id) {
+  state.waterSystemFilter = id === 'all' || !id ? null : id;
+  closeMapPopover();
+  closeMapInspector();
+  renderWaterPane();
+  renderMap();
+}
+
+function randomTriviaCard() {
+  if ($('#map-lens')?.hidden) openMapLens('trivia');
+  const cards = $$('#trivia-map-list .trivia-map-card');
+  if (!cards.length) return;
+  cards.forEach((card) => card.classList.remove('is-picked'));
+  const card = cards[Math.floor(Math.random() * cards.length)];
+  card.classList.add('is-picked');
+  const list = $('#trivia-map-list');
+  if (list) {
+    const listRect = list.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const top = list.scrollTop + cardRect.top - listRect.top - (list.clientHeight - cardRect.height) / 2;
+    list.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
+  showToast('从桥志里抽出一条冷知识。');
+}
+
 function setupAtlasModes() {
-  $$('.atlas-mode-tab').forEach((tab) => {
-    tab.addEventListener('click', () => setAtlasMode(tab.dataset.atlasMode));
+  $$('.map-lens-button').forEach((button) => {
+    button.addEventListener('click', () => openMapLens(button.dataset.lens));
   });
+  $$('[data-lens-close]').forEach((button) => {
+    button.addEventListener('click', closeMapLens);
+  });
+  $('#map-lens-close')?.addEventListener('click', closeMapLens);
   $('#timeline-steps')?.addEventListener('click', (event) => {
     const button = event.target.closest('[data-era]');
-    if (!button) return;
-    state.timelineEra = button.dataset.era || 'all';
-    closeMapPopover();
-    closeMapInspector();
-    renderTimelinePane();
-    renderMap();
+    if (button) selectTimelineEra(button.dataset.era);
+  });
+  $('#year-ring')?.addEventListener('click', (event) => {
+    const group = event.target.closest('[data-era]');
+    if (group) selectTimelineEra(group.dataset.era);
+  });
+  $('#year-ring')?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const group = event.target.closest('[data-era]');
+    if (!group) return;
+    event.preventDefault();
+    selectTimelineEra(group.dataset.era);
   });
   $('#timeline-list')?.addEventListener('click', (event) => {
     const button = event.target.closest('[data-pane-bridge]');
@@ -817,11 +957,7 @@ function setupAtlasModes() {
   $('#water-system-list')?.addEventListener('click', (event) => {
     const button = event.target.closest('[data-water-system]');
     if (!button) return;
-    state.waterSystemFilter = button.dataset.waterSystem === 'all' ? null : button.dataset.waterSystem;
-    closeMapPopover();
-    closeMapInspector();
-    renderWaterPane();
-    renderMap();
+    selectWaterSystem(button.dataset.waterSystem);
   });
   $('#water-bridge-list')?.addEventListener('click', (event) => {
     const button = event.target.closest('[data-pane-bridge]');
@@ -831,14 +967,10 @@ function setupAtlasModes() {
     const button = event.target.closest('[data-pane-bridge]');
     if (button) previewBridgeOnMap(state.bridgeById.get(button.dataset.paneBridge));
   });
-  $('#trivia-random')?.addEventListener('click', () => {
-    const items = [];
-    state.bridges.forEach((bridge) => (bridge.trivia || []).forEach(() => items.push(bridge)));
-    if (!items.length) return;
-    const bridge = items[Math.floor(Math.random() * items.length)];
-    previewBridgeOnMap(bridge);
-    showToast('从桥志里抽出一条冷知识。');
+  $('#bridge-list')?.addEventListener('click', (event) => {
+    if (event.target.closest('a[href^="#bridge/"]')) closeMapLens();
   });
+  $('#trivia-random')?.addEventListener('click', randomTriviaCard);
 }
 
 function getFilteredBridges() {
@@ -870,7 +1002,6 @@ function applyFilters(renderMapToo = true) {
   }
   const count = state.filtered.length;
   $('#result-count').textContent = count;
-  if ($('#atlas-panel-count')) $('#atlas-panel-count').textContent = count;
   $('#list-foot-count').textContent = count;
   updateSearchFeedback(count);
   if (state.filters.q.trim()) $('#map-empty').hidden = true;
@@ -954,14 +1085,14 @@ const TOWNS = [
 ];
 
 const MAP_RIVERS = [
-  { name: '新埭塘', points: [[121.040, 30.855], [121.060, 30.820], [121.085, 30.785], [121.115, 30.760]] },
-  { name: '山塘', points: [[121.130, 30.792], [121.175, 30.784], [121.225, 30.772]] },
-  { name: '广陈塘', points: [[121.120, 30.790], [121.145, 30.762], [121.174, 30.735], [121.215, 30.710]] },
-  { name: '平湖塘', points: [[120.960, 30.705], [121.000, 30.700], [121.040, 30.700], [121.080, 30.690], [121.120, 30.676]] },
-  { name: '东湖', points: [[121.020, 30.720], [121.040, 30.706], [121.055, 30.695], [121.060, 30.680]] },
-  { name: '曹桥港', points: [[120.955, 30.690], [120.985, 30.675], [121.015, 30.662], [121.045, 30.655]] },
-  { name: '独山塘', points: [[121.075, 30.742], [121.089, 30.702], [121.097, 30.658], [121.113, 30.608], [121.150, 30.548]] },
-  { name: '乍浦塘', points: [[121.050, 30.700], [121.095, 30.672], [121.125, 30.632], [121.160, 30.595]] }
+  { name: '新埭塘', system: 'xindai', points: [[121.040, 30.855], [121.060, 30.820], [121.085, 30.785], [121.115, 30.760]] },
+  { name: '山塘', system: 'shantang', points: [[121.130, 30.792], [121.175, 30.784], [121.225, 30.772]] },
+  { name: '广陈塘', system: null, points: [[121.120, 30.790], [121.145, 30.762], [121.174, 30.735], [121.215, 30.710]] },
+  { name: '平湖塘', system: 'fuzhen', points: [[120.960, 30.705], [121.000, 30.700], [121.040, 30.700], [121.080, 30.690], [121.120, 30.676]] },
+  { name: '东湖', system: 'donghu', points: [[121.020, 30.720], [121.040, 30.706], [121.055, 30.695], [121.060, 30.680]] },
+  { name: '曹桥港', system: 'caoqiao', points: [[120.955, 30.690], [120.985, 30.675], [121.015, 30.662], [121.045, 30.655]] },
+  { name: '独山塘', system: 'dushan', points: [[121.075, 30.742], [121.089, 30.702], [121.097, 30.658], [121.113, 30.608], [121.150, 30.548]] },
+  { name: '乍浦塘', system: null, points: [[121.050, 30.700], [121.095, 30.672], [121.125, 30.632], [121.160, 30.595]] }
 ];
 
 function makeProjection(geo) {
@@ -1037,7 +1168,10 @@ function drawRivers(project) {
     const last = points[points.length - 1];
     d += ` T${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
     const labelAt = points[Math.floor(points.length / 2)];
-    return `<path class="map-river" d="${d}"></path><path class="map-river-flow" d="${d}"></path><text class="map-river-label" x="${labelAt[0] + 7}" y="${labelAt[1] - 5}">${escapeHtml(river.name)}</text>`;
+    return `<g class="map-river-group" data-water-system="${escapeAttr(river.system || '')}" tabindex="0" role="button" aria-label="${escapeAttr(river.name)}，打开水脉谱">
+      <path class="map-river" d="${d}"></path><path class="map-river-flow" d="${d}"></path>
+      <text class="map-river-label" x="${labelAt[0] + 7}" y="${labelAt[1] - 5}">${escapeHtml(river.name)}</text>
+    </g>`;
   }).join('');
 }
 
@@ -1255,6 +1389,7 @@ function renderMap(options = {}) {
     : '';
   content.innerHTML = `
     ${countyPaths}
+    ${drawRivers(project)}
     ${countyMarks}
     ${markers}
     ${float}
@@ -1516,6 +1651,11 @@ function setupMapEvents() {
       focusMapOnPoint(Number(cluster.dataset.x), Number(cluster.dataset.y), 1.55);
       return;
     }
+    const river = event.target.closest('.map-river-group');
+    if (river) {
+      openMapLens('water', { waterSystemId: river.dataset.waterSystem || null });
+      return;
+    }
     const county = event.target.closest('[data-county]');
     if (county?.dataset.county) {
       selectCounty(county.dataset.county);
@@ -1538,6 +1678,12 @@ function setupMapEvents() {
     if (cluster) {
       event.preventDefault();
       showClusterPopover(cluster.dataset.ids.split(',').filter(Boolean));
+      return;
+    }
+    const river = event.target.closest('.map-river-group');
+    if (river) {
+      event.preventDefault();
+      openMapLens('water', { waterSystemId: river.dataset.waterSystem || null });
       return;
     }
     const county = event.target.closest('.map-county-marker');
