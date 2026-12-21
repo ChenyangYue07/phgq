@@ -15,6 +15,9 @@ const state = {
   projection: null,
   filters: { q: '', era: 'all', type: 'all', level: 'all' },
   filtered: [],
+  atlasMode: 'index',
+  timelineEra: 'all',
+  waterSystemFilter: null,
   selectedCounty: null,
   activeMapId: null,
   selectedMapId: null,
@@ -38,6 +41,7 @@ async function init() {
   setupHeader();
   setupGlobalEvents();
   setupAtlasChrome();
+  setupAtlasModes();
   setupMapEvents();
   try {
     await loadData();
@@ -84,6 +88,8 @@ async function loadData() {
   state.filtered = state.bridges.slice();
   const countyParam = new URLSearchParams(window.location.search).get('county');
   if (countyParam && findCountyFeature(countyParam)) state.selectedCounty = countyParam;
+  const modeParam = new URLSearchParams(window.location.search).get('mode');
+  if (['index', 'timeline', 'water', 'trivia'].includes(modeParam)) state.atlasMode = modeParam;
 }
 
 function keepMainland(geo) {
@@ -113,12 +119,9 @@ function renderAll() {
   renderHero();
   renderFilters();
   applyFilters(false);
+  renderAtlasModes();
   renderMap();
   renderMapLiterature();
-  renderTimeline();
-  renderWaterMap();
-  setupWaterHover();
-  renderTrivia();
   setupRevealObserver();
 }
 
@@ -184,6 +187,17 @@ function setupGlobalEvents() {
   window.addEventListener('popstate', () => handleRoute(false));
 
   document.addEventListener('click', (event) => {
+    const modeLink = event.target.closest('a[data-atlas-mode]');
+    if (modeLink && !$('#home-view').hidden) {
+      event.preventDefault();
+      setAtlasMode(modeLink.dataset.atlasMode);
+      scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
+      window.history.pushState(null, '', '#atlas');
+      if ($('#nav-toggle')?.getAttribute('aria-expanded') === 'true') $('#nav-toggle').click();
+      setAtlasDrawer(true);
+      if (modeLink.hasAttribute('data-trivia-random')) window.setTimeout(() => $('#trivia-random')?.click(), 120);
+      return;
+    }
     const link = event.target.closest('a[href]');
     if (!link || $('#home-view').hidden) return;
     const href = link.getAttribute('href');
@@ -232,6 +246,7 @@ function setupGlobalEvents() {
     wheelCheckTimer = window.setTimeout(unlockWheelWhenSettled, 60);
   };
   window.addEventListener('wheel', (event) => {
+    if (!document.documentElement.classList.contains('snap-mode')) return;
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
     if (document.body.classList.contains('map-immersive')) return;
     if ($('#atlas-panel')?.classList.contains('is-open')) return;
@@ -267,6 +282,7 @@ function setupGlobalEvents() {
   }, { passive: false });
 
   document.addEventListener('keydown', (event) => {
+    if (!document.documentElement.classList.contains('snap-mode')) return;
     if (window.innerWidth <= 980 || $('#home-view').hidden) return;
     if (document.body.classList.contains('map-immersive')) return;
     if ($('#atlas-panel')?.classList.contains('is-open')) return;
@@ -316,7 +332,8 @@ function setupGlobalEvents() {
       const id = entry.target.id;
       document.body.classList.toggle('atlas-active', id === 'atlas');
       $$('.desktop-nav a').forEach((link) => {
-        link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
+        const sameHash = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('is-current', sameHash && (!link.dataset.atlasMode || id !== 'atlas' || link.dataset.atlasMode === state.atlasMode));
       });
       $$('#page-rail a').forEach((link) => {
         link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
@@ -340,7 +357,7 @@ function scrollToPage(hash, behavior = 'smooth') {
   setActivePage(hash);
 }
 
-const PAGE_HASHES = ['#top', '#atlas', '#timeline', '#waterways', '#trivia'];
+const PAGE_HASHES = ['#top', '#atlas'];
 
 function getPageIndex() {
   const tops = PAGE_HASHES.map((hash, index) => {
@@ -363,7 +380,8 @@ function goToPage(index) {
 
 function setActivePage(hash) {
   $$('.desktop-nav a').forEach((link) => {
-    link.classList.toggle('is-current', link.getAttribute('href') === hash);
+    const sameHash = link.getAttribute('href') === hash;
+    link.classList.toggle('is-current', sameHash && (!link.dataset.atlasMode || hash !== '#atlas' || link.dataset.atlasMode === state.atlasMode));
   });
   $$('#page-rail a').forEach((link) => {
     link.classList.toggle('is-active', link.getAttribute('href') === hash);
@@ -379,8 +397,7 @@ function setAtlasDrawer(open) {
   scrim?.classList.toggle('is-open', open);
   toggle?.setAttribute('aria-expanded', String(open));
   document.body.classList.toggle('atlas-drawer-open', open);
-  if ('inert' in panel) panel.inert = !open;
-  if (open) {
+  if (open && window.innerWidth <= 980) {
     window.setTimeout(() => $('#atlas-panel-close')?.focus({ preventScroll: true }), 260);
   }
 }
@@ -402,7 +419,6 @@ function setAtlasImmersive(on) {
 
 function setupAtlasChrome() {
   const panel = $('#atlas-panel');
-  if (panel && 'inert' in panel) panel.inert = true;
   $('#atlas-panel-toggle')?.addEventListener('click', () => setAtlasDrawer(!panel?.classList.contains('is-open')));
   $('#atlas-panel-close')?.addEventListener('click', () => setAtlasDrawer(false));
   $('#atlas-panel-scrim')?.addEventListener('click', () => setAtlasDrawer(false));
@@ -417,7 +433,7 @@ function setPage(view) {
   if (view !== 'detail') closeDetailMap();
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
-  document.documentElement.classList.toggle('snap-mode', view === 'home');
+  document.documentElement.classList.remove('snap-mode');
   document.body.classList.remove('no-scroll');
   hideToast();
   $$('.desktop-nav a').forEach((link) => link.classList.remove('is-current'));
@@ -643,6 +659,188 @@ function resetFilters() {
   showToast('已回到全部桥谱。');
 }
 
+const TIMELINE_ERAS = [
+  { name: '元', years: '1271—1368' },
+  { name: '明', years: '1368—1644' },
+  { name: '清', years: '1644—1912' },
+  { name: '民国', years: '1912—1949' },
+  { name: '近现代', years: '1949—' },
+  { name: '待考', years: '年代待考' },
+];
+
+function paneBridgeCard(bridge) {
+  const thumb = bridge.image?.src
+    ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="lazy">`
+    : `<span class="pbc-glyph">${miniBridgeGlyph(bridge)}</span>`;
+  return `<button class="pane-bridge-card" type="button" data-pane-bridge="${escapeAttr(bridge.id)}">
+    <span class="pbc-thumb">${thumb}</span>
+    <span class="pbc-copy">
+      <strong>${escapeHtml(bridge.name)}</strong>
+      <small>${escapeHtml(bridge.county || '')} · ${escapeHtml(bridge.location?.town || '')} · ${escapeHtml(bridge.architecture?.type || '形制待考')}</small>
+    </span>
+    <span class="pbc-era">${escapeHtml(bridge.era?.dynasty || '待考')}</span>
+  </button>`;
+}
+
+function renderTimelinePane() {
+  const steps = $('#timeline-steps');
+  const list = $('#timeline-list');
+  if (!steps || !list) return;
+  const pool = state.filtered;
+  const counts = new Map(TIMELINE_ERAS.map((era) => [era.name, 0]));
+  pool.forEach((bridge) => {
+    const dynasty = bridge.era?.dynasty || '待考';
+    counts.set(dynasty, (counts.get(dynasty) || 0) + 1);
+  });
+  steps.innerHTML = [
+    `<button class="era-filter ${state.timelineEra === 'all' ? 'is-active' : ''}" type="button" data-era="all"><strong>全部</strong><span>${pool.length} 座</span></button>`,
+    ...TIMELINE_ERAS.map((era) => `<button class="era-filter ${state.timelineEra === era.name ? 'is-active' : ''}" type="button" data-era="${escapeAttr(era.name)}"><strong>${escapeHtml(era.name)}</strong><span>${counts.get(era.name) || 0} 座 · ${escapeHtml(era.years)}</span></button>`),
+  ].join('');
+  const eraOrder = ['元', '明', '清', '民国', '近现代', '待考'];
+  const bridges = (state.timelineEra === 'all'
+    ? pool
+    : pool.filter((bridge) => (bridge.era?.dynasty || '待考') === state.timelineEra)
+  ).slice().sort((a, b) => {
+    const da = eraOrder.indexOf(a.era?.dynasty || '待考');
+    const db = eraOrder.indexOf(b.era?.dynasty || '待考');
+    if (da !== db) return (da < 0 ? 99 : da) - (db < 0 ? 99 : db);
+    return (a.era?.sortYear || 0) - (b.era?.sortYear || 0);
+  });
+  list.innerHTML = bridges.length
+    ? bridges.map(paneBridgeCard).join('')
+    : '<div class="list-empty">这一朝暂时没有桥。</div>';
+}
+
+function renderWaterPane() {
+  const systemsHost = $('#water-system-list');
+  const list = $('#water-bridge-list');
+  if (!systemsHost || !list) return;
+  const pool = state.filtered;
+  const counts = new Map();
+  pool.forEach((bridge) => {
+    const id = bridge.location?.waterSystem;
+    counts.set(id, (counts.get(id) || 0) + 1);
+  });
+  systemsHost.innerHTML = [
+    `<button class="water-system-button ${!state.waterSystemFilter ? 'is-active' : ''}" type="button" data-water-system="all"><i style="--system-color:#8b9d90"></i><span>全部水脉</span><em>${pool.length}</em></button>`,
+    ...state.waterSystems.map((system) => `<button class="water-system-button ${state.waterSystemFilter === system.id ? 'is-active' : ''}" type="button" data-water-system="${escapeAttr(system.id)}"><i style="--system-color:${escapeAttr(system.color)}"></i><span>${escapeHtml(system.name)}</span><em>${counts.get(system.id) || 0}</em></button>`),
+  ].join('');
+  const bridges = state.waterSystemFilter
+    ? pool.filter((bridge) => bridge.location?.waterSystem === state.waterSystemFilter)
+    : [];
+  list.innerHTML = bridges.length
+    ? bridges.map(paneBridgeCard).join('')
+    : `<div class="list-empty">${state.waterSystemFilter ? '这条水脉当前没有桥。' : '点上面的一条水脉，地图会只保留它。<br>再点桥名，地图跳到桥点。'}</div>`;
+}
+
+function renderTriviaPane() {
+  const list = $('#trivia-map-list');
+  if (!list) return;
+  const items = [];
+  state.bridges.forEach((bridge) => {
+    (bridge.trivia || []).forEach((text) => items.push({ bridge, text }));
+  });
+  list.innerHTML = items.map((item) => `
+    <button class="trivia-map-card" type="button" data-pane-bridge="${escapeAttr(item.bridge.id)}">
+      <span class="tmc-kicker">${escapeHtml(item.bridge.county || '')} · ${escapeHtml(item.bridge.name)}</span>
+      <span class="tmc-text">${escapeHtml(item.text)}</span>
+      <span class="tmc-arrow">↗</span>
+    </button>`).join('');
+}
+
+function updateAtlasModeTabs() {
+  $$('.atlas-mode-tab').forEach((tab) => {
+    const active = tab.dataset.atlasMode === state.atlasMode;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+  $$('.atlas-pane').forEach((pane) => {
+    const active = pane.dataset.atlasPane === state.atlasMode;
+    pane.classList.toggle('is-active', active);
+    pane.hidden = !active;
+  });
+}
+
+function renderAtlasModes() {
+  renderTimelinePane();
+  renderWaterPane();
+  renderTriviaPane();
+  updateAtlasModeTabs();
+}
+
+function setAtlasMode(mode) {
+  if (!['index', 'timeline', 'water', 'trivia'].includes(mode)) return;
+  state.atlasMode = mode;
+  if (mode !== 'timeline') state.timelineEra = 'all';
+  if (mode !== 'water') state.waterSystemFilter = null;
+  closeMapPopover();
+  closeMapInspector();
+  renderAtlasModes();
+  renderMap();
+  if (window.location.hash === '#atlas') setActivePage('#atlas');
+}
+
+function previewBridgeOnMap(bridge) {
+  if (!bridge) return;
+  if (bridge.location?.lat == null || bridge.location?.lng == null) {
+    showToast('这座桥暂无可靠坐标，已打开桥志。');
+    window.location.hash = `#bridge/${encodeURIComponent(bridge.id)}`;
+    return;
+  }
+  state.selectedCounty = countyNameOf(bridge);
+  closeMapPopover();
+  closeMapInspector();
+  state.selectedMapId = bridge.id;
+  renderMap({ animate: true });
+  openBridgeInspector(bridge);
+  focusMapOnBridge(bridge);
+  selectMapBridge(bridge.id);
+}
+
+function setupAtlasModes() {
+  $$('.atlas-mode-tab').forEach((tab) => {
+    tab.addEventListener('click', () => setAtlasMode(tab.dataset.atlasMode));
+  });
+  $('#timeline-steps')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-era]');
+    if (!button) return;
+    state.timelineEra = button.dataset.era || 'all';
+    closeMapPopover();
+    closeMapInspector();
+    renderTimelinePane();
+    renderMap();
+  });
+  $('#timeline-list')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-pane-bridge]');
+    if (button) previewBridgeOnMap(state.bridgeById.get(button.dataset.paneBridge));
+  });
+  $('#water-system-list')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-water-system]');
+    if (!button) return;
+    state.waterSystemFilter = button.dataset.waterSystem === 'all' ? null : button.dataset.waterSystem;
+    closeMapPopover();
+    closeMapInspector();
+    renderWaterPane();
+    renderMap();
+  });
+  $('#water-bridge-list')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-pane-bridge]');
+    if (button) previewBridgeOnMap(state.bridgeById.get(button.dataset.paneBridge));
+  });
+  $('#trivia-map-list')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-pane-bridge]');
+    if (button) previewBridgeOnMap(state.bridgeById.get(button.dataset.paneBridge));
+  });
+  $('#trivia-random')?.addEventListener('click', () => {
+    const items = [];
+    state.bridges.forEach((bridge) => (bridge.trivia || []).forEach(() => items.push(bridge)));
+    if (!items.length) return;
+    const bridge = items[Math.floor(Math.random() * items.length)];
+    previewBridgeOnMap(bridge);
+    showToast('从桥志里抽出一条冷知识。');
+  });
+}
+
 function getFilteredBridges() {
   const { q, era, type, level } = state.filters;
   const needle = q.trim().toLowerCase();
@@ -664,6 +862,7 @@ function applyFilters(renderMapToo = true) {
     if (hasMapped && counties.size === 1) state.selectedCounty = [...counties][0];
   }
   renderBridgeList();
+  renderAtlasModes();
   if (renderMapToo) {
     closeMapPopover();
     closeMapInspector();
@@ -982,6 +1181,33 @@ function updateMapScope() {
   if (title) title.textContent = state.selectedCounty ? `${state.selectedCounty}古桥` : '嘉兴市域古桥分布';
   if (note) note.textContent = state.selectedCounty ? '点击桥点看桥志' : '点击县市进入';
   if (back) back.hidden = !state.selectedCounty;
+  const chip = $('#map-mode-chip');
+  if (chip) {
+    let label = '';
+    if (state.atlasMode === 'timeline') {
+      label = `年轮 · ${state.timelineEra === 'all' ? '全部年代' : `${state.timelineEra}代`}`;
+    } else if (state.atlasMode === 'water' && state.waterSystemFilter) {
+      const system = state.waterSystems.find((item) => item.id === state.waterSystemFilter);
+      label = `水脉 · ${system?.name || state.waterSystemFilter}`;
+    } else if (state.atlasMode === 'water') {
+      label = '水脉 · 全部';
+    } else if (state.atlasMode === 'trivia') {
+      label = '冷知识 · 点卡片看桥';
+    }
+    chip.hidden = !label;
+    chip.textContent = label;
+  }
+}
+
+function getMapBridges() {
+  let list = state.filtered;
+  if (state.atlasMode === 'timeline' && state.timelineEra !== 'all') {
+    list = list.filter((bridge) => bridge.era?.dynasty === state.timelineEra);
+  }
+  if (state.atlasMode === 'water' && state.waterSystemFilter) {
+    list = list.filter((bridge) => bridge.location?.waterSystem === state.waterSystemFilter);
+  }
+  return list;
 }
 
 function renderMap(options = {}) {
@@ -991,7 +1217,7 @@ function renderMap(options = {}) {
   const features = countyFeatures();
   const selectedName = state.selectedCounty;
   const selectedFeature = findCountyFeature(selectedName);
-  const mapped = state.filtered.filter(
+  const mapped = getMapBridges().filter(
     (bridge) => bridge.mapVisible && bridge.location?.lat != null && bridge.location?.lng != null
   );
   const visible = selectedFeature
@@ -1341,6 +1567,8 @@ function selectCounty(name) {
 
 function returnToJiaxing() {
   state.selectedCounty = null;
+  state.timelineEra = 'all';
+  state.waterSystemFilter = null;
   state.selectedMapId = null;
   closeMapPopover();
   closeMapInspector();

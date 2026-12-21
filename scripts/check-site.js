@@ -36,7 +36,7 @@ function readJson(relative) {
 function main() {
   const data = readJson('data/bridges.json');
   const sourcesDoc = readJson('data/sources.json');
-  const geo = readJson('data/geo/pinghu-boundary.json');
+  const geo = readJson('data/geo/jiaxing-boundary.json');
   if (!data || !sourcesDoc || !geo) return finish();
 
   const sourceIds = new Set((data.sources || []).map((source) => source.id));
@@ -58,8 +58,9 @@ function main() {
     if (!bridge.id) return;
     if (ids.has(bridge.id)) fail(`重复 id：${bridge.id}`);
     ids.add(bridge.id);
-    if (names.has(bridge.name)) fail(`重复桥名：${bridge.name}`);
-    names.add(bridge.name);
+    const nameKey = `${bridge.county || ''}|${bridge.name}`;
+    if (names.has(nameKey)) warn(`同一县市出现同名桥：${bridge.county || ''} ${bridge.name}`);
+    names.add(nameKey);
 
     if (!['extant', 'rebuilt', 'lost', 'uncertain'].includes(bridge.status)) {
       fail(`${label} 的 status 非法：${bridge.status}`);
@@ -67,9 +68,9 @@ function main() {
     const coords = bridge.location || {};
     if (coords.lat != null || coords.lng != null) {
       if (!(coords.lat >= 30.3 && coords.lat <= 31.25 && coords.lng >= 120.25 && coords.lng <= 121.35)) {
-        fail(`${label} 的坐标超出平湖范围：${coords.lat}, ${coords.lng}`);
+        fail(`${label} 的坐标超出嘉兴范围：${coords.lat}, ${coords.lng}`);
       }
-      if (bridge.mapVisible || (bridge.location?.lat != null && bridge.location?.lng != null)) mapped += 1;
+      if (bridge.mapVisible) mapped += 1;
     }
     if (bridge.mapVisible && (coords.lat == null || coords.lng == null)) {
       fail(`${label} 标记为落图，但没有坐标。`);

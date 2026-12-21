@@ -539,6 +539,1068 @@
       "type": "official",
       "quality": "官方资料",
       "note": "介绍长虹桥位于王江泾镇长虹村，横跨京杭古运河，2006年公布为全国重点文物保护单位，2014年随大运河列入世界遗产。"
+    },
+    {
+      "id": "osm-photon",
+      "title": "Photon / OpenStreetMap 镇街中心地理编码",
+      "publisher": "Photon · OpenStreetMap",
+      "url": "https://photon.komoot.io/",
+      "type": "geo",
+      "quality": "地图辅助",
+      "note": "用于把镇、街道名称转为示意坐标；不是桥址实测，仅用于地图落点。"
+    },
+    {
+      "id": "china-qiao-jxql393",
+      "title": "嘉兴市桐乡市万年高桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql393.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql372",
+      "title": "嘉兴市桐乡市松老高桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql372.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql368",
+      "title": "嘉兴市桐乡市大麻镇望仙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql368.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql008",
+      "title": "嘉兴市北丽桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql008.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql025",
+      "title": "嘉兴市荷花堤桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql025.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql032",
+      "title": "南湖区秋泾桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql032.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql375",
+      "title": "南湖区张施桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql375.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql258",
+      "title": "南湖区长水街道义圣王桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql258.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql373",
+      "title": "南湖区长水街道张百子桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql373.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql034",
+      "title": "南湖区凤桥镇大中桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql034.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql035",
+      "title": "南湖区凤桥镇太平桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql035.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql038",
+      "title": "南湖区凤桥镇余嘉桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql038.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql374",
+      "title": "南湖区凤桥镇香花桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql374.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql006",
+      "title": "南湖区凤桥镇新篁南星桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql006.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql012",
+      "title": "南湖区凤桥镇馀粟桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql012.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql434",
+      "title": "南湖区大桥镇里斗石龙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql434.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql463",
+      "title": "南湖区大桥镇陆宣泾桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql463.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql354",
+      "title": "秀洲区新城街道里仁桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql354.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql044",
+      "title": "秀洲区王江泾镇闻店桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql044.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql376",
+      "title": "秀洲区王江泾镇绿涧桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql376.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql330",
+      "title": "秀洲区新塍镇天竺桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql330.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql432",
+      "title": "秀洲区新塍镇凤鸣桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql432.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql442",
+      "title": "秀洲区新塍镇火炬村永兴桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql442.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql454",
+      "title": "秀洲区王店镇三建村环桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql454.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql049",
+      "title": "秀洲区洪合镇国界桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql049.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql444",
+      "title": "秀洲区洪合镇越界桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql444.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql060",
+      "title": "海宁市新桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql060.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql061",
+      "title": "海宁市茅桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql061.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql421",
+      "title": "海宁市会源桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql421.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql068",
+      "title": "海宁市硖石街道紫薇桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql068.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql083",
+      "title": "海宁市硖石街道下渡桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql083.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql071",
+      "title": "海宁市许村镇鲁家桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql071.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql080",
+      "title": "海宁市盐官镇宜家桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql080.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql244",
+      "title": "平湖市界泾桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql244.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql245",
+      "title": "平湖市当湖街道宝善桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql245.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql093",
+      "title": "平湖市当湖街道百步桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql093.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql094",
+      "title": "平湖市当湖街道鲁行桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql094.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql096",
+      "title": "平湖市当湖街道马长桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql096.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql098",
+      "title": "平湖市当湖街道许店桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql098.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql101",
+      "title": "平湖市钟埭街道金带桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql101.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql102",
+      "title": "平湖市钟埭街道祥安桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql102.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql103",
+      "title": "平湖市钟埭街道寿生桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql103.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql104",
+      "title": "平湖市钟埭街道长生桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql104.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql105",
+      "title": "平湖市钟埭镇丰钱桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql105.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql106",
+      "title": "平湖市钟埭街道大杨泾桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql106.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql108",
+      "title": "平湖市曹桥街道枇杷桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql108.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql110",
+      "title": "平湖市曹桥街道胡家桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql110.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql111",
+      "title": "平湖市曹桥街道观音桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql111.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql112",
+      "title": "平湖市曹桥街道广泰桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql112.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql113",
+      "title": "平湖市曹桥街道南星桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql113.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql115",
+      "title": "平湖市乍浦镇庆源桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql115.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql116",
+      "title": "平湖市乍浦镇永丰桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql116.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql117",
+      "title": "平湖市乍浦镇启元桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql117.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql269",
+      "title": "平湖市乍浦镇长生桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql269.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql121",
+      "title": "平湖市新埭镇寿带桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql121.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql122",
+      "title": "平湖市新埭镇万福桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql122.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql126",
+      "title": "平湖市新仓镇东石桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql126.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql128",
+      "title": "平湖市新仓镇赵家桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql128.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql130",
+      "title": "平湖市新仓镇报本桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql130.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql131",
+      "title": "平湖市新仓镇城隍桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql131.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql132",
+      "title": "平湖市新仓镇关帝桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql132.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql135",
+      "title": "平湖市新仓镇三元桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql135.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql136",
+      "title": "平湖市新仓镇秀龙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql136.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql140",
+      "title": "平湖市林埭镇文昌桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql140.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql141",
+      "title": "平湖市林埭镇怀忠桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql141.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql143",
+      "title": "平湖市林埭镇悦来桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql143.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql145",
+      "title": "平湖市林埭镇长生桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql145.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql146",
+      "title": "平湖市林埭镇万寿桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql146.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql147",
+      "title": "平湖市林埭镇南塘桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql147.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql197",
+      "title": "桐乡市高桥镇盐官桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql197.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql361",
+      "title": "桐乡市高桥镇智义板桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql361.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql362",
+      "title": "桐乡市高桥镇塔石桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql362.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql363",
+      "title": "桐乡市高桥镇万富桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql363.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql364",
+      "title": "桐乡市高桥镇蒋婆桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql364.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql365",
+      "title": "桐乡市高桥镇陈家桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql365.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql366",
+      "title": "桐乡市高桥镇王家桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql366.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql367",
+      "title": "桐乡市高桥镇殷家木桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql367.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql148",
+      "title": "桐乡市龙翔街道迎香桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql148.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql149",
+      "title": "桐乡市龙翔街道甑山桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql149.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql152",
+      "title": "桐乡市乌镇镇仁济桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql152.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql153",
+      "title": "桐乡市乌镇镇通济桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql153.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql155",
+      "title": "桐乡市乌镇镇咸宁桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql155.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql157",
+      "title": "桐乡市乌镇镇景行桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql157.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql158",
+      "title": "桐乡市乌镇镇定升桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql158.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql160",
+      "title": "桐乡市乌镇镇通安桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql160.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql167",
+      "title": "桐乡市乌镇镇雨读桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql167.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql177",
+      "title": "桐乡市乌镇镇明庆高桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql177.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql255",
+      "title": "桐乡市乌镇镇丰桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql255.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql257",
+      "title": "桐乡市乌镇镇浮澜桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql257.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql181",
+      "title": "桐乡市濮院镇女儿桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql181.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql182",
+      "title": "桐乡市濮院镇大积桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql182.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql185",
+      "title": "桐乡市濮院镇栖凤桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql185.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql187",
+      "title": "桐乡市濮院镇定泉桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql187.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql188",
+      "title": "桐乡市濮院镇升平桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql188.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql189",
+      "title": "桐乡市濮院镇众安桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql189.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql191",
+      "title": "桐乡市洲泉镇聚宝桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql191.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql251",
+      "title": "桐乡市洲泉镇万年桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql251.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql252",
+      "title": "桐乡市洲泉镇长宁桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql252.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql256",
+      "title": "桐乡市洲泉镇中塘桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql256.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql277",
+      "title": "桐乡市洲泉镇北松桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql277.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql370",
+      "title": "桐乡市洲泉镇和善桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql370.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql193",
+      "title": "桐乡市大麻镇大洋桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql193.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql194",
+      "title": "桐乡市大麻镇永顺桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql194.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql307",
+      "title": "桐乡市大麻镇东永丰桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql307.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql308",
+      "title": "桐乡市大麻镇西永丰桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql308.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql196",
+      "title": "桐乡市崇福镇大通新桥梁",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql196.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql254",
+      "title": "桐乡市崇福镇万兴桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql254.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql410",
+      "title": "桐乡市崇福镇北沙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql410.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql423",
+      "title": "嘉善县大云镇青龙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql423.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql203",
+      "title": "嘉善县西塘镇卧龙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql203.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql221",
+      "title": "嘉善县干窑镇晋贤桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql221.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql222",
+      "title": "嘉善县陶庄镇积善桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql222.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql223",
+      "title": "嘉善县陶庄镇流庆桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql223.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql313",
+      "title": "嘉善县姚庄镇耳顺桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql313.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql425",
+      "title": "嘉善县天凝镇洪溪安澜桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql425.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql464",
+      "title": "海盐县于城镇景星桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql464.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
+    },
+    {
+      "id": "china-qiao-jxql241",
+      "title": "海盐县通元镇望龙桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql241.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "中国桥梁网嘉兴篇桥谱页面；提供形制、沿革、尺寸与照片。"
     }
   ]
 }

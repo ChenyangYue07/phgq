@@ -47,6 +47,7 @@ DATA = ROOT / "data"
 RAW = DATA / "raw"
 CURATED = DATA / "curated" / "bridges.seed.json"
 JIAXING_EXTRA = DATA / "curated" / "jiaxing-extension.json"
+JIAXING_BULK = DATA / "curated" / "jiaxing-bulk-extension.json"
 SOURCES_FILE = DATA / "sources.json"
 OUT_JSON = DATA / "bridges.json"
 OUT_CSV = DATA / "bridges.csv"
@@ -511,9 +512,8 @@ def validate_and_enrich(
         if bridge_id in ids:
             errors.append(f"重复 id：{bridge_id}")
         ids.add(bridge_id)
-        if bridge["name"] in names:
-            errors.append(f"重复桥名：{bridge['name']}")
-        names.add(bridge["name"])
+        # 嘉兴水乡同名桥很多，桥名不作为唯一键；网站以 id 区分。
+        names.add(f"{bridge.get('county', '')}|{bridge['name']}")
         if bridge.get("status") not in valid_status:
             errors.append(f"{bridge['name']} 的 status 非法：{bridge.get('status')}")
         if bridge.get("location", {}).get("waterSystem") not in valid_water:
@@ -752,14 +752,16 @@ def main() -> None:
     log("桥见平湖 · 数据管线")
     log("=" * 52)
     seed = read_json(CURATED)
-    if JIAXING_EXTRA.exists():
-        extra = read_json(JIAXING_EXTRA)
-        existing_ids = {bridge.get("id") for bridge in seed["bridges"]}
+    existing_ids = {bridge.get("id") for bridge in seed["bridges"]}
+    existing_systems = {system["id"] for system in seed["meta"]["waterSystems"]}
+    for extra_path in (JIAXING_EXTRA, JIAXING_BULK):
+        if not extra_path.exists():
+            continue
+        extra = read_json(extra_path)
         for bridge in extra.get("bridges", []):
             if bridge.get("id") not in existing_ids:
                 seed["bridges"].append(bridge)
                 existing_ids.add(bridge.get("id"))
-        existing_systems = {system["id"] for system in seed["meta"]["waterSystems"]}
         for system in extra.get("meta", {}).get("waterSystems", []):
             if system.get("id") not in existing_systems:
                 seed["meta"]["waterSystems"].append(system)

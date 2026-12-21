@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="snap-mode">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#182725">
-  <meta name="description" content="桥见平湖：从平湖出发，以嘉兴七县市的地图、时间线、水脉谱与冷知识，重访嘉兴古桥、河道与地方记忆。">
+  <meta name="description" content="桥见平湖：从平湖出发，以嘉兴七县市的地图、年轮、水脉与冷知识，重访嘉兴古桥、河道与地方记忆。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="桥见平湖 · 数字古桥志">
-  <meta property="og:description" content="一座桥，一页水域的地方志。39 座嘉兴古桥、14 条水脉、桥联与方志，在数字地图上重新相遇。">
+  <meta property="og:description" content="一座桥，一页水域的地方志。156 座嘉兴古桥、14 条水脉、桥联与方志，在数字地图上重新相遇。">
   <meta property="og:image" content="assets/images/majiumiao.jpg">
   <title>桥见平湖 · 数字古桥志</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a84432'/%3E%3Cpath d='M12 42h40M18 42V27c0-8 6-14 14-14s14 6 14 14v15M28 42V31c0-3 2-5 4-5s4 2 4 5v11' fill='none' stroke='%23f2eee4' stroke-width='3.5'/%3E%3C/svg%3E">
@@ -31,10 +31,10 @@
       </span>
     </a>
     <nav class="desktop-nav" aria-label="主导航">
-      <a href="#atlas">古桥图谱</a>
-      <a href="#timeline">桥的年轮</a>
-      <a href="#waterways">水脉谱</a>
-      <a href="#trivia">冷知识</a>
+      <a href="#atlas" data-atlas-mode="index">古桥图谱</a>
+      <a href="#atlas" data-atlas-mode="timeline">桥的年轮</a>
+      <a href="#atlas" data-atlas-mode="water">水脉谱</a>
+      <a href="#atlas" data-atlas-mode="trivia">冷知识</a>
     </nav>
     <div class="header-tools">
       <span class="header-count" id="header-count">— 桥 · — 水脉</span>
@@ -46,10 +46,10 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-    <a href="#atlas">古桥图谱</a>
-    <a href="#timeline">桥的年轮</a>
-    <a href="#waterways">水脉谱</a>
-    <a href="#trivia">冷知识</a>
+    <a href="#atlas" data-atlas-mode="index">古桥图谱</a>
+    <a href="#atlas" data-atlas-mode="timeline">桥的年轮</a>
+    <a href="#atlas" data-atlas-mode="water">水脉谱</a>
+    <a href="#atlas" data-atlas-mode="trivia">冷知识</a>
   </nav>
 
   <main id="app">
@@ -114,12 +114,12 @@
                 展开桥图
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
               </a>
-              <a class="button button-ghost" href="#trivia">
+              <a class="button button-ghost" href="#atlas" data-atlas-mode="trivia" data-trivia-random>
                 翻一张冷知识
                 <span class="button-dot"></span>
               </a>
             </div>
-            <p class="hero-note">收录 39 座有文献线索的古桥 · 14 条水脉 · 4 副桥联 · 61 则冷知识</p>
+            <p class="hero-note">收录 156 座嘉兴古桥 · 14 条水脉 · 4 副桥联 · 61 则冷知识</p>
           </div>
 
           <aside class="hero-side">
@@ -150,10 +150,10 @@
             <p class="section-index">01 / ATLAS</p>
             <h2 id="atlas-title">把桥，放回水里</h2>
           </div>
-          <p class="section-deck">一张嘉兴市域示意地图，一份可筛选的桥谱。先点县市进入，再点水畔小点，看一座桥的名字、年代与来历。坐标除注明“实测”外，均为县市、镇村位置推算。</p>
+          <p class="section-deck">一张嘉兴市域示意地图，把桥谱、年轮、水脉和冷知识放在同一个工作台里。先点县市进入，再点水畔小点；右侧切换模式，地图随之联动。</p>
         </div>
 
-        <div class="atlas-shell reveal">
+        <div class="atlas-shell">
           <div class="atlas-map-card">
             <div class="map-toolbar">
               <div class="map-title">
@@ -174,7 +174,7 @@
                 <input type="search" id="bridge-search" placeholder="搜桥名 / 县市 / 村镇 / 河道" aria-label="搜索古桥" autocomplete="off">
                 <kbd>⌘ K</kbd>
               </div>
-              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span id="atlas-panel-count">39</span></button>
+              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span id="atlas-panel-count">156</span></button>
             </div>
             <div class="map-stage" id="map-stage">
               <svg id="bridge-map" viewBox="0 0 900 920" role="img" aria-label="嘉兴古桥分布示意地图">
@@ -201,6 +201,7 @@
               <div class="map-tip" id="map-tip" hidden></div>
               <div class="search-feedback" id="search-feedback" aria-live="polite" hidden></div>
               <div class="map-empty" id="map-empty" hidden>当前筛选下没有落图桥点</div>
+              <div class="map-mode-chip" id="map-mode-chip" hidden></div>
             </div>
             <div class="map-caption">
               <p><span class="caption-mark">※</span> 地图为研究示意，非测绘成果；先点县市进入，密集桥点以聚合圆表示。</p>
@@ -208,12 +209,11 @@
             </div>
           </div>
 
-          <button class="atlas-panel-scrim" id="atlas-panel-scrim" type="button" aria-label="关闭桥谱"></button>
           <aside class="atlas-panel" id="atlas-panel" aria-label="古桥目录与筛选">
             <div class="panel-head">
               <div>
                 <p class="panel-kicker">BRIDGE INDEX</p>
-                <h3>桥谱 <span id="result-count">39</span></h3>
+                <h3>古桥图谱 <span id="result-count">156</span></h3>
               </div>
               <div class="panel-head-tools">
                 <span class="panel-hash" id="panel-hash">DATA / —</span>
@@ -221,6 +221,14 @@
               </div>
             </div>
 
+            <div class="atlas-mode-tabs" role="tablist" aria-label="图谱视图">
+              <button class="atlas-mode-tab is-active" type="button" role="tab" aria-selected="true" data-atlas-mode="index" data-atlas-pane="index">桥谱</button>
+              <button class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-atlas-mode="timeline" data-atlas-pane="timeline">年轮</button>
+              <button class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-atlas-mode="water" data-atlas-pane="water">水脉</button>
+              <button class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-atlas-mode="trivia" data-atlas-pane="trivia">冷知识</button>
+            </div>
+
+            <div class="atlas-pane is-active" data-atlas-pane="index" role="tabpanel">
             <div class="filter-row" role="group" aria-label="筛选古桥">
               <label>
                 <span>年代</span>
@@ -246,67 +254,31 @@
             <div class="bridge-list" id="bridge-list" role="list"></div>
             <p class="list-foot"><span id="list-foot-count">—</span> 条记录 · 未落图 = 无坐标 · 无实景 = 桥影示意</p>
             <div class="panel-note" id="panel-note" aria-hidden="true"></div>
+            </div>
+
+            <div class="atlas-pane" data-atlas-pane="timeline" role="tabpanel" hidden>
+              <p class="pane-note">点一个年代，地图只保留这一朝的桥。</p>
+              <div class="era-filter-list" id="timeline-steps"></div>
+              <div class="pane-bridge-list" id="timeline-list"></div>
+            </div>
+
+            <div class="atlas-pane" data-atlas-pane="water" role="tabpanel" hidden>
+              <p class="pane-note">点一条水脉，地图只保留属于它的桥。</p>
+              <div class="water-system-list" id="water-system-list"></div>
+              <div class="pane-bridge-list" id="water-bridge-list"></div>
+            </div>
+
+            <div class="atlas-pane" data-atlas-pane="trivia" role="tabpanel" hidden>
+              <div class="pane-note-row">
+                <p class="pane-note">点一条冷知识，地图会跳到那座桥。</p>
+                <button class="text-button" type="button" id="trivia-random">抽一条</button>
+              </div>
+              <div class="pane-bridge-list" id="trivia-map-list"></div>
+            </div>
           </aside>
         </div>
       </section>
 
-      <section class="section timeline-section snap-page" id="timeline" aria-labelledby="timeline-title">
-        <div class="section-head">
-          <div>
-            <p class="section-index">02 / CHRONOLOGY</p>
-            <h2 id="timeline-title">桥的年轮</h2>
-          </div>
-          <p class="section-deck">以现存桥体的始建或重建年代排序，上起元代的文字记载，下至1950年代的旧构件重组。年代无确切纪年者，标注所属朝代。</p>
-        </div>
-        <div class="timeline-legend">
-          <span class="timeline-hint">横向滑动一朝的桥 →</span>
-        </div>
-        <div class="timeline-rails reveal" id="timeline-rails"></div>
-      </section>
-
-      <section class="section water-section snap-page" id="waterways" aria-labelledby="water-title">
-        <div class="section-head section-head-light">
-          <div>
-            <p class="section-index">03 / WATERWAYS</p>
-            <h2 id="water-title">水脉谱</h2>
-          </div>
-          <p class="section-deck">桥不是散点，而是水系的关节。十四条水脉把古桥串成可读的关系图；归属依据方志所载河道、村镇位置与相邻水系整理，部分为编辑推定。</p>
-        </div>
-        <div class="water-frame reveal">
-          <div class="water-frame-head">
-            <span>嘉兴桥—水关系图</span>
-            <span>桥点 = 古桥 · 曲线 = 水脉 · 标签 = 所属水系</span>
-          </div>
-          <div class="water-scroll" id="water-scroll">
-          <svg id="water-map" viewBox="0 0 1280 940" role="img" aria-label="嘉兴古桥与十四条水系的关系图"></svg>
-          </div>
-          <p class="water-caption">读法：从左至右是水脉的流向示意，不是地理走向；同一水脉上的桥按年代排列。点击桥点进入桥志。</p>
-        </div>
-      </section>
-
-      <section class="section trivia-section snap-page" id="trivia" aria-labelledby="trivia-title">
-        <div class="section-head">
-          <div>
-            <p class="section-index">04 / FIELD NOTES</p>
-            <h2 id="trivia-title">桥的冷知识</h2>
-          </div>
-          <div class="trivia-actions">
-            <button class="round-button" type="button" id="trivia-prev" aria-label="上一张">←</button>
-            <button class="round-button" type="button" id="trivia-next" aria-label="下一张">→</button>
-            <button class="text-button" type="button" id="trivia-shuffle">抽一张</button>
-          </div>
-        </div>
-        <div class="trivia-rail reveal" id="trivia-rail" tabindex="0" aria-label="冷知识卡片，可左右滑动"></div>
-        <div class="trivia-progress"><span id="trivia-progress-bar"></span></div>
-      </section>
-
-      <nav class="page-rail" id="page-rail" aria-label="整屏页面导航">
-        <a href="#top" data-page-link="top" class="is-active" aria-label="回到首屏"><span>序</span></a>
-        <a href="#atlas" data-page-link="atlas" aria-label="古桥图谱"><span>桥图</span></a>
-        <a href="#timeline" data-page-link="timeline" aria-label="桥的年轮"><span>年轮</span></a>
-        <a href="#waterways" data-page-link="waterways" aria-label="水脉谱"><span>水脉</span></a>
-        <a href="#trivia" data-page-link="trivia" aria-label="冷知识"><span>冷知识</span></a>
-      </nav>
     </div>
 
     <div id="detail-view" class="detail-view" hidden></div>
@@ -319,10 +291,10 @@
         <div><strong>桥见平湖</strong><p>以桥为经，以水为纬。</p></div>
       </div>
       <div class="footer-links">
-        <a href="#atlas">古桥图谱</a>
-        <a href="#timeline">桥的年轮</a>
-        <a href="#waterways">水脉谱</a>
-        <a href="#trivia">冷知识</a>
+        <a href="#atlas" data-atlas-mode="index">古桥图谱</a>
+        <a href="#atlas" data-atlas-mode="timeline">桥的年轮</a>
+        <a href="#atlas" data-atlas-mode="water">水脉谱</a>
+        <a href="#atlas" data-atlas-mode="trivia">冷知识</a>
       </div>
       <p class="footer-note">地图底图 © DataV.GeoAtlas · 照片版权归原网站及原作者</p>
     </div>
