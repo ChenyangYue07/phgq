@@ -3,10 +3,10 @@
   "meta": {
     "siteTitle": "桥见平湖",
     "siteSubtitle": "一座桥，一页水域的地方志",
-    "intro": "平湖，河港如织。桥不只是过河的工具，也是地方记忆的坐标。这里把方志、文保名录、桥联与口述材料汇在一起，试着从一册桥名簿、八条水脉与二十一座桥的细部，重新看见一座江南水城的来路。",
+    "intro": "嘉兴，河港如织。桥不只是过河的工具，也是地方记忆的坐标。这里把方志、文保名录、桥联、冷知识与现场照片放在一起，从平湖出发，读到嘉兴七县市的水路与来路。",
     "thesis": "以桥为经，以水为纬。",
-    "extantCountNote": "据公开报道，平湖全市现存各类石桥80余座；本图谱收录其中21座有较完整文献线索的古桥，并附已消失或待考的桥名。",
-    "boundaryNote": "地图边界来自公开行政区划 GeoJSON；除个别有公开坐标的桥外，桥点均按村镇位置推算，是“示意位置”，不可作为测绘或导航依据。",
+    "extantCountNote": "本图谱以平湖21座有文献线索的古桥为底本，增补南湖、秀洲、嘉善、海盐、桐乡、海宁六地18座代表古桥，共39座；平湖另有3座仅有文献或已消失的桥保留在“纸上桥影”中。",
+    "boundaryNote": "地图边界来自公开行政区划 GeoJSON；除个别有公开坐标的桥外，桥点均按县市、镇村位置推算，是“示意位置”，不可作为测绘或导航依据。",
     "gazetteerNote": "明代《平湖县志》载县城境内127座有名石桥；清代《平湖县志》载全县有桥名者309座。下面这些名字，只是这座“桥城”记忆的一部分。",
     "gazetteerNames": [
       "万安桥",
@@ -101,6 +101,48 @@
         "subtitle": "五孔联洞，长虹卧波",
         "description": "仁寿桥横跨杉青港，五孔联洞平板石桥，是平湖境内少见的长跨度石梁桥。",
         "color": "#7d6b7a"
+      },
+      {
+        "id": "nanhu",
+        "name": "南湖—海盐塘水系",
+        "subtitle": "城郊水网，三桥串珠",
+        "description": "塔塘桥、三步两爿桥与秀城桥分别落在海盐塘、放生河与秀水旁，串起嘉兴城郊的水路。",
+        "color": "#647d76"
+      },
+      {
+        "id": "xiuzhou",
+        "name": "秀洲—运河西部水系",
+        "subtitle": "长虹卧波，鱼池七孔",
+        "description": "长虹桥跨京杭古运河，鱼池汇桥与问松桥分处油车港、新塍，构成秀洲北部的桥水网络。",
+        "color": "#7f8266"
+      },
+      {
+        "id": "jiashan",
+        "name": "嘉善—西塘水系",
+        "subtitle": "廊棚石桥，水乡日常",
+        "description": "宝善桥在天凝，五福桥与送子来凤桥在西塘，一条水乡线路串联起嘉善的桥与市。",
+        "color": "#8a7768"
+      },
+      {
+        "id": "haiyan",
+        "name": "海盐—盐嘉塘水系",
+        "subtitle": "三孔石拱，五跨石梁",
+        "description": "沈荡大桥、冯夷桥与蔡家坟桥分别展示三孔石拱、伸臂石梁和五跨石梁柱桥的不同做法。",
+        "color": "#667e8b"
+      },
+      {
+        "id": "tongxiang",
+        "name": "桐乡—濮院运河",
+        "subtitle": "庙桥河上，桥群九座",
+        "description": "大有桥、大德桥在濮院，司马高桥在崇福；它们把运河边的古镇与石桥连成一线。",
+        "color": "#89756e"
+      },
+      {
+        "id": "haining",
+        "name": "海宁—上塘河 / 渟溪",
+        "subtitle": "路仲双桥，长安虹影",
+        "description": "德义桥、德风桥在路仲，长安虹桥在上塘河；三座桥分属渟溪和上塘河两个水路节点。",
+        "color": "#6f7d8c"
       }
     ]
   },
@@ -139,7 +181,8 @@
         "lat": 30.6449,
         "lng": 120.9934,
         "precision": "village",
-        "note": "按马厩村村委会位置推算，非桥址实测。"
+        "note": "按马厩村村委会位置推算，非桥址实测。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -228,7 +271,8 @@
         "jx-majiumiao",
         "ph-culture-2023",
         "ph-huiguan"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "taiping-qiao",
@@ -264,7 +308,8 @@
         "lat": 30.8222,
         "lng": 121.0762,
         "precision": "approximate",
-        "note": "按新埭镇区与落北港方位推算。"
+        "note": "按新埭镇区与落北港方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -317,7 +362,8 @@
       "sources": [
         "jx-xindai",
         "sohu-xindai-sisters"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "qingyun-qiao",
@@ -353,7 +399,8 @@
         "lat": 30.8214,
         "lng": 121.0768,
         "precision": "approximate",
-        "note": "按新埭镇区中大街与南栅港方位推算。"
+        "note": "按新埭镇区中大街与南栅港方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -407,7 +454,8 @@
       },
       "sources": [
         "jx-xindai"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "yongning-qiao",
@@ -441,7 +489,8 @@
         "lat": 30.6982,
         "lng": 121.0118,
         "precision": "approximate",
-        "note": "南河头街区内相对位置示意。"
+        "note": "南河头街区内相对位置示意。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -496,7 +545,8 @@
         "zjol-nanhetou",
         "ph-yongning",
         "photo-search"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "mingxi-qiao",
@@ -532,7 +582,8 @@
         "lat": 30.6991,
         "lng": 121.0099,
         "precision": "approximate",
-        "note": "南河头街区内相对位置示意。"
+        "note": "南河头街区内相对位置示意。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -585,7 +636,8 @@
         "zjol-nanhetou",
         "ph-mingxi",
         "china-qiao-mingxi"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "lishi-qiao",
@@ -619,7 +671,8 @@
         "lat": 30.6993,
         "lng": 121.0081,
         "precision": "approximate",
-        "note": "南河头街区内相对位置示意。"
+        "note": "南河头街区内相对位置示意。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "单孔石拱桥（2022年复原）",
@@ -668,7 +721,8 @@
         "ph-nanhetou-plan",
         "zjol-nanhetou",
         "ph-lishi"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "yingrui-qiao",
@@ -702,7 +756,8 @@
         "lat": 30.699,
         "lng": 121.0054,
         "precision": "approximate",
-        "note": "南河头街区内相对位置示意。"
+        "note": "南河头街区内相对位置示意。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -757,7 +812,8 @@
         "zjol-nanhetou",
         "ph-nanhetou-memory",
         "china-qiao-yingrui"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "xiuyuan-qiao",
@@ -793,7 +849,8 @@
         "lat": 30.6977,
         "lng": 121.0129,
         "precision": "approximate",
-        "note": "南河头街区内相对位置示意。"
+        "note": "南河头街区内相对位置示意。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -848,7 +905,8 @@
         "zjol-nanhetou",
         "ph-xiuyuan",
         "china-qiao-xiuyuan"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "danghu-diyi-qiao",
@@ -884,7 +942,8 @@
         "lat": 30.70275,
         "lng": 121.00711,
         "precision": "exact",
-        "note": "坐标据公开桥考：东经121°0′25.6″，北纬30°42′09.9″。"
+        "note": "坐标据公开桥考：东经121°0′25.6″，北纬30°42′09.9″。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -938,7 +997,8 @@
         "ph-old-bridges",
         "ph-wanan",
         "wikimedia-danghu"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "dingdian-qiao",
@@ -972,7 +1032,8 @@
         "lat": 30.659,
         "lng": 120.982,
         "precision": "approximate",
-        "note": "按孔家堰村与曹桥街道方位推算。"
+        "note": "按孔家堰村与曹桥街道方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -1029,7 +1090,8 @@
         "ph-culture-2023",
         "ph-huiguan",
         "photo-search"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "shenzhuang-qiao",
@@ -1063,7 +1125,8 @@
         "lat": 30.6832,
         "lng": 120.96,
         "precision": "village",
-        "note": "按愚桥村位置推算。"
+        "note": "按愚桥村位置推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -1116,7 +1179,8 @@
         "ph-culture-2023",
         "zjol-nanhetou",
         "china-qiao-shenzhuang"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "chengmei-qiao",
@@ -1150,7 +1214,8 @@
         "lat": 30.78267,
         "lng": 121.18569,
         "precision": "exact",
-        "note": "坐标据公开桥考：东经121°11′8.5″，北纬30°46′57.6″。"
+        "note": "坐标据公开桥考：东经121°11′8.5″，北纬30°46′57.6″。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -1205,7 +1270,8 @@
         "ph-city-list",
         "ph-chengmei",
         "sohu-chengmei"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "renshou-qiao-xincang",
@@ -1239,7 +1305,8 @@
         "lat": 30.716,
         "lng": 121.19,
         "precision": "approximate",
-        "note": "按杉青港村方位推算。"
+        "note": "按杉青港村方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -1292,7 +1359,8 @@
       "sources": [
         "ph-city-list",
         "photo-search"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "zhongnan-renshou-qiao",
@@ -1326,7 +1394,8 @@
         "lat": 30.713,
         "lng": 120.992,
         "precision": "approximate",
-        "note": "按钟南村与钟埭街道方位推算。"
+        "note": "按钟南村与钟埭街道方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -1378,7 +1447,8 @@
       "sources": [
         "ph-city-list",
         "ph-zhongnan"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "lisheng-qiao",
@@ -1412,7 +1482,8 @@
         "lat": 30.728,
         "lng": 120.99,
         "precision": "approximate",
-        "note": "按福臻村与钟埭街道方位推算。"
+        "note": "按福臻村与钟埭街道方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石拱桥",
@@ -1467,7 +1538,8 @@
         "ph-city-list",
         "ph-lisheng",
         "sohu-lisheng"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "qingxi-qiao",
@@ -1501,7 +1573,8 @@
         "lat": 30.655,
         "lng": 121.094,
         "precision": "town",
-        "note": "按共和村与独山塘方位推算。"
+        "note": "按共和村与独山塘方位推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石桥",
@@ -1554,7 +1627,8 @@
         "ph-city-list",
         "ph-qingxi",
         "photo-search"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "tuze-qiao",
@@ -1588,7 +1662,8 @@
         "lat": 30.65917,
         "lng": 121.02979,
         "precision": "village",
-        "note": "按图泽自然镇位置推算。"
+        "note": "按图泽自然镇位置推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "石梁桥",
@@ -1642,7 +1717,8 @@
       "sources": [
         "china-qiao-tuze",
         "gazetteer-counts"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "lvgong-qiao",
@@ -1676,7 +1752,8 @@
         "lat": 30.70699,
         "lng": 121.03582,
         "precision": "approximate",
-        "note": "按吕公桥/吕公路位置推算。"
+        "note": "按吕公桥/吕公路位置推算。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "公路桥（原为三孔石拱桥）",
@@ -1745,7 +1822,8 @@
       "sources": [
         "ph-lvgong",
         "ph-lvgong-dim"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "wanan-qiao",
@@ -1779,7 +1857,8 @@
         "lat": null,
         "lng": null,
         "precision": "unknown",
-        "note": "故址不具备可靠坐标，不在地图上落点。"
+        "note": "故址不具备可靠坐标，不在地图上落点。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "形制待考",
@@ -1823,7 +1902,8 @@
       "sources": [
         "ph-wanan",
         "ph-old-bridges"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "tangbing-qiao",
@@ -1859,7 +1939,8 @@
         "lat": null,
         "lng": null,
         "precision": "unknown",
-        "note": "桥体已不存，不在地图上落点。"
+        "note": "桥体已不存，不在地图上落点。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "原为单孔石拱桥",
@@ -1907,7 +1988,8 @@
         "ph-city-bridge-list",
         "ph-old-bridges",
         "gazetteer-counts"
-      ]
+      ],
+      "county": "平湖市"
     },
     {
       "id": "hanshui-qiao",
@@ -1941,7 +2023,8 @@
         "lat": null,
         "lng": null,
         "precision": "unknown",
-        "note": "故址不具备可靠坐标，不在地图上落点。"
+        "note": "故址不具备可靠坐标，不在地图上落点。",
+        "county": "平湖市"
       },
       "architecture": {
         "type": "形制待考",
@@ -1986,7 +2069,8 @@
       "sources": [
         "gazetteer-zhejiang",
         "gazetteer-counts"
-      ]
+      ],
+      "county": "平湖市"
     }
   ]
 }

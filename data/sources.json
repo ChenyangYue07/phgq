@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "accessed": "2026-12-13",
+  "accessed": "2026-12-21",
   "sources": [
     {
       "id": "jx-shengbao-index",
@@ -220,12 +220,12 @@
     },
     {
       "id": "datav-geo",
-      "title": "平湖市行政区划边界 GeoJSON",
+      "title": "嘉兴市各县市区行政区划边界 GeoJSON",
       "publisher": "阿里云 DataV.GeoAtlas",
-      "url": "https://geo.datav.aliyun.com/areas_v3/bound/330482.json",
+      "url": "https://geo.datav.aliyun.com/areas_v3/bound/330400_full.json",
       "type": "geo",
       "quality": "地图底图",
-      "note": "仅用于绘制平湖市域示意边界；桥点为据村镇位置推算的示意坐标，不是测绘成果。"
+      "note": "用于绘制嘉兴市域及七县市示意边界；桥点为按县市、镇村位置推算的示意坐标，不是测绘成果。"
     },
     {
       "id": "gazetteer-zhejiang",
@@ -328,6 +328,217 @@
       "type": "reference",
       "quality": "民间桥谱",
       "note": "记录沈庄桥单孔石拱桥；页面配桥身照片。"
+    },
+    {
+      "id": "china-qiao-tatang",
+      "title": "南湖区余新镇塔塘桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql040.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供塔塘桥单孔石拱桥的尺寸、石阶、桥联与历史沿革。"
+    },
+    {
+      "id": "china-qiao-sanbu",
+      "title": "南湖区凤桥镇三步二爿桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql039.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供三步两爿桥（聚秀桥、常丰桥）双桥相连的形制与照片。"
+    },
+    {
+      "id": "china-qiao-xiucheng",
+      "title": "嘉兴市南湖区秀城桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql031.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供秀城桥的建桥年代、尺寸、桥联和嘉兴环城河背景。"
+    },
+    {
+      "id": "china-qiao-changhong",
+      "title": "嘉兴市秀洲区王江泾镇长虹桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql043.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供长虹桥三孔石拱、长度、桥阶与大运河位置等信息，并配多张现状照片。"
+    },
+    {
+      "id": "china-qiao-yuchihui",
+      "title": "秀洲区油车港镇鱼池汇桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql345.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供鱼池汇桥七孔石梁、桥联与结构细节。"
+    },
+    {
+      "id": "china-qiao-wensong",
+      "title": "秀洲区新塍镇问松桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql048.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供问松桥的桥名传说、单孔石拱尺寸与重建年代。"
+    },
+    {
+      "id": "china-qiao-baoshan",
+      "title": "嘉善县天凝镇宝善桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql226.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供宝善桥清代单孔石拱的形制、尺寸与县级文保点信息。"
+    },
+    {
+      "id": "china-qiao-wufu",
+      "title": "嘉善县西塘镇五福桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql200.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供五福桥的建桥年代、单孔石级桥形制与西塘河道位置。"
+    },
+    {
+      "id": "china-qiao-songzi",
+      "title": "嘉善县西塘镇送子来凤桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql201.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供送子来凤桥三孔石板桥、建桥传说和1997年重建信息。"
+    },
+    {
+      "id": "china-qiao-shendangdaqiao",
+      "title": "海盐县沈荡镇沈荡大桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql236.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供沈荡大桥（永庆塘桥）三孔石拱、迁建过程和四副桥联。"
+    },
+    {
+      "id": "china-qiao-fengyi",
+      "title": "海盐县沈荡镇冯夷桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql242.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供冯夷桥民国二十五年（1936）修建、三跨伸臂石梁的结构信息。"
+    },
+    {
+      "id": "china-qiao-caijiafen",
+      "title": "海盐县百步镇蔡家坟桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql243.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供蔡家坟桥五跨石梁柱桥、清乾隆十四年重建与民国公修信息。"
+    },
+    {
+      "id": "china-qiao-dayou",
+      "title": "桐乡市濮院镇大有桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql184.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供大有桥元代始建、清宣统三年重建和三孔石梁尺寸。"
+    },
+    {
+      "id": "china-qiao-dade",
+      "title": "桐乡市濮院镇大德桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql183.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供大德桥（庙桥）元代始建、民国九年重建和单孔石拱形制。"
+    },
+    {
+      "id": "china-qiao-simagao",
+      "title": "桐乡市崇福镇司马高桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql195.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供司马高桥明代始建、清代重建、单孔石拱与桥联信息。"
+    },
+    {
+      "id": "china-qiao-deyi",
+      "title": "海宁市斜桥镇路仲德义桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql075.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供德义桥明代永乐十二年建、三孔石梁与石狮信息。"
+    },
+    {
+      "id": "china-qiao-defeng",
+      "title": "海宁市斜桥镇路仲德风桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql076.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供德风桥清道光二年建、三跨石构梁桥与两副桥联。"
+    },
+    {
+      "id": "china-qiao-changan",
+      "title": "海宁市长安镇虹桥",
+      "publisher": "中国桥梁网 · 老百晓集桥",
+      "url": "http://china-qiao.com/ql15/jxql/jxql073.htm",
+      "type": "reference",
+      "quality": "民间桥谱",
+      "note": "提供长安虹桥南宋建、清咸丰重建、单孔石拱和县级文保信息。"
+    },
+    {
+      "id": "jx-tatang",
+      "title": "塔塘桥",
+      "publisher": "嘉兴市人民政府",
+      "url": "https://www.jiaxing.gov.cn/art/2023/11/23/art_1536217_59628141.html",
+      "published": "2023-11-23",
+      "type": "official",
+      "quality": "官方词条",
+      "note": "2023年省级文保词条；记录塔塘桥位置、尺寸与2017年第七批省保信息。"
+    },
+    {
+      "id": "jx-sanbu",
+      "title": "三步两爿桥",
+      "publisher": "嘉兴市人民政府",
+      "url": "https://www.jiaxing.gov.cn/art/2023/11/23/art_1536217_59628140.html",
+      "published": "2023-11-23",
+      "type": "official",
+      "quality": "官方词条",
+      "note": "2023年省级文保词条；记录聚秀桥、常丰桥双桥结构与2017年第七批省保信息。"
+    },
+    {
+      "id": "jx-yuchihui",
+      "title": "鱼池汇桥",
+      "publisher": "嘉兴市人民政府",
+      "url": "https://www.jiaxing.gov.cn/art/2023/11/23/art_1536217_59628112.html",
+      "published": "2023-11-23",
+      "type": "official",
+      "quality": "官方词条",
+      "note": "2023年省级文保词条；记录七孔石板桥结构、桥联与2017年第七批省保信息。"
+    },
+    {
+      "id": "jx-puyuan",
+      "title": "濮院古桥群",
+      "publisher": "嘉兴市人民政府 · 市文化局",
+      "url": "https://www.jiaxing.gov.cn/art/2022/7/29/art_1536217_22023230.html",
+      "published": "2022-07-29",
+      "type": "official",
+      "quality": "官方词条",
+      "note": "记录濮院古桥群九座古桥，包括大有桥、大德桥的形制、尺寸与2011年第六批省保信息。"
+    },
+    {
+      "id": "xiuzhou-changhong",
+      "title": "历史文化 · 长虹桥",
+      "publisher": "嘉兴市秀洲区人民政府",
+      "url": "https://www.xiuzhou.gov.cn/col/col1677765/index.html",
+      "type": "official",
+      "quality": "官方资料",
+      "note": "介绍长虹桥位于王江泾镇长虹村，横跨京杭古运河，2006年公布为全国重点文物保护单位，2014年随大运河列入世界遗产。"
     }
   ]
 }

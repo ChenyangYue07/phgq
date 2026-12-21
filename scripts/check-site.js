@@ -66,7 +66,7 @@ function main() {
     }
     const coords = bridge.location || {};
     if (coords.lat != null || coords.lng != null) {
-      if (!(coords.lat >= 30.4 && coords.lat <= 30.9 && coords.lng >= 120.9 && coords.lng <= 121.4)) {
+      if (!(coords.lat >= 30.3 && coords.lat <= 31.25 && coords.lng >= 120.25 && coords.lng <= 121.35)) {
         fail(`${label} 的坐标超出平湖范围：${coords.lat}, ${coords.lng}`);
       }
       if (bridge.mapVisible || (bridge.location?.lat != null && bridge.location?.lng != null)) mapped += 1;

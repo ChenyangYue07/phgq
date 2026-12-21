@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#182725">
-  <meta name="description" content="桥见平湖：以地图、时间线、水脉谱与冷知识，重访嘉兴平湖的古桥、河道与地方记忆。">
+  <meta name="description" content="桥见平湖：从平湖出发，以嘉兴七县市的地图、时间线、水脉谱与冷知识，重访嘉兴古桥、河道与地方记忆。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="桥见平湖 · 数字古桥志">
-  <meta property="og:description" content="一座桥，一页水域的地方志。21 座平湖古桥、8 条水脉、桥联与方志，在数字地图上重新相遇。">
+  <meta property="og:description" content="一座桥，一页水域的地方志。39 座嘉兴古桥、14 条水脉、桥联与方志，在数字地图上重新相遇。">
   <meta property="og:image" content="assets/images/majiumiao.jpg">
   <title>桥见平湖 · 数字古桥志</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a84432'/%3E%3Cpath d='M12 42h40M18 42V27c0-8 6-14 14-14s14 6 14 14v15M28 42V31c0-3 2-5 4-5s4 2 4 5v11' fill='none' stroke='%23f2eee4' stroke-width='3.5'/%3E%3C/svg%3E">
@@ -27,7 +27,7 @@
       <span class="brand-seal" aria-hidden="true">桥</span>
       <span class="brand-word">
         <strong>桥见平湖</strong>
-        <small>PINGHU BRIDGE ATLAS</small>
+        <small>JIAXING BRIDGE ATLAS</small>
       </span>
     </a>
     <nav class="desktop-nav" aria-label="主导航">
@@ -119,7 +119,7 @@
                 <span class="button-dot"></span>
               </a>
             </div>
-            <p class="hero-note">收录 21 座有文献线索的古桥 · 8 条水脉 · 4 副桥联 · 44 则冷知识</p>
+            <p class="hero-note">收录 39 座有文献线索的古桥 · 14 条水脉 · 4 副桥联 · 61 则冷知识</p>
           </div>
 
           <aside class="hero-side">
@@ -150,7 +150,7 @@
             <p class="section-index">01 / ATLAS</p>
             <h2 id="atlas-title">把桥，放回水里</h2>
           </div>
-          <p class="section-deck">一张市域示意地图，一份可筛选的桥谱。点选水畔的小点，看一座桥的名字、年代与来历。坐标除注明“实测”外，均为村镇位置推算。</p>
+          <p class="section-deck">一张嘉兴市域示意地图，一份可筛选的桥谱。先点县市进入，再点水畔小点，看一座桥的名字、年代与来历。坐标除注明“实测”外，均为县市、镇村位置推算。</p>
         </div>
 
         <div class="atlas-shell reveal">
@@ -158,24 +158,26 @@
             <div class="map-toolbar">
               <div class="map-title">
                 <span class="live-dot"></span>
-                <strong>平湖市域古桥分布</strong>
-                <span>示意底图</span>
+                <strong id="map-scope-title">嘉兴市域古桥分布</strong>
+                <span id="map-scope-note">点击县市进入</span>
+                <button class="map-county-back" id="map-county-back" type="button" hidden>← 嘉兴全图</button>
               </div>
               <div class="map-legend" aria-label="地图图例">
+                <span><i class="legend-dot national"></i>国保</span>
                 <span><i class="legend-dot provincial"></i>省级</span>
-                <span><i class="legend-dot city"></i>市级</span>
+                <span><i class="legend-dot city"></i>市 / 县级</span>
                 <span><i class="legend-dot point"></i>文保点 / 其他</span>
                 <span><i class="legend-ring"></i>桥群</span>
               </div>
               <div class="search-box map-search">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-                <input type="search" id="bridge-search" placeholder="搜桥名 / 村镇 / 河道" aria-label="搜索古桥" autocomplete="off">
+                <input type="search" id="bridge-search" placeholder="搜桥名 / 县市 / 村镇 / 河道" aria-label="搜索古桥" autocomplete="off">
                 <kbd>⌘ K</kbd>
               </div>
-              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span id="atlas-panel-count">21</span></button>
+              <button class="atlas-drawer-toggle" id="atlas-panel-toggle" type="button" aria-controls="atlas-panel" aria-expanded="false">桥谱 <span id="atlas-panel-count">39</span></button>
             </div>
             <div class="map-stage" id="map-stage">
-              <svg id="bridge-map" viewBox="0 0 900 920" role="img" aria-label="平湖古桥分布示意地图">
+              <svg id="bridge-map" viewBox="0 0 900 920" role="img" aria-label="嘉兴古桥分布示意地图">
                 <defs>
                   <filter id="mapGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                   <pattern id="mapGrid" width="72" height="72" patternUnits="userSpaceOnUse">
@@ -186,7 +188,7 @@
                 <g id="map-content"></g>
               </svg>
               <div class="map-literature" id="map-literature" aria-hidden="true"></div>
-              <div class="atlas-vertical-title" aria-hidden="true"><span>古桥图谱</span><small>PINGHU / BRIDGE ATLAS</small></div>
+              <div class="atlas-vertical-title" aria-hidden="true"><span>古桥图谱</span><small>JIAXING / BRIDGE ATLAS</small></div>
               <div class="map-controls" role="group" aria-label="地图视图控制">
                 <button type="button" id="map-zoom-in" aria-label="放大地图">＋</button>
                 <button type="button" id="map-zoom-out" aria-label="缩小地图">－</button>
@@ -194,14 +196,14 @@
                 <span class="map-zoom-level" id="map-zoom-level">1.0×</span>
                 <button type="button" id="map-immersive" aria-label="沉浸模式" title="沉浸模式">⛶</button>
               </div>
-              <div class="map-coord">30°42′N<br>121°01′E</div>
-              <div class="map-scale"><span></span>5 km</div>
+              <div class="map-coord">30°45′N<br>120°45′E</div>
+              <div class="map-scale"><span></span>10 km</div>
               <div class="map-tip" id="map-tip" hidden></div>
               <div class="search-feedback" id="search-feedback" aria-live="polite" hidden></div>
               <div class="map-empty" id="map-empty" hidden>当前筛选下没有落图桥点</div>
             </div>
             <div class="map-caption">
-              <p><span class="caption-mark">※</span> 地图为研究示意，非测绘成果；“南河头桥群”等密集点位以聚合圆表示。</p>
+              <p><span class="caption-mark">※</span> 地图为研究示意，非测绘成果；先点县市进入，密集桥点以聚合圆表示。</p>
               <button type="button" class="text-button" id="map-reset">清除筛选</button>
             </div>
           </div>
@@ -211,7 +213,7 @@
             <div class="panel-head">
               <div>
                 <p class="panel-kicker">BRIDGE INDEX</p>
-                <h3>桥谱 <span id="result-count">21</span></h3>
+                <h3>桥谱 <span id="result-count">39</span></h3>
               </div>
               <div class="panel-head-tools">
                 <span class="panel-hash" id="panel-hash">DATA / —</span>
@@ -268,15 +270,15 @@
             <p class="section-index">03 / WATERWAYS</p>
             <h2 id="water-title">水脉谱</h2>
           </div>
-          <p class="section-deck">桥不是散点，而是水系的关节。八条水脉把古桥串成可读的关系图；归属依据方志所载河道、村镇位置与相邻水系整理，部分为编辑推定。</p>
+          <p class="section-deck">桥不是散点，而是水系的关节。十四条水脉把古桥串成可读的关系图；归属依据方志所载河道、村镇位置与相邻水系整理，部分为编辑推定。</p>
         </div>
         <div class="water-frame reveal">
           <div class="water-frame-head">
-            <span>平湖桥—水关系图</span>
+            <span>嘉兴桥—水关系图</span>
             <span>桥点 = 古桥 · 曲线 = 水脉 · 标签 = 所属水系</span>
           </div>
           <div class="water-scroll" id="water-scroll">
-            <svg id="water-map" viewBox="0 0 1280 940" role="img" aria-label="平湖古桥与八条水系的关系图"></svg>
+          <svg id="water-map" viewBox="0 0 1280 940" role="img" aria-label="嘉兴古桥与十四条水系的关系图"></svg>
           </div>
           <p class="water-caption">读法：从左至右是水脉的流向示意，不是地理走向；同一水脉上的桥按年代排列。点击桥点进入桥志。</p>
         </div>
@@ -325,7 +327,7 @@
       <p class="footer-note">地图底图 © DataV.GeoAtlas · 照片版权归原网站及原作者</p>
     </div>
     <div class="footer-bottom">
-      <span>PINGHU, ZHEJIANG · 2026</span>
+      <span>JIAXING, ZHEJIANG · 2026</span>
       <span id="footer-hash">DATASET / —</span>
       <a href="#top">回到水面 ↑</a>
     </div>

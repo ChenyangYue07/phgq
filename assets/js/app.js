@@ -15,9 +15,11 @@ const state = {
   projection: null,
   filters: { q: '', era: 'all', type: 'all', level: 'all' },
   filtered: [],
+  selectedCounty: null,
   activeMapId: null,
   selectedMapId: null,
   mapPopover: null,
+  mapFloat: null,
   mapInspector: null,
   mapView: { x: 0, y: 0, w: 900, h: 920 },
   mapRaf: null,
@@ -50,7 +52,7 @@ async function init() {
 async function loadData() {
   const [bridgeResponse, geoResponse] = await Promise.all([
     fetch('data/bridges.json', { cache: 'no-store' }),
-    fetch('data/geo/pinghu-boundary.json', { cache: 'force-cache' })
+    fetch('data/geo/jiaxing-boundary.json', { cache: 'force-cache' })
   ]);
   if (!bridgeResponse.ok) throw new Error(`古桥数据读取失败（HTTP ${bridgeResponse.status}）`);
   if (!geoResponse.ok) throw new Error(`地图边界读取失败（HTTP ${geoResponse.status}）`);
@@ -67,6 +69,7 @@ async function loadData() {
       bridge.era?.label || '',
       bridge.location?.town || '',
       bridge.location?.village || '',
+      bridge.county || bridge.location?.county || '',
       bridge.location?.waterway || '',
       bridge.architecture?.type || '',
       ...(bridge.tags || [])
@@ -76,9 +79,11 @@ async function loadData() {
   state.sources = data.sources || [];
   state.sourceById = new Map(state.sources.map((source) => [source.id, source]));
   state.waterSystems = data.meta?.waterSystems || [];
-  state.geometry = keepMainland(await geoResponse.json());
+  state.geometry = await geoResponse.json();
   state.projection = makeProjection(state.geometry);
   state.filtered = state.bridges.slice();
+  const countyParam = new URLSearchParams(window.location.search).get('county');
+  if (countyParam && findCountyFeature(countyParam)) state.selectedCounty = countyParam;
 }
 
 function keepMainland(geo) {
@@ -419,9 +424,12 @@ function setPage(view) {
   if (view === 'home') setActivePage('#top');
   if (view !== 'home') {
     document.body.classList.remove('atlas-active');
+    state.selectedCounty = null;
+    state.selectedMapId = null;
     closeMapPopover();
     closeMapInspector();
     resetMapView(false);
+    renderMap();
     setAtlasDrawer(false);
     setAtlasImmersive(false);
     $('#site-header').classList.remove('is-inverted');
@@ -480,14 +488,14 @@ function renderGlobalMeta() {
       <div class="panel-note-meta">
         <span><strong>${stats.mapped}</strong> 落图</span>
         <span><strong>${stats.lostOrUncertain}</strong> 纸上</span>
-        <span><strong>${stats.provincial}</strong> 省保</span>
+        <span><strong>${(stats.national || 0) + stats.provincial}</strong> 省保以上</span>
       </div>`;
   }
 
   const statValues = [
     [stats.total, '座桥入谱'],
     [stats.waterSystems, '条水脉'],
-    [stats.provincial, '处省级文保'],
+    [(stats.national || 0) + stats.provincial, '处省级以上文保'],
     [stats.lostOrUncertain, '座纸上桥影']
   ];
   $('#hero-stats').innerHTML = statValues.map(([value, label]) => (
@@ -534,8 +542,9 @@ function renderHero() {
 
 function levelGroup(bridge) {
   const level = bridge.protection?.level || '';
+  if (level.includes('全国重点')) return 'national';
   if (level.includes('省级')) return 'provincial';
-  if (level.includes('市级')) return 'city';
+  if (level.includes('市级') || level.includes('县级')) return 'city';
   if (level.includes('文物保护点')) return 'point';
   return 'other';
 }
@@ -550,14 +559,16 @@ function typeGroup(bridge) {
 
 function levelShort(bridge) {
   const group = levelGroup(bridge);
+  if (group === 'national') return '国保';
   if (group === 'provincial') return '省保';
-  if (group === 'city') return '市保';
+  if (group === 'city') return (bridge.protection?.level || '').includes('县级') ? '县保' : '市保';
   if (group === 'point') return '文保点';
   return bridge.protection?.level === '已消失' ? '已消失' : (bridge.protection?.level === '文献存名' ? '存名' : '其他');
 }
 
 function levelClass(bridge) {
   const group = levelGroup(bridge);
+  if (group === 'national') return 'p0';
   if (group === 'provincial') return 'p1';
   if (group === 'city') return 'p2';
   if (group === 'point') return 'p3';
@@ -584,8 +595,9 @@ function renderFilters() {
     ['other', '其他 / 待考']
   ];
   const levels = [
+    ['national', '全国重点文保'],
     ['provincial', '省级文保'],
-    ['city', '市级文保'],
+    ['city', '市级 / 县级文保'],
     ['point', '文物保护点'],
     ['other', '其他 / 未定级']
   ];
@@ -625,6 +637,7 @@ function resetFilters() {
   $('#filter-era').value = 'all';
   $('#filter-type').value = 'all';
   $('#filter-level').value = 'all';
+  state.selectedCounty = null;
   state.activeMapId = null;
   applyFilters();
   showToast('已回到全部桥谱。');
@@ -644,6 +657,12 @@ function getFilteredBridges() {
 
 function applyFilters(renderMapToo = true) {
   state.filtered = getFilteredBridges();
+  const query = state.filters.q.trim();
+  if (renderMapToo && query && state.filtered.length) {
+    const counties = new Set(state.filtered.map(countyNameOf).filter(Boolean));
+    const hasMapped = state.filtered.some((bridge) => bridge.mapVisible && bridge.location?.lat != null);
+    if (hasMapped && counties.size === 1) state.selectedCounty = [...counties][0];
+  }
   renderBridgeList();
   if (renderMapToo) {
     closeMapPopover();
@@ -656,7 +675,6 @@ function applyFilters(renderMapToo = true) {
   $('#list-foot-count').textContent = count;
   updateSearchFeedback(count);
   if (state.filters.q.trim()) $('#map-empty').hidden = true;
-  const query = state.filters.q.trim();
   if (renderMapToo && query && count === 1) {
     const bridge = state.filtered[0];
     if (bridge.mapVisible && bridge.location?.lat != null && bridge.location?.lng != null) {
@@ -886,62 +904,153 @@ function resetMapView(animate = true) {
   animateMapView({ ...FULL_MAP_VIEW }, animate ? 620 : 0);
 }
 
-function renderMap() {
+function countyNameOf(bridge) {
+  return bridge.county || bridge.location?.county || '';
+}
+
+function countyFeatures() {
+  return state.geometry?.features || [];
+}
+
+function findCountyFeature(name) {
+  return countyFeatures().find((feature) => feature.properties?.name === name);
+}
+
+function projectedBounds(geometry, project) {
+  const xs = [];
+  const ys = [];
+  const walk = (node) => {
+    if (!Array.isArray(node)) return;
+    if (node.length >= 2 && typeof node[0] === 'number' && typeof node[1] === 'number') {
+      const [x, y] = project(node[0], node[1]);
+      xs.push(x);
+      ys.push(y);
+      return;
+    }
+    node.forEach(walk);
+  };
+  walk(geometry?.coordinates);
+  if (!xs.length) return null;
+  return {
+    minX: Math.min(...xs),
+    maxX: Math.max(...xs),
+    minY: Math.min(...ys),
+    maxY: Math.max(...ys),
+  };
+}
+
+function countyView(feature) {
+  const bounds = projectedBounds(feature.geometry, state.projection.project);
+  if (!bounds) return { ...FULL_MAP_VIEW };
+  const spanW = Math.max(1, bounds.maxX - bounds.minX);
+  const spanH = Math.max(1, bounds.maxY - bounds.minY);
+  const aspect = 900 / 920;
+  const pad = 44;
+  let width = Math.max(spanW + pad * 2, (spanH + pad * 2) * aspect);
+  width = Math.min(900, Math.max(900 / 3.2, width));
+  return clampMapView((bounds.minX + bounds.maxX) / 2, (bounds.minY + bounds.maxY) / 2, width);
+}
+
+function countyCenter(feature) {
+  const center = feature.properties?.centroid || feature.properties?.center;
+  if (Array.isArray(center) && center.length >= 2) return state.projection.project(center[0], center[1]);
+  const bounds = projectedBounds(feature.geometry, state.projection.project);
+  if (!bounds) return [450, 460];
+  return [(bounds.minX + bounds.maxX) / 2, (bounds.minY + bounds.maxY) / 2];
+}
+
+function countyMarker(feature, count) {
+  const name = feature.properties?.name || '';
+  const [x, y] = countyCenter(feature);
+  return `<g class="map-county-marker" data-county="${escapeAttr(name)}" transform="translate(${x} ${y})"
+      tabindex="0" role="button" aria-label="${escapeAttr(name)}，${count} 个落图桥点，点击进入">
+    <circle class="county-hit" r="37"></circle>
+    <circle class="county-halo" r="26"></circle>
+    <circle class="county-core" r="18"></circle>
+    <g class="county-bridge-icon" transform="translate(-10 -16) scale(.22)">
+      ${miniBridgeGlyph({ architecture: { type: '石拱桥', arches: 1 } })}
+    </g>
+    <text class="county-count" y="10">${count}</text>
+    <text class="county-name" y="41">${escapeHtml(name)}</text>
+  </g>`;
+}
+
+function updateMapScope() {
+  const title = $('#map-scope-title');
+  const note = $('#map-scope-note');
+  const back = $('#map-county-back');
+  if (title) title.textContent = state.selectedCounty ? `${state.selectedCounty}古桥` : '嘉兴市域古桥分布';
+  if (note) note.textContent = state.selectedCounty ? '点击桥点看桥志' : '点击县市进入';
+  if (back) back.hidden = !state.selectedCounty;
+}
+
+function renderMap(options = {}) {
   const content = $('#map-content');
   if (!content || !state.projection) return;
   const project = state.projection.project;
-  const boundaryPath = geometryToPath(
-    state.geometry.features ? state.geometry.features[0].geometry : state.geometry.geometry,
-    project
-  );
-  const visible = state.filtered.filter(
+  const features = countyFeatures();
+  const selectedName = state.selectedCounty;
+  const selectedFeature = findCountyFeature(selectedName);
+  const mapped = state.filtered.filter(
     (bridge) => bridge.mapVisible && bridge.location?.lat != null && bridge.location?.lng != null
   );
+  const visible = selectedFeature
+    ? mapped.filter((bridge) => countyNameOf(bridge) === selectedName)
+    : [];
+  const countyCounts = new Map();
+  mapped.forEach((bridge) => {
+    const name = countyNameOf(bridge);
+    if (name) countyCounts.set(name, (countyCounts.get(name) || 0) + 1);
+  });
+  const countyPaths = features.map((feature) => {
+    const name = feature.properties?.name || '';
+    const path = geometryToPath(feature.geometry, project);
+    const classes = ['map-county'];
+    if (selectedName === name) classes.push('is-selected');
+    if (selectedName && selectedName !== name) classes.push('is-muted');
+    return `<path class="${classes.join(' ')}" data-county="${escapeAttr(name)}" d="${path}"></path>`;
+  }).join('');
+  const countyMarks = selectedFeature ? '' : features.map((feature) => {
+    const name = feature.properties?.name || '';
+    return countyMarker(feature, countyCounts.get(name) || 0);
+  }).join('');
   const points = visible.map((bridge) => {
     const [x, y] = project(bridge.location.lng, bridge.location.lat);
     return { bridge, x, y };
   });
   const clusters = clusterPoints(points, 25);
-  const townMarks = TOWNS.map((town) => {
-    const [x, y] = project(town.lng, town.lat);
-    return `<g><circle class="map-town-dot" cx="${x}" cy="${y}" r="${town.major ? 2.3 : 1.4}"></circle>
-      <text class="map-town-label ${town.major ? 'is-major' : ''}" x="${x + 6}" y="${y + 4}">${town.name}</text></g>`;
-  }).join('');
-
-  const markers = clusters.map((cluster) => {
-    if (cluster.items.length === 1) {
-      return singleMarker(cluster.items[0], cluster.x, cluster.y);
-    }
-    return clusterMarker(cluster);
-  }).join('');
-
+  const markers = clusters.map((cluster) => (
+    cluster.items.length === 1
+      ? singleMarker(cluster.items[0], cluster.x, cluster.y)
+      : clusterMarker(cluster)
+  )).join('');
+  const float = state.selectedMapId
+    ? bridgeFloatMarkup(state.bridgeById.get(state.selectedMapId), selectedFeature)
+    : '';
   content.innerHTML = `
-    <defs>
-      <clipPath id="pinghuClip"><path d="${boundaryPath}"></path></clipPath>
-    </defs>
-    <g clip-path="url(#pinghuClip)">
-      <g transform="rotate(-8 450 460)">
-        ${[0, 1, 2, 3, 4, 5].map((i) => `<ellipse class="map-contour" cx="460" cy="450" rx="${110 + i * 78}" ry="${72 + i * 60}" transform="rotate(${i * 4 - 8} 450 460)"></ellipse>`).join('')}
-      </g>
-      ${drawRivers(project)}
-    </g>
-    <path class="map-boundary" d="${boundaryPath}"></path>
-    <path class="map-boundary-inner" d="${boundaryPath}" transform="translate(450 460) scale(.965) translate(-450 -460)"></path>
-    ${townMarks}
+    ${countyPaths}
+    ${countyMarks}
     ${markers}
-    <text class="map-note" x="26" y="890">PINGHU / SCHEMATIC MAP · NOT FOR NAVIGATION</text>
+    ${float}
+    <text class="map-note" x="26" y="890">JIAXING / SCHEMATIC MAP · NOT FOR NAVIGATION</text>
   `;
   const searching = Boolean(state.filters.q.trim());
   if (searching) {
     $$('#map-content .map-marker, #map-content .map-cluster').forEach((node) => node.classList.add('is-search-hit'));
   }
-  $('#map-empty').hidden = searching || visible.length > 0;
-  $('#map-empty').textContent = state.filtered.length
-    ? '当前筛选下没有落图桥点'
-    : '水面空空，试试清除筛选';
+  const empty = $('#map-empty');
+  if (empty) {
+    empty.hidden = !selectedFeature || searching || visible.length > 0;
+    empty.textContent = selectedFeature
+      ? '这个县市当前没有落图桥点'
+      : '先点一个县市进入';
+  }
+  updateMapScope();
   if (state.mapRaf) window.cancelAnimationFrame(state.mapRaf);
   state.mapRaf = null;
-  applyMapView({ ...FULL_MAP_VIEW });
+  const target = selectedFeature ? countyView(selectedFeature) : { ...FULL_MAP_VIEW };
+  if (options.animate) animateMapView(target, 660);
+  else applyMapView(target);
 }
 
 function renderMapLiterature() {
@@ -1014,10 +1123,12 @@ function singleMarker(bridge, x, y) {
   const mobile = window.innerWidth < 760;
   const anchor = x > 735 ? 'end' : 'start';
   const dx = x > 735 ? -9 : 9;
-  const coreRadius = mobile ? (group === 'provincial' ? 6 : 5) : (group === 'provincial' ? 4 : 3.1);
+  const coreRadius = mobile
+    ? (group === 'national' || group === 'provincial' ? 6 : 5)
+    : (group === 'national' || group === 'provincial' ? 4 : 3.1);
   const haloRadius = mobile ? 13 : 8;
   return `
-    <g class="map-marker ${group === 'provincial' ? 'provincial' : group === 'city' ? 'city' : 'other'}"
+    <g class="map-marker ${group === 'national' ? 'national' : group === 'provincial' ? 'provincial' : group === 'city' ? 'city' : 'other'}"
        data-id="${bridge.id}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"
        tabindex="0" role="link" aria-label="${escapeAttr(bridge.name)}，${escapeAttr(bridge.era?.label || '')}">
       <circle class="marker-hit" r="18"></circle>
@@ -1052,6 +1163,72 @@ function clusterMarker(cluster) {
     </g>`;
 }
 
+function miniBridgeGlyph(bridge) {
+  const type = bridge?.architecture?.type || '';
+  const group = typeGroup(bridge || {});
+  const spans = Math.max(1, Math.min(5, Number(bridge?.architecture?.arches) || 1));
+  let lines = '';
+  let deckTop = 34;
+  if (group === 'beam') {
+    lines += `<path class="glyph-line" pathLength="1" d="M6 37 H114" />`;
+    lines += `<path class="glyph-line" pathLength="1" d="M8 37 V53" />`;
+    lines += `<path class="glyph-line" pathLength="1" d="M112 37 V53" />`;
+    const pierCount = Math.max(0, spans - 1);
+    for (let i = 1; i <= pierCount; i += 1) {
+      const x = 6 + (108 * i) / spans;
+      lines += `<path class="glyph-line" pathLength="1" d="M${x.toFixed(1)} 37 V53" />`;
+    }
+  } else {
+    deckTop = spans === 1 ? 5 : 18;
+    lines += `<path class="glyph-line" pathLength="1" d="M6 36 Q60 ${deckTop} 114 36" />`;
+    const cell = 102 / spans;
+    for (let i = 0; i < spans; i += 1) {
+      const cx = 9 + cell * (i + 0.5);
+      const rx = Math.min(spans === 1 ? 31 : 15, cell * 0.36);
+      const top = spans === 1 ? 18 : 31;
+      lines += `<path class="glyph-line" pathLength="1" d="M${(cx - rx).toFixed(1)} 52 C${(cx - rx).toFixed(1)} ${top} ${(cx - rx * 0.42).toFixed(1)} ${top} ${cx.toFixed(1)} ${top} C${(cx + rx * 0.42).toFixed(1)} ${top} ${(cx + rx).toFixed(1)} ${top} ${(cx + rx).toFixed(1)} 52" />`;
+      if (i < spans - 1) {
+        const px = 9 + cell * (i + 1);
+        lines += `<path class="glyph-line" pathLength="1" d="M${px.toFixed(1)} 38 V52" />`;
+      }
+    }
+  }
+  return `<g class="bridge-glyph" aria-hidden="true">
+    ${lines}
+    <path class="glyph-water" d="M2 56 Q14 53 26 56 T50 56 T74 56 T98 56 T118 56" />
+  </g>`;
+}
+
+function bridgeFloatMarkup(bridge, selectedFeature) {
+  if (!bridge || !selectedFeature || countyNameOf(bridge) !== selectedFeature.properties?.name) return '';
+  if (bridge.location?.lat == null || bridge.location?.lng == null) return '';
+  const [x, y] = state.projection.project(bridge.location.lng, bridge.location.lat);
+  const cardW = 136;
+  const cardH = 68;
+  const placeLeft = x > 690;
+  const dx = placeLeft ? -cardW - 18 : 18;
+  const dy = y < 120 ? 16 : -cardH - 14;
+  const clipId = `floatClip-${bridge.id}`;
+  const photo = bridge.image?.src
+    ? `<g clip-path="url(#${clipId})">
+        <image href="${escapeAttr(bridge.image.src)}" x="6" y="6" width="42" height="42" preserveAspectRatio="xMidYMid slice"></image>
+      </g>`
+    : `<rect class="float-photo-bg" x="6" y="6" width="42" height="42" rx="4"></rect>
+       <g transform="translate(8 9) scale(.32)">${miniBridgeGlyph(bridge)}</g>`;
+  const clip = bridge.image?.src
+    ? `<defs><clipPath id="${clipId}"><rect x="6" y="6" width="42" height="42" rx="4"></rect></clipPath></defs>`
+    : '';
+  return `<g class="bridge-float" data-float-id="${escapeAttr(bridge.id)}" transform="translate(${x + dx} ${y + dy})">
+    ${clip}
+    <rect class="float-card" width="${cardW}" height="${cardH}" rx="10"></rect>
+    ${photo}
+    <g class="float-photo-frame" transform="translate(6 6)"><rect x="0" y="0" width="42" height="42" rx="4" fill="none" stroke="rgba(242,238,228,.18)" stroke-width=".6"></rect></g>
+    <g class="float-glyph" transform="translate(53 7) scale(.42)">${miniBridgeGlyph(bridge)}</g>
+    <text class="float-name" x="53" y="47">${escapeHtml(bridge.name)}</text>
+    <text class="float-meta" x="53" y="59">${escapeHtml(bridge.architecture?.type || '形制待考')}</text>
+  </g>`;
+}
+
 function setupMapEvents() {
   const map = $('#bridge-map');
   const stage = $('#map-stage');
@@ -1062,7 +1239,12 @@ function setupMapEvents() {
   $('#map-zoom-reset')?.addEventListener('click', () => {
     closeMapPopover();
     closeMapInspector();
-    resetMapView();
+    returnToJiaxing();
+  });
+  $('#map-county-back')?.addEventListener('click', () => {
+    closeMapPopover();
+    closeMapInspector();
+    returnToJiaxing();
   });
 
   map.addEventListener('pointerover', (event) => {
@@ -1106,6 +1288,11 @@ function setupMapEvents() {
     if (cluster) {
       showClusterPopover(cluster.dataset.ids.split(',').filter(Boolean));
       focusMapOnPoint(Number(cluster.dataset.x), Number(cluster.dataset.y), 1.55);
+      return;
+    }
+    const county = event.target.closest('[data-county]');
+    if (county?.dataset.county) {
+      selectCounty(county.dataset.county);
     }
   });
   map.addEventListener('keydown', (event) => {
@@ -1125,6 +1312,12 @@ function setupMapEvents() {
     if (cluster) {
       event.preventDefault();
       showClusterPopover(cluster.dataset.ids.split(',').filter(Boolean));
+      return;
+    }
+    const county = event.target.closest('.map-county-marker');
+    if (county?.dataset.county) {
+      event.preventDefault();
+      selectCounty(county.dataset.county);
     }
   });
   stage.addEventListener('click', (event) => {
@@ -1132,15 +1325,34 @@ function setupMapEvents() {
     if (event.target.closest('.map-inspector-close')) closeMapInspector();
     if (event.target.closest('.map-inspector-reset')) {
       closeMapInspector();
-      resetMapView();
+      returnToJiaxing();
     }
   });
+}
+
+function selectCounty(name) {
+  if (!findCountyFeature(name)) return;
+  state.selectedCounty = name;
+  state.selectedMapId = null;
+  closeMapPopover();
+  closeMapInspector();
+  renderMap({ animate: true });
+}
+
+function returnToJiaxing() {
+  state.selectedCounty = null;
+  state.selectedMapId = null;
+  closeMapPopover();
+  closeMapInspector();
+  renderMap({ animate: true });
 }
 
 function focusMapOnBridge(bridge) {
   if (bridge.location?.lat == null || bridge.location?.lng == null || !state.projection) return;
   const [x, y] = state.projection.project(bridge.location.lng, bridge.location.lat);
-  focusMapOnPoint(x, y, 2.25);
+  const zoom = 1.9;
+  const shift = Math.min(120, (900 / zoom) * 0.28) * (x > 690 ? -1 : 1);
+  focusMapOnPoint(x + shift, y, zoom);
 }
 
 function showMapTip(bridge, x, y) {
@@ -1292,6 +1504,14 @@ function selectMapBridge(id) {
   $$('#map-content .map-marker').forEach((marker) => {
     marker.classList.toggle('is-selected', marker.dataset.id === id);
   });
+  const content = $('#map-content');
+  if (!content) return;
+  content.querySelectorAll('.bridge-float').forEach((node) => node.remove());
+  const bridge = id ? state.bridgeById.get(id) : null;
+  const feature = bridge ? findCountyFeature(countyNameOf(bridge)) : null;
+  if (bridge && feature) {
+    content.insertAdjacentHTML('beforeend', bridgeFloatMarkup(bridge, feature));
+  }
 }
 
 function sampleRiverPath(points) {
@@ -1354,12 +1574,12 @@ function renderWaterMap() {
   const svg = $('#water-map');
   if (!svg || !state.waterSystems.length) return;
   const width = 1280;
-  const rowHeight = 72;
+  const rowHeight = Math.max(52, Math.min(72, 640 / state.waterSystems.length));
   const top = 70;
   const height = top + state.waterSystems.length * rowHeight + 24;
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   const content = [];
-  content.push(`<text class="water-note" x="32" y="37">EIGHT WATER SYSTEMS / 桥—水关系图</text>`);
+  content.push(`<text class="water-note" x="32" y="37">${state.waterSystems.length} WATER SYSTEMS / 桥—水关系图</text>`);
   content.push(`<line x1="32" y1="53" x2="1248" y2="53" stroke="rgba(242,238,228,.15)" />`);
 
   state.waterSystems.forEach((system, systemIndex) => {
@@ -1704,10 +1924,15 @@ function miniMap(bridge) {
 
 function miniMapSVG(bridge, focus = false) {
   if (!state.projection) return '';
-  const path = geometryToPath(
-    state.geometry.features ? state.geometry.features[0].geometry : state.geometry.geometry,
-    state.projection.project
-  );
+  const selectedCounty = countyNameOf(bridge);
+  const countyPaths = countyFeatures().map((feature) => {
+    const name = feature.properties?.name || '';
+    const active = name === selectedCounty;
+    return `<path d="${geometryToPath(feature.geometry, state.projection.project)}"
+      fill="${active ? 'rgba(215,179,125,.09)' : 'rgba(137,165,151,.045)'}"
+      stroke="${active ? 'rgba(232,207,158,.82)' : 'rgba(200,216,204,.3)'}"
+      stroke-width="${active ? 1.4 : .8}"></path>`;
+  }).join('');
   let point = '';
   let focusX = null;
   let focusY = null;
@@ -1731,7 +1956,7 @@ function miniMapSVG(bridge, focus = false) {
   }
   return `<svg viewBox="${viewBox}" role="img" aria-label="${escapeAttr(bridge.name)}位置示意">
     <rect width="900" height="920" fill="#172a27"></rect>
-    <path d="${path}" fill="rgba(137,165,151,.1)" stroke="rgba(200,216,204,.42)" stroke-width="1.2"></path>
+    ${countyPaths}
     ${point}
   </svg>`;
 }
@@ -1839,7 +2064,7 @@ function bridgeScene(bridge) {
       </g>
       <g font-family="monospace" fill="${palette[2]}" opacity=".55">
         <text x="32" y="45" font-size="8" letter-spacing="3">${label}</text>
-        <text x="32" y="62" font-size="7" letter-spacing="1">${escapeHtml(bridge.location?.waterway || 'PINGHU')}</text>
+        <text x="32" y="62" font-size="7" letter-spacing="1">${escapeHtml(bridge.location?.waterway || bridge.county || 'JIAXING')}</text>
         <text x="868" y="670" font-size="7" text-anchor="end">${escapeHtml(bridge.name)} / ${bridge.era?.year || '—'}</text>
       </g>
     </svg>`;

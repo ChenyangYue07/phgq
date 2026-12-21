@@ -635,7 +635,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
 }
 .map-title { display: flex; align-items: center; gap: 9px; font-size: 11px; letter-spacing: .04em; }
 .map-title strong { font-weight: 500; }
-.map-title > span:last-child { color: rgba(242, 238, 228, .45); font-family: var(--mono); font-size: 8px; }
+.map-title > span:last-of-type { color: rgba(242, 238, 228, .45); font-family: var(--mono); font-size: 8px; }
 .live-dot {
   width: 5px; height: 5px;
   border-radius: 50%;
@@ -771,6 +771,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
   transform-origin: center;
 }
 .map-marker.provincial .marker-core { fill: #d7b37d; }
+.map-marker.national .marker-core { fill: #f0d7a9; }
 .map-marker.city .marker-core { fill: #dce6db; }
 .map-marker.other .marker-core { fill: #78958a; }
 .map-marker .marker-stem {
@@ -1108,6 +1109,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
   background: var(--celadon);
 }
 .bridge-row .row-level.p1 { background: #b68e54; box-shadow: 0 0 0 3px rgba(182, 142, 84, .12); }
+.bridge-row .row-level.p0 { background: #e6c78f; box-shadow: 0 0 0 3px rgba(230, 199, 143, .16); }
 .bridge-row .row-level.p2 { background: var(--ink-3); }
 .bridge-row .row-level.p3 { background: var(--celadon); }
 .bridge-row .row-level.p4 { background: #b8b2a4; }
@@ -3347,4 +3349,145 @@ body.map-immersive .page-rail { display: none; }
   .trivia-card:hover::after { opacity: .7; }
   .map-marker.is-selected .marker-ripple,
   .map-marker.is-selected .marker-halo { animation: none; opacity: .65; }
+}
+
+/* Jiaxing county overview */
+.map-county {
+  fill: rgba(137, 165, 151, .055);
+  stroke: rgba(200, 216, 204, .34);
+  stroke-width: .9;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill .22s, stroke .22s, opacity .22s;
+}
+.map-county:hover {
+  fill: rgba(215, 179, 125, .11);
+  stroke: rgba(232, 207, 158, .82);
+}
+.map-county.is-selected {
+  fill: rgba(215, 179, 125, .08);
+  stroke: rgba(232, 207, 158, .85);
+}
+.map-county.is-muted { opacity: .34; }
+.map-county.is-muted:hover { opacity: .75; }
+.legend-dot.national { background: #f0d7a9; box-shadow: 0 0 0 3px rgba(240, 215, 169, .16); }
+
+.map-county-marker { cursor: pointer; }
+.map-county-marker .county-hit { fill: transparent; }
+.map-county-marker .county-halo {
+  fill: rgba(20, 35, 33, .25);
+  stroke: rgba(215, 179, 125, .38);
+  stroke-width: .8;
+  transition: stroke .2s, transform .3s var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-county-marker .county-core {
+  fill: rgba(20, 35, 33, .84);
+  stroke: rgba(215, 179, 125, .82);
+  stroke-width: 1;
+  transition: transform .3s var(--ease), fill .2s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-county-marker:hover .county-core { transform: scale(1.08); fill: rgba(46, 68, 60, .94); }
+.map-county-marker:hover .county-halo { stroke: rgba(240, 215, 169, .95); transform: scale(1.15); }
+.map-county-marker .county-count {
+  font-family: var(--serif);
+  font-size: 15px;
+  fill: #f0d7a9;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(20, 35, 33, .85);
+  stroke-width: 2px;
+}
+.map-county-marker .county-name {
+  font-family: var(--serif);
+  font-size: 11px;
+  fill: rgba(242, 238, 228, .82);
+  text-anchor: middle;
+  letter-spacing: .05em;
+  paint-order: stroke;
+  stroke: rgba(20, 35, 33, .8);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.map-county-marker .county-bridge-icon path {
+  fill: none;
+  stroke: rgba(240, 215, 169, .88);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-county-back {
+  padding: 0 5px;
+  border: 0;
+  border-left: 1px solid rgba(242, 238, 228, .18);
+  color: #d7b37d;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 10px;
+  cursor: pointer;
+}
+.map-county-back[hidden] { display: none; }
+.map-county-back:hover { color: #f5e1ba; }
+
+.bridge-float {
+  pointer-events: none;
+  opacity: 1;
+}
+.bridge-float .float-card {
+  fill: rgba(18, 34, 31, .95);
+  stroke: rgba(215, 179, 125, .78);
+  stroke-width: 1;
+}
+.bridge-float .float-photo-bg { fill: rgba(242, 238, 228, .08); }
+.bridge-float image { display: block; }
+.bridge-float .float-name {
+  font-family: var(--serif);
+  font-size: 11px;
+  fill: #fff8e8;
+}
+.bridge-float .float-meta {
+  font-family: var(--mono);
+  font-size: 6.5px;
+  letter-spacing: .06em;
+  fill: rgba(242, 238, 228, .55);
+}
+.bridge-float .glyph-line {
+  fill: none;
+  stroke: #f0d7a9;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: bridgeTrace 1.05s ease-out forwards;
+}
+.bridge-float .glyph-water {
+  fill: none;
+  stroke: rgba(139, 178, 170, .58);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.bridge-float .bridge-glyph { transform-origin: center; animation: bridgeGlyphLift .55s ease-out both; }
+.bridge-float .glyph-line:nth-child(2) { animation-delay: .12s; }
+.bridge-float .glyph-line:nth-child(3) { animation-delay: .22s; }
+.bridge-float .glyph-line:nth-child(4) { animation-delay: .32s; }
+
+@keyframes bridgeFloatIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bridgeTrace { to { stroke-dashoffset: 0; } }
+@keyframes bridgeGlyphLift {
+  from { opacity: .1; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridge-float,
+  .bridge-float .bridge-glyph,
+  .bridge-float .glyph-line { animation: none; opacity: 1; stroke-dashoffset: 0; }
 }

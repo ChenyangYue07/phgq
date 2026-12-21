@@ -1,0 +1,1630 @@
+{
+  "meta": {
+    "waterSystems": [
+      {
+        "id": "nanhu",
+        "name": "南湖—海盐塘水系",
+        "subtitle": "城郊水网，三桥串珠",
+        "description": "塔塘桥、三步两爿桥与秀城桥分别落在海盐塘、放生河与秀水旁，串起嘉兴城郊的水路。",
+        "color": "#647d76"
+      },
+      {
+        "id": "xiuzhou",
+        "name": "秀洲—运河西部水系",
+        "subtitle": "长虹卧波，鱼池七孔",
+        "description": "长虹桥跨京杭古运河，鱼池汇桥与问松桥分处油车港、新塍，构成秀洲北部的桥水网络。",
+        "color": "#7f8266"
+      },
+      {
+        "id": "jiashan",
+        "name": "嘉善—西塘水系",
+        "subtitle": "廊棚石桥，水乡日常",
+        "description": "宝善桥在天凝，五福桥与送子来凤桥在西塘，一条水乡线路串联起嘉善的桥与市。",
+        "color": "#8a7768"
+      },
+      {
+        "id": "haiyan",
+        "name": "海盐—盐嘉塘水系",
+        "subtitle": "三孔石拱，五跨石梁",
+        "description": "沈荡大桥、冯夷桥与蔡家坟桥分别展示三孔石拱、伸臂石梁和五跨石梁柱桥的不同做法。",
+        "color": "#667e8b"
+      },
+      {
+        "id": "tongxiang",
+        "name": "桐乡—濮院运河",
+        "subtitle": "庙桥河上，桥群九座",
+        "description": "大有桥、大德桥在濮院，司马高桥在崇福；它们把运河边的古镇与石桥连成一线。",
+        "color": "#89756e"
+      },
+      {
+        "id": "haining",
+        "name": "海宁—上塘河 / 渟溪",
+        "subtitle": "路仲双桥，长安虹影",
+        "description": "德义桥、德风桥在路仲，长安虹桥在上塘河；三座桥分属渟溪和上塘河两个水路节点。",
+        "color": "#6f7d8c"
+      }
+    ]
+  },
+  "bridges": [
+    {
+      "id": "nanhu-tatang",
+      "name": "塔塘桥",
+      "aliases": [],
+      "county": "南湖区",
+      "group": "南湖古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2017,
+        "batch": "第七批",
+        "note": "2017年公布为第七批浙江省文物保护单位。"
+      },
+      "era": {
+        "label": "清同治年间始建，光绪三十一年（1905）重建",
+        "dynasty": "清",
+        "year": 1905,
+        "sortYear": 1905,
+        "note": "正文据嘉兴市人民政府《塔塘桥》词条；桥体现存。"
+      },
+      "location": {
+        "county": "南湖区",
+        "town": "余新镇",
+        "village": "余新社区",
+        "address": "南湖区余新镇余新社区，东西跨海盐塘",
+        "waterway": "海盐塘",
+        "waterSystem": "nanhu",
+        "lat": 30.6635,
+        "lng": 120.803,
+        "precision": "town",
+        "note": "按余新镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 45.93,
+        "widthM": 3.45,
+        "riseM": 8.0,
+        "middleSpanM": 14.0,
+        "steps": 42,
+        "material": "石",
+        "features": [
+          "单孔石拱",
+          "东西各40余级石阶",
+          "狮子望柱",
+          "海盐塘上仅存古桥之一"
+        ],
+        "note": "尺寸据嘉兴市人民政府《塔塘桥》词条；桥面石阶各说不一。"
+      },
+      "summary": "余新镇的海盐塘古桥，单孔石拱，桥身高大，是海盐塘上仅存的古桥之一。",
+      "history": [
+        "塔塘桥位于南湖区余新镇余新社区，东西跨海盐塘。据《嘉兴府志》，桥始建于清同治年间，现存桥体经光绪年间重建。",
+        "桥为单孔石拱，全长45.93米，桥面宽3.45米，桥底距水面约8米，拱跨14米；东西各有石阶，桥顶有望柱和狮子石雕。",
+        "2017年，塔塘桥公布为第七批浙江省文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "塔塘桥位于嘉兴市南湖区余新镇余新社区……系单孔石拱桥，东西跨海盐塘。",
+          "source": "嘉兴市人民政府《塔塘桥》",
+          "sourceId": "jx-tatang"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "塔塘桥是海盐塘上仅存的古桥之一，桥名和桥体一起留在余新镇的河道上。"
+      ],
+      "tags": [
+        "省级文保",
+        "单孔",
+        "石拱桥",
+        "海盐塘"
+      ],
+      "image": {
+        "src": "assets/images/nanhu-tatang.jpg",
+        "alt": "塔塘桥单孔石拱横跨海盐塘",
+        "credit": "中国桥梁网《南湖区余新镇塔塘桥》",
+        "sourceId": "china-qiao-tatang",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "jx-shengbao-index",
+        "jx-tatang",
+        "china-qiao-tatang"
+      ]
+    },
+    {
+      "id": "nanhu-sanbu",
+      "name": "三步两爿桥",
+      "aliases": [
+        "三步二爿桥",
+        "聚秀桥",
+        "常丰桥"
+      ],
+      "county": "南湖区",
+      "group": "南湖古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2017,
+        "batch": "第七批",
+        "note": "2017年公布为第七批浙江省文物保护单位（聚秀桥、常丰桥合并公布）。"
+      },
+      "era": {
+        "label": "明代始建",
+        "dynasty": "明",
+        "year": null,
+        "sortYear": 1500,
+        "note": "桥由聚秀桥、常丰桥两座单孔石拱桥相接，现存结构保存较好。"
+      },
+      "location": {
+        "county": "南湖区",
+        "town": "凤桥镇",
+        "village": "利民村",
+        "address": "南湖区凤桥镇利民村（原石佛寺自然村）东南角，跨放生河",
+        "waterway": "放生河",
+        "waterSystem": "nanhu",
+        "lat": 30.6135,
+        "lng": 120.826,
+        "precision": "village",
+        "note": "按凤桥镇石佛寺自然村方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 2,
+        "lengthM": 31.0,
+        "widthM": 2.4,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "聚秀桥、常丰桥两桥相接",
+          "均单孔石拱",
+          "拱券有桥额与桥联"
+        ],
+        "note": "两桥合计尺寸为按公开尺寸相加；单桥尺寸见官方词条。"
+      },
+      "summary": "凤桥镇的两座单孔石拱桥首尾相接，形成著名的“三步两爿桥”。",
+      "history": [
+        "三步两爿桥位于南湖区凤桥镇利民村，由聚秀桥和常丰桥两座单孔石拱桥相接组成。聚秀桥南北向，常丰桥东西向，两桥在转角处相连。",
+        "桥为明代始建，2017年公布为第七批浙江省文物保护单位。聚秀桥、常丰桥各有桥额和桥联，是凤桥镇保存较好的古桥组。"
+      ],
+      "quotes": [
+        {
+          "text": "三步两爿桥位于嘉兴市南湖区凤桥镇利民行政村……由聚秀桥和常丰桥相连组成。",
+          "source": "嘉兴市人民政府《三步两爿桥》",
+          "sourceId": "jx-sanbu"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "“三步两爿桥”不是一座桥的别名，而是两座单孔石拱桥在转角处相接形成的桥组。"
+      ],
+      "tags": [
+        "省级文保",
+        "双桥",
+        "石拱桥",
+        "凤桥"
+      ],
+      "image": {
+        "src": "assets/images/nanhu-sanbu.jpg",
+        "alt": "三步两爿桥双桥与河道",
+        "credit": "中国桥梁网《南湖区凤桥镇三步二爿桥》",
+        "sourceId": "china-qiao-sanbu",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "jx-shengbao-index",
+        "jx-sanbu",
+        "china-qiao-sanbu"
+      ]
+    },
+    {
+      "id": "nanhu-xiucheng",
+      "name": "秀城桥",
+      "aliases": [],
+      "county": "南湖区",
+      "group": "南湖古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "市级文物保护单位",
+        "rank": 2,
+        "year": 1981,
+        "batch": null,
+        "note": "1981年被定为嘉兴市重点文物保护单位。"
+      },
+      "era": {
+        "label": "明景泰元年（1450）始建",
+        "dynasty": "明",
+        "year": 1450,
+        "sortYear": 1450,
+        "note": "桥身现存为历代修缮后的石拱；2014年曾维修。"
+      },
+      "location": {
+        "county": "南湖区",
+        "town": "南湖街道",
+        "village": "秀城社区",
+        "address": "南湖区南湖街道，跨秀水与环城河相接处",
+        "waterway": "秀水",
+        "waterSystem": "nanhu",
+        "lat": 30.7535,
+        "lng": 120.758,
+        "precision": "town",
+        "note": "按嘉兴老城秀城桥方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 35.0,
+        "widthM": 3.8,
+        "riseM": 9.5,
+        "middleSpanM": null,
+        "steps": 36,
+        "material": "石",
+        "features": [
+          "单孔石拱",
+          "南北各36级石阶",
+          "桥顶栏板刻花草纹饰",
+          "北侧桥联尚存"
+        ],
+        "note": "尺寸据中国桥梁网页面；2014年维修。"
+      },
+      "summary": "嘉兴老城现存的石拱桥之一，桥跨秀水，曾是解放街道通往市中心的主要行人桥。",
+      "history": [
+        "秀城桥位于嘉兴老城，跨秀水与环城河相接处。据《竹林八圩志》，桥始建于明景泰元年（1450年），是嘉兴市区现存石拱桥之一。",
+        "桥为单孔石拱，桥身长35米，桥面宽3.8米，南北各有36级石阶。桥南有因岸线狭窄而设的小平台，是江南水乡桥头因地制宜的做法。",
+        "秀城桥一带曾是嘉兴最早的商业中心之一，桥旁水陆码头是旧时贸易集散地。"
+      ],
+      "quotes": [
+        {
+          "text": "秀城桥是嘉兴市区现存的石拱桥之一。据《竹林八圩志》记载，桥始建于明，景泰元年（公元1450年）。",
+          "source": "中国桥梁网《南湖区秀城桥》",
+          "sourceId": "china-qiao-xiucheng"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "秀城桥南堍因河岸狭窄，石阶起步处筑了一座小平台，让桥头与街道相接。"
+      ],
+      "tags": [
+        "市级文保",
+        "单孔",
+        "石拱桥",
+        "嘉兴老城"
+      ],
+      "image": {
+        "src": "assets/images/nanhu-xiucheng.jpg",
+        "alt": "秀城桥单孔石拱与两岸民居",
+        "credit": "中国桥梁网《嘉兴市南湖区秀城桥》",
+        "sourceId": "china-qiao-xiucheng",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-xiucheng"
+      ]
+    },
+    {
+      "id": "xiuzhou-changhong",
+      "name": "长虹桥",
+      "aliases": [
+        "长虹大桥"
+      ],
+      "county": "秀洲区",
+      "group": "秀洲古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "全国重点文物保护单位（大运河）",
+        "rank": 0,
+        "year": 2006,
+        "batch": "第六批（大运河）",
+        "note": "2006年公布为全国重点文物保护单位，为大运河遗产点；2014年随中国大运河列入世界遗产。"
+      },
+      "era": {
+        "label": "明万历年间始建，清光绪六年（1880）修复",
+        "dynasty": "明",
+        "year": null,
+        "sortYear": 1573,
+        "note": "现存桥体历经清康熙、嘉庆、光绪重修。"
+      },
+      "location": {
+        "county": "秀洲区",
+        "town": "王江泾镇",
+        "village": "长虹村",
+        "address": "秀洲区王江泾镇长虹村，东西跨京杭古运河",
+        "waterway": "京杭古运河",
+        "waterSystem": "xiuzhou",
+        "lat": 30.893,
+        "lng": 120.705,
+        "precision": "village",
+        "note": "按王江泾镇长虹村方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 3,
+        "lengthM": 72.8,
+        "widthM": 4.9,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": 57,
+        "material": "石",
+        "features": [
+          "三孔实腹石拱",
+          "全长72.8米",
+          "主孔净跨约15米",
+          "南北各57级石阶"
+        ],
+        "note": "尺寸据中国桥梁网页面与秀洲区官方资料；三孔石拱横跨运河。"
+      },
+      "summary": "王江泾古镇的运河大桥，三孔石拱横跨京杭古运河，是浙北平原现存重要的古代石拱桥。",
+      "history": [
+        "长虹桥位于秀洲区王江泾镇长虹村，横跨京杭古运河。桥始建于明万历年间，清康熙、嘉庆、光绪年间多次重修。",
+        "桥为三孔实腹石拱，全长72.8米，桥面宽4.9米，东西各57级石阶。桥身用长条石砌置，气势如长虹。",
+        "2006年公布为全国重点文物保护单位，2014年随中国大运河列入世界遗产名录。"
+      ],
+      "quotes": [
+        {
+          "text": "长虹桥位于秀洲区王江泾镇长虹村，为三孔有栏石拱桥，横跨京杭古运河。",
+          "source": "秀洲区人民政府《历史文化 · 长虹桥》",
+          "sourceId": "xiuzhou-changhong"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "长虹桥是京杭大运河由苏入浙的第一桥，2014年随中国大运河列入世界遗产。"
+      ],
+      "tags": [
+        "国保",
+        "三孔",
+        "石拱桥",
+        "大运河"
+      ],
+      "image": {
+        "src": "assets/images/xiuzhou-changhong.jpg",
+        "alt": "长虹桥三孔石拱横跨京杭运河",
+        "credit": "中国桥梁网《嘉兴市秀洲区王江泾镇长虹桥》",
+        "sourceId": "china-qiao-changhong",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "xiuzhou-changhong",
+        "china-qiao-changhong"
+      ]
+    },
+    {
+      "id": "xiuzhou-yuchihui",
+      "name": "鱼池汇桥",
+      "aliases": [
+        "广福桥"
+      ],
+      "county": "秀洲区",
+      "group": "秀洲古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2017,
+        "batch": "第七批",
+        "note": "2017年公布为第七批浙江省文物保护单位。"
+      },
+      "era": {
+        "label": "民国十年（1921）重建",
+        "dynasty": "民国",
+        "year": 1921,
+        "sortYear": 1921,
+        "note": "原名广福桥，现存桥为1921年重建。"
+      },
+      "location": {
+        "county": "秀洲区",
+        "town": "油车港镇",
+        "village": "古窦泾村",
+        "address": "秀洲区油车港镇古窦泾村曹家兜，东西跨鱼池汇港",
+        "waterway": "鱼池汇港",
+        "waterSystem": "xiuzhou",
+        "lat": 30.8375,
+        "lng": 120.7485,
+        "precision": "village",
+        "note": "按油车港镇古窦泾村方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石板桥",
+        "arches": 7,
+        "lengthM": 39.4,
+        "widthM": 2.2,
+        "riseM": 3.2,
+        "middleSpanM": null,
+        "steps": 8,
+        "material": "石",
+        "features": [
+          "七孔有栏石板桥",
+          "中间桥柱为墩式，其余为条石竖置",
+          "桥面四块条石平铺",
+          "桥栏望柱雕狮"
+        ],
+        "note": "尺寸据嘉兴市人民政府《鱼池汇桥》词条。"
+      },
+      "summary": "油车港镇的七孔石梁桥，桥墩与石柱并用，桥联写尽鱼池汇的水路。",
+      "history": [
+        "鱼池汇桥位于秀洲区油车港镇古窦泾村曹家兜，又名广福桥。桥建于民国十年（1921年），东西横跨鱼池汇港。",
+        "桥为七孔有栏石板桥，全长39.4米，桥面宽2.2米。中间桥柱为墩式，其余为条石竖置，桥面由四块条石平铺，东西各有8级石阶。",
+        "2017年公布为第七批浙江省文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "鱼池汇桥位于嘉兴市秀洲区油车港镇古窦泾村曹家兜，又名广福桥。建于民国十年（1921）。系七孔有栏石板桥。",
+          "source": "嘉兴市人民政府《鱼池汇桥》",
+          "sourceId": "jx-yuchihui"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "鱼池汇桥的桥柱只有中间是墩式，其余为条石竖置，形成墩柱并用的少见结构。"
+      ],
+      "tags": [
+        "省级文保",
+        "七孔",
+        "石板桥",
+        "油车港"
+      ],
+      "image": {
+        "src": "assets/images/xiuzhou-yuchihui.jpg",
+        "alt": "鱼池汇桥七孔石梁与水面",
+        "credit": "中国桥梁网《秀洲区油车港镇鱼池汇桥》",
+        "sourceId": "china-qiao-yuchihui",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "jx-shengbao-index",
+        "jx-yuchihui",
+        "china-qiao-yuchihui"
+      ]
+    },
+    {
+      "id": "xiuzhou-wensong",
+      "name": "问松桥",
+      "aliases": [
+        "思皇桥"
+      ],
+      "county": "秀洲区",
+      "group": "秀洲古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网记为嘉兴市文保点；公布批次待核。"
+      },
+      "era": {
+        "label": "清道光二十二年（1842）重建",
+        "dynasty": "清",
+        "year": 1842,
+        "sortYear": 1842,
+        "note": "现存石桥为清道光二十二年里人重建。"
+      },
+      "location": {
+        "county": "秀洲区",
+        "town": "新塍镇",
+        "village": "新塍社区",
+        "address": "秀洲区新塍镇，单孔石拱跨河",
+        "waterway": "新塍塘",
+        "waterSystem": "xiuzhou",
+        "lat": 30.8295,
+        "lng": 120.633,
+        "precision": "town",
+        "note": "按新塍镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 36.0,
+        "widthM": 3.0,
+        "riseM": 6.1,
+        "middleSpanM": 9.8,
+        "steps": 24,
+        "material": "石",
+        "features": [
+          "单孔石拱",
+          "拱券并列砌置",
+          "东18级、西24级石阶",
+          "栏板刻“问松桥”"
+        ],
+        "note": "尺寸据中国桥梁网页面，石阶数取西侧24级。"
+      },
+      "summary": "新塍镇的单孔石拱桥，桥名来自“问松”的当地传说，今又名思皇桥。",
+      "history": [
+        "问松桥位于秀洲区新塍镇，系单孔石桥。桥身连同东西桥堍共长36米，拱矢高6.1米，净跨9.8米，桥面宽3米。",
+        "《新塍镇志》记载“问松桥”桥名传说。现存石桥是清道光二十二年（1842年）里人重建，桥身栏板刻“问松桥”三字。",
+        "问松桥又称思皇桥，是嘉兴市文保点。"
+      ],
+      "quotes": [
+        {
+          "text": "问松桥坐落于新塍镇，系单孔石桥。现存石桥是清道光二十二年（1842）里人重建的。",
+          "source": "中国桥梁网《秀洲区新塍镇问松桥》",
+          "sourceId": "china-qiao-wensong"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "问松桥的桥名与“问松”传说相连，现存桥体是清道光二十二年重建的。"
+      ],
+      "tags": [
+        "文保点",
+        "单孔",
+        "石拱桥",
+        "新塍"
+      ],
+      "image": {
+        "src": "assets/images/xiuzhou-wensong.jpg",
+        "alt": "问松桥单孔石拱与石阶",
+        "credit": "中国桥梁网《秀洲区新塍镇问松桥》",
+        "sourceId": "china-qiao-wensong",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-wensong"
+      ]
+    },
+    {
+      "id": "jiashan-baoshan",
+      "name": "宝善桥",
+      "aliases": [],
+      "county": "嘉善县",
+      "group": "嘉善古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "文物保护点",
+        "rank": 3,
+        "year": 2004,
+        "batch": null,
+        "note": "2004年1月公布为嘉善县文物保护点。"
+      },
+      "era": {
+        "label": "清代",
+        "dynasty": "清",
+        "year": null,
+        "sortYear": 1800,
+        "note": "现存桥为清代单孔石拱桥。"
+      },
+      "location": {
+        "county": "嘉善县",
+        "town": "天凝镇",
+        "village": "福善泾村",
+        "address": "嘉善县天凝镇福善泾村，南北跨福善泾",
+        "waterway": "福善泾",
+        "waterSystem": "jiashan",
+        "lat": 30.874,
+        "lng": 120.768,
+        "precision": "village",
+        "note": "按天凝镇福善泾村方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 18.0,
+        "widthM": 2.5,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "单孔石拱",
+          "纵联分节并列砌置",
+          "南北走向"
+        ],
+        "note": "尺寸据中国桥梁网页面。"
+      },
+      "summary": "嘉善天凝镇的单孔石拱桥，清代建造，2004年列为嘉善县文物保护点。",
+      "history": [
+        "宝善桥位于嘉善县天凝镇福善泾村，建于清代，为单孔石拱桥，南北走向，跨福善泾。",
+        "桥全长18米，桥面宽2.5米，拱圈用纵联分节并列砌筑。2004年1月，宝善桥成为嘉善县文物保护点。"
+      ],
+      "quotes": [
+        {
+          "text": "位于嘉善县洪溪镇福善泾村的宝善桥建于清代，为单孔石拱桥，南北走向，跨福善泾。",
+          "source": "中国桥梁网《嘉善县天凝镇宝善桥》",
+          "sourceId": "china-qiao-baoshan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "宝善桥在2004年1月被列为嘉善县文物保护点。"
+      ],
+      "tags": [
+        "文保点",
+        "单孔",
+        "石拱桥",
+        "天凝"
+      ],
+      "image": {
+        "src": "assets/images/jiashan-baoshan.jpg",
+        "alt": "宝善桥单孔石拱与藤蔓",
+        "credit": "中国桥梁网《嘉善县天凝镇宝善桥》",
+        "sourceId": "china-qiao-baoshan",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-baoshan"
+      ]
+    },
+    {
+      "id": "jiashan-wufu",
+      "name": "五福桥",
+      "aliases": [],
+      "county": "嘉善县",
+      "group": "嘉善古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "明正德前建，清光绪年间重修",
+        "dynasty": "明",
+        "year": null,
+        "sortYear": 1500,
+        "note": "桥始建年代早于明正德，清光绪年间重修。"
+      },
+      "location": {
+        "county": "嘉善县",
+        "town": "西塘镇",
+        "village": "烧香港",
+        "address": "嘉善县西塘镇烧香港东端，南北跨烧香港",
+        "waterway": "烧香港",
+        "waterSystem": "jiashan",
+        "lat": 30.944,
+        "lng": 120.8885,
+        "precision": "town",
+        "note": "按西塘镇烧香港方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 14.0,
+        "widthM": null,
+        "riseM": null,
+        "middleSpanM": 7.5,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "单孔石级桥",
+          "桥孔净跨7.5米",
+          "石栏石阶尚存"
+        ],
+        "note": "尺寸据中国桥梁网页面；桥面宽度未见明确记载。"
+      },
+      "summary": "西塘烧香港上的单孔石级桥，明代正德前已有，桥名寄托“五福”祝愿。",
+      "history": [
+        "五福桥位于嘉善县西塘镇烧香港东端，建于明代正德之前，为单孔石级桥。桥长14米，桥孔净跨7.5米。",
+        "桥在清代光绪年间重修，石级石栏尚整齐。桥名取福、德、寿、禄、善终“五福”，是当地对过桥人的祝福。"
+      ],
+      "quotes": [
+        {
+          "text": "五福桥建于明代正德前，为单孔石级桥，桥长十四米，桥孔跨度七点五米。",
+          "source": "中国桥梁网《嘉善县西塘镇五福桥》",
+          "sourceId": "china-qiao-wufu"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "五福桥的名字取自福、德、寿、禄、善终，桥名本身就是一种地方祝愿。"
+      ],
+      "tags": [
+        "单孔",
+        "石拱桥",
+        "西塘"
+      ],
+      "image": {
+        "src": "assets/images/jiashan-wufu.jpg",
+        "alt": "五福桥单孔石桥与西塘河道",
+        "credit": "中国桥梁网《嘉善县西塘镇五福桥》",
+        "sourceId": "china-qiao-wufu",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-wufu"
+      ]
+    },
+    {
+      "id": "jiashan-songzi",
+      "name": "送子来凤桥",
+      "aliases": [
+        "晴雨桥"
+      ],
+      "county": "嘉善县",
+      "group": "嘉善古桥",
+      "status": "rebuilt",
+      "statusLabel": "1997年重建",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "明崇祯十年（1637）始建，1997年重建",
+        "dynasty": "明",
+        "year": 1637,
+        "sortYear": 1637,
+        "note": "清康熙、道光年间重修，1997年重建。"
+      },
+      "location": {
+        "county": "嘉善县",
+        "town": "西塘镇",
+        "village": "小桐街",
+        "address": "嘉善县西塘镇小桐街东侧，跨西塘市河",
+        "waterway": "西塘市河",
+        "waterSystem": "jiashan",
+        "lat": 30.9455,
+        "lng": 120.8915,
+        "precision": "town",
+        "note": "按西塘镇小桐街方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石板桥",
+        "arches": 3,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "三孔石板桥",
+          "桥顶有廊棚和长条凳",
+          "1997年重建"
+        ],
+        "note": "中国桥梁网页面未载全桥尺寸。"
+      },
+      "summary": "西塘镇的三孔石板桥，俗称晴雨桥；桥上有廊棚和长凳，是西塘桥景的代表。",
+      "history": [
+        "送子来凤桥位于嘉善县西塘镇小桐街东侧，建于明崇祯十年（1637年），为三孔石板桥。",
+        "桥名传说与建桥时飞来的鸟有关，清康熙四十八年、道光十五年重修，1997年重建。",
+        "桥顶有棚和长条凳，可避雨歇脚，俗称“晴雨桥”。"
+      ],
+      "quotes": [
+        {
+          "text": "送子来凤桥位于小桐街东侧，建于1637年（明崇祯十年），为三孔石板桥。",
+          "source": "中国桥梁网《嘉善县西塘镇送子来凤桥》",
+          "sourceId": "china-qiao-songzi"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "送子来凤桥俗称“晴雨桥”，桥顶的廊棚和长凳给过桥人提供遮雨歇脚处。"
+      ],
+      "tags": [
+        "三孔",
+        "石板桥",
+        "西塘",
+        "重建"
+      ],
+      "image": {
+        "src": "assets/images/jiashan-songzi.jpg",
+        "alt": "送子来凤桥桥廊与石阶",
+        "credit": "中国桥梁网《嘉善县西塘镇送子来凤桥》",
+        "sourceId": "china-qiao-songzi",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-songzi"
+      ]
+    },
+    {
+      "id": "haiyan-shendang",
+      "name": "沈荡大桥",
+      "aliases": [
+        "永庆塘桥"
+      ],
+      "county": "海盐县",
+      "group": "海盐古桥",
+      "status": "rebuilt",
+      "statusLabel": "1998年迁建",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "清康熙五十八年（1719）始建，光绪八年（1882）重建，1998年迁建",
+        "dynasty": "清",
+        "year": 1882,
+        "sortYear": 1882,
+        "note": "原跨盐嘉塘，1998年迁建至沈荡镇南聚金村陈家港。"
+      },
+      "location": {
+        "county": "海盐县",
+        "town": "沈荡镇",
+        "village": "聚金村",
+        "address": "海盐县沈荡镇聚金村陈家港，迁建后的沈荡大桥",
+        "waterway": "陈家港",
+        "waterSystem": "haiyan",
+        "lat": 30.653,
+        "lng": 120.9055,
+        "precision": "town",
+        "note": "1998年迁建后的位置；按沈荡镇聚金村方位推算。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 3,
+        "lengthM": 48.0,
+        "widthM": 4.9,
+        "riseM": 9.12,
+        "middleSpanM": null,
+        "steps": 43,
+        "material": "石",
+        "features": [
+          "三孔石拱",
+          "全长48米",
+          "两端各43级石阶",
+          "桥墙石块保留编号"
+        ],
+        "note": "尺寸据中国桥梁网页面；1998年迁建。"
+      },
+      "summary": "海盐现存唯一的三孔石拱桥，原跨盐嘉塘，1998年按原样迁建到沈荡镇南的陈家港。",
+      "history": [
+        "沈荡大桥又称永庆塘桥，原位于海盐县沈荡镇东，东西横跨盐嘉塘（旧称官塘）。桥始建于清康熙五十八年（1719年），雍正三年（1725年）建成。",
+        "现存桥为清光绪八年（1882年）重建，三孔石拱，全长48米，宽4.9米，两端各有43级石阶。",
+        "20世纪末因河道拓宽，沈荡大桥整体迁建到沈荡镇南聚金村陈家港，桥墙石块编号仍保留。"
+      ],
+      "quotes": [
+        {
+          "text": "沈荡大桥，又称永庆塘桥，是海盐现存唯一的三孔石拱桥……1998年迁建至镇南聚金村的陈家港。",
+          "source": "中国桥梁网《海盐县沈荡镇沈荡大桥》",
+          "sourceId": "china-qiao-shendangdaqiao"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "沈荡大桥迁建时保留了桥墙石块的原有编号，是江南古桥整体迁移的一个实例。"
+      ],
+      "tags": [
+        "三孔",
+        "石拱桥",
+        "沈荡",
+        "迁建"
+      ],
+      "image": {
+        "src": "assets/images/haiyan-shendangdaqiao.jpg",
+        "alt": "沈荡大桥三孔石拱与迁建后的石阶",
+        "credit": "中国桥梁网《海盐县沈荡镇沈荡大桥》",
+        "sourceId": "china-qiao-shendangdaqiao",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-shendangdaqiao"
+      ]
+    },
+    {
+      "id": "haiyan-fengyi",
+      "name": "冯夷桥",
+      "aliases": [],
+      "county": "海盐县",
+      "group": "海盐古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "民国二十五年（1936）修建",
+        "dynasty": "民国",
+        "year": 1936,
+        "sortYear": 1936,
+        "note": "现存桥为1936年修建的伸臂石梁桥。"
+      },
+      "location": {
+        "county": "海盐县",
+        "town": "沈荡镇",
+        "village": "沈荡社区",
+        "address": "海盐县沈荡镇，东西跨河",
+        "waterway": "沈荡河",
+        "waterSystem": "haiyan",
+        "lat": 30.657,
+        "lng": 120.915,
+        "precision": "town",
+        "note": "按沈荡镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
+        "lengthM": 28.7,
+        "widthM": 2.5,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "三跨伸臂石梁",
+          "桥墩为梭形体",
+          "石梁层层叠涩出檐"
+        ],
+        "note": "尺寸据中国桥梁网页面。"
+      },
+      "summary": "沈荡镇的三跨伸臂石梁墩桥，民国二十五年修建，桥墩两端设分水尖。",
+      "history": [
+        "冯夷桥位于海盐县沈荡镇，民国二十五年（1936年）修建，东西向，桥长28.7米，桥面宽2.5米。",
+        "桥墩以条石错缝垒砌成与水流方向平行的梭形体，两端设分水尖；桥台与桥墩上部以石材横直相间，层层挑出为臂，臂上搁置石梁。"
+      ],
+      "quotes": [
+        {
+          "text": "沈荡镇的三跨伸臂石梁墩桥——冯夷桥，民国二十五年（1936）修建。",
+          "source": "中国桥梁网《海盐县沈荡镇冯夷桥》",
+          "sourceId": "china-qiao-fengyi"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "冯夷桥的桥墩两端设分水尖，桥墩上部用条石层层挑出，托住上面的石梁。"
+      ],
+      "tags": [
+        "民国",
+        "石梁桥",
+        "沈荡"
+      ],
+      "image": {
+        "src": "assets/images/haiyan-fengyi.jpg",
+        "alt": "冯夷桥石梁与桥墩",
+        "credit": "中国桥梁网《海盐县沈荡镇冯夷桥》",
+        "sourceId": "china-qiao-fengyi",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-fengyi"
+      ]
+    },
+    {
+      "id": "haiyan-caijiafen",
+      "name": "蔡家坟桥",
+      "aliases": [],
+      "county": "海盐县",
+      "group": "海盐古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "清乾隆十四年（1749）重建，民国十六年公修",
+        "dynasty": "清",
+        "year": 1749,
+        "sortYear": 1749,
+        "note": "现存桥经民国十六年公修。"
+      },
+      "location": {
+        "county": "海盐县",
+        "town": "百步镇",
+        "village": "百步社区",
+        "address": "海盐县百步镇，南北跨河",
+        "waterway": "百步亭港",
+        "waterSystem": "haiyan",
+        "lat": 30.619,
+        "lng": 120.936,
+        "precision": "town",
+        "note": "按百步镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 5,
+        "lengthM": 24.0,
+        "widthM": 1.2,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "五跨石梁柱桥",
+          "桥面宽1.2米"
+        ],
+        "note": "尺寸据中国桥梁网页面。"
+      },
+      "summary": "百步镇的五跨石梁柱桥，清乾隆十四年重建，民国十六年由里人公修。",
+      "history": [
+        "蔡家坟桥位于海盐县百步镇，为五跨石梁柱桥。桥在清乾隆十四年（1749年）重建，民国十六年由里人公修。",
+        "桥南北向，全长24米，桥面宽1.2米。"
+      ],
+      "quotes": [
+        {
+          "text": "百步镇的五跨石梁柱桥——蔡家坟桥，清乾隆十四年（1749）重建，民国十六年里人公修。",
+          "source": "中国桥梁网《海盐县百步镇蔡家坟桥》",
+          "sourceId": "china-qiao-caijiafen"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "蔡家坟桥桥面宽只有1.2米，是一座窄小的五跨石梁柱桥。"
+      ],
+      "tags": [
+        "清",
+        "石梁桥",
+        "百步"
+      ],
+      "image": {
+        "src": "assets/images/haiyan-caijiafen.jpg",
+        "alt": "蔡家坟桥五跨石梁与水面",
+        "credit": "中国桥梁网《海盐县百步镇蔡家坟桥》",
+        "sourceId": "china-qiao-caijiafen",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-caijiafen"
+      ]
+    },
+    {
+      "id": "tongxiang-dayou",
+      "name": "大有桥",
+      "aliases": [],
+      "county": "桐乡市",
+      "group": "桐乡古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2011,
+        "batch": "第六批",
+        "note": "2011年1月随濮院古桥群公布为第六批浙江省文物保护单位。"
+      },
+      "era": {
+        "label": "元代始建，清宣统三年（1911）重建",
+        "dynasty": "清",
+        "year": 1911,
+        "sortYear": 1911,
+        "note": "元代濮鉴始建，现存桥为清宣统三年重建。"
+      },
+      "location": {
+        "county": "桐乡市",
+        "town": "濮院镇",
+        "village": "大有桥街",
+        "address": "桐乡市濮院镇大有桥街，跨庙桥港",
+        "waterway": "庙桥港",
+        "waterSystem": "tongxiang",
+        "lat": 30.682,
+        "lng": 120.62,
+        "precision": "town",
+        "note": "按濮院镇老镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石板桥",
+        "arches": 3,
+        "lengthM": 16.9,
+        "widthM": 2.85,
+        "riseM": null,
+        "middleSpanM": 11.7,
+        "steps": 18,
+        "material": "石",
+        "features": [
+          "三孔石梁桥",
+          "桥面宽2.85米",
+          "两堍各18级石阶",
+          "桥柱有荷叶莲花线框与题记"
+        ],
+        "note": "尺寸据嘉兴市人民政府《濮院古桥群》词条。"
+      },
+      "summary": "濮院镇老镇区的三孔石梁桥，元代始建、清宣统三年重建，是濮院古桥群九桥之一。",
+      "history": [
+        "大有桥位于桐乡市濮院镇大有桥街，跨庙桥港。桥始建于元代，清宣统三年（1911年）重建。",
+        "桥为三孔石梁桥，长16.9米，面宽2.85米，跨度11.7米；两堍各18级石阶。桥柱上刻有仰覆荷叶莲花线框与题记。",
+        "2011年1月，大有桥随濮院古桥群公布为第六批浙江省文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "大有桥：跨庙桥河西段，元濮鉴始建，清宣统三年（1911）重建，南北向三孔石梁桥。",
+          "source": "嘉兴市人民政府《濮院古桥群》",
+          "sourceId": "jx-puyuan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "大有桥的桥柱上有仰覆荷叶莲花线框和阴刻题记，文字今天已难辨认。"
+      ],
+      "tags": [
+        "省级文保",
+        "三孔",
+        "石梁桥",
+        "濮院"
+      ],
+      "image": {
+        "src": "assets/images/tongxiang-dayou.jpg",
+        "alt": "大有桥三孔石梁与沿河民居",
+        "credit": "中国桥梁网《桐乡市濮院镇大有桥》",
+        "sourceId": "china-qiao-dayou",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "jx-shengbao-index",
+        "jx-puyuan",
+        "china-qiao-dayou"
+      ]
+    },
+    {
+      "id": "tongxiang-dade",
+      "name": "大德桥",
+      "aliases": [
+        "庙桥"
+      ],
+      "county": "桐乡市",
+      "group": "桐乡古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "省级文物保护单位",
+        "rank": 1,
+        "year": 2011,
+        "batch": "第六批",
+        "note": "2011年1月随濮院古桥群公布为第六批浙江省文物保护单位。"
+      },
+      "era": {
+        "label": "元代始建，民国九年（1920）重建",
+        "dynasty": "民国",
+        "year": 1920,
+        "sortYear": 1920,
+        "note": "元代濮鉴始建，现存桥为民国九年重建。"
+      },
+      "location": {
+        "county": "桐乡市",
+        "town": "濮院镇",
+        "village": "中市",
+        "address": "桐乡市濮院镇中市，跨庙桥河中段",
+        "waterway": "庙桥港",
+        "waterSystem": "tongxiang",
+        "lat": 30.681,
+        "lng": 120.619,
+        "precision": "town",
+        "note": "按濮院镇中市方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 16.4,
+        "widthM": 2.65,
+        "riseM": 7.5,
+        "middleSpanM": 7.5,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "单孔石拱桥",
+          "俗称庙桥",
+          "拱壁有荷叶莲花装饰题记"
+        ],
+        "note": "跨度7.5米为净跨；据嘉兴市人民政府《濮院古桥群》词条。"
+      },
+      "summary": "濮院中市的单孔石拱桥，俗称庙桥，元代始建、民国九年重建。",
+      "history": [
+        "大德桥位于桐乡市濮院镇中市，俗称庙桥，跨庙桥河中段。桥由元代濮鉴始建，民国九年（1920年）重建。",
+        "桥为单孔石拱，长16.4米，面宽2.65米，净跨7.5米；桥上有望柱、栏板，拱壁下部有仰覆荷叶莲花装饰题记。",
+        "2011年1月，大德桥随濮院古桥群公布为第六批浙江省文物保护单位。"
+      ],
+      "quotes": [
+        {
+          "text": "大德桥：位于濮院镇中市，俗称庙桥，跨庙桥河中段，元濮鉴始建，民国九年（1920）重建。",
+          "source": "嘉兴市人民政府《濮院古桥群》",
+          "sourceId": "jx-puyuan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "大德桥的俗称“庙桥”，来自它所在的庙桥河与庙桥街。"
+      ],
+      "tags": [
+        "省级文保",
+        "单孔",
+        "石拱桥",
+        "濮院"
+      ],
+      "image": {
+        "src": "assets/images/tongxiang-dade.jpg",
+        "alt": "大德桥单孔石拱与沿河藤蔓",
+        "credit": "中国桥梁网《桐乡市濮院镇大德桥》",
+        "sourceId": "china-qiao-dade",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "jx-shengbao-index",
+        "jx-puyuan",
+        "china-qiao-dade"
+      ]
+    },
+    {
+      "id": "tongxiang-simagao",
+      "name": "司马高桥",
+      "aliases": [
+        "南高桥"
+      ],
+      "county": "桐乡市",
+      "group": "桐乡古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "明洪武年间始建，清光绪二年（1876）重建",
+        "dynasty": "清",
+        "year": 1876,
+        "sortYear": 1876,
+        "note": "原名南高桥，现存桥为光绪二年知县余丽元重建。"
+      },
+      "location": {
+        "county": "桐乡市",
+        "town": "崇福镇",
+        "village": "崇福社区",
+        "address": "桐乡市崇福镇南，跨京杭运河故道",
+        "waterway": "京杭运河故道",
+        "waterSystem": "tongxiang",
+        "lat": 30.53,
+        "lng": 120.428,
+        "precision": "town",
+        "note": "按崇福镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 29.4,
+        "widthM": 3.0,
+        "riseM": 10.0,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "单孔石拱",
+          "桥长29.4米，宽3米",
+          "桥顶望柱雕石狮两对",
+          "东侧桥联尚存"
+        ],
+        "note": "高度约10米与尺寸据中国桥梁网页面。"
+      },
+      "summary": "崇福镇南的单孔石拱桥，旧名南高桥，跨京杭运河故道，桥名与“司马”官制有关。",
+      "history": [
+        "司马高桥位于桐乡市崇福镇南，跨京杭运河故道，旧名南高桥。桥始建于明洪武年间，清乾隆十四年（1749年）重建，同治三年（1864年）毁，光绪二年（1876年）重建成。",
+        "桥为单孔石拱，长29.4米，宽3米，高约10米；桥顶望柱雕有石狮两对。桥东侧桥联保存至今。",
+        "据《周礼》，司马为夏官，掌军政；知县余丽元重建此桥时请动库银，桥名“司马”与兵部支持有关。"
+      ],
+      "quotes": [
+        {
+          "text": "司马高桥旧名南高桥，在桐乡崇福镇南，跨京杭运河故道，单孔石拱，桥长29.4米，宽3米，高约10米。",
+          "source": "中国桥梁网《桐乡市崇福镇司马高桥》",
+          "sourceId": "china-qiao-simagao"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "司马高桥的“司马”不是姓氏，而是古代官名“夏官司马”，与兵部有关。"
+      ],
+      "tags": [
+        "单孔",
+        "石拱桥",
+        "崇福",
+        "京杭运河"
+      ],
+      "image": {
+        "src": "assets/images/tongxiang-simagao.jpg",
+        "alt": "司马高桥单孔石拱旧影",
+        "credit": "中国桥梁网《桐乡市崇福镇司马高桥》",
+        "sourceId": "china-qiao-simagao",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-simagao"
+      ]
+    },
+    {
+      "id": "haining-deyi",
+      "name": "路仲德义桥",
+      "aliases": [
+        "大枫桥"
+      ],
+      "county": "海宁市",
+      "group": "海宁古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "明永乐十二年（1414）建",
+        "dynasty": "明",
+        "year": 1414,
+        "sortYear": 1414,
+        "note": "现存桥为明代始建的三孔石梁桥。"
+      },
+      "location": {
+        "county": "海宁市",
+        "town": "斜桥镇",
+        "village": "路仲村",
+        "address": "海宁市斜桥镇路仲村，跨渟溪",
+        "waterway": "渟溪",
+        "waterSystem": "haining",
+        "lat": 30.518,
+        "lng": 120.607,
+        "precision": "town",
+        "note": "按斜桥镇路仲村方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "三孔石梁桥",
+          "桥上石狮四只"
+        ],
+        "note": "中国桥梁网页面未载全桥尺寸。"
+      },
+      "summary": "海宁路仲古镇的三孔石梁桥，建于明代永乐十二年，又名大枫桥。",
+      "history": [
+        "德义桥位于海宁市斜桥镇路仲村，跨渟溪，又名大枫桥。桥建于明永乐十二年（1414年），是渟溪自西到东的主要桥梁。",
+        "桥上有石狮四只，桥下渟溪流过。德义桥与德风桥同处路仲古镇，是当地保存的重要石桥。"
+      ],
+      "quotes": [
+        {
+          "text": "德义桥又名大枫桥。该桥建于明代永乐十二年，是渟溪自西到东的主要桥梁。",
+          "source": "中国桥梁网《海宁市斜桥镇路仲德义桥》",
+          "sourceId": "china-qiao-deyi"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "德义桥又名大枫桥，桥上原有石狮四只，桥下是渟溪。"
+      ],
+      "tags": [
+        "三孔",
+        "石梁桥",
+        "海宁",
+        "路仲"
+      ],
+      "image": {
+        "src": "assets/images/haining-deyi.jpg",
+        "alt": "路仲德义桥三孔石梁",
+        "credit": "中国桥梁网《海宁市斜桥镇路仲德义桥》",
+        "sourceId": "china-qiao-deyi",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-deyi"
+      ]
+    },
+    {
+      "id": "haining-defeng",
+      "name": "路仲德风桥",
+      "aliases": [
+        "小风桥"
+      ],
+      "county": "海宁市",
+      "group": "海宁古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "未定级古桥",
+        "rank": 4,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面未列公布级别，暂按未定级录入，待核。"
+      },
+      "era": {
+        "label": "清道光二年（1822）建",
+        "dynasty": "清",
+        "year": 1822,
+        "sortYear": 1822,
+        "note": "现存桥为清道光二年建造的三跨石构梁桥。"
+      },
+      "location": {
+        "county": "海宁市",
+        "town": "斜桥镇",
+        "village": "路仲村",
+        "address": "海宁市斜桥镇路仲村，跨渟溪支流",
+        "waterway": "渟溪",
+        "waterSystem": "haining",
+        "lat": 30.519,
+        "lng": 120.6095,
+        "precision": "town",
+        "note": "按斜桥镇路仲村方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
+        "lengthM": null,
+        "widthM": null,
+        "riseM": null,
+        "middleSpanM": null,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "三跨石构梁桥",
+          "桥西石狮四只",
+          "两副桥联保存"
+        ],
+        "note": "中国桥梁网页面未载全桥尺寸。"
+      },
+      "summary": "路仲古镇的石构梁桥，清道光二年建，桥西有石狮，两副桥联保存至今。",
+      "history": [
+        "德风桥位于海宁市斜桥镇路仲村，又名小风桥。桥建于清道光二年（1822年），为三跨石构梁桥。",
+        "桥西有四只石狮，桥联保存较好，一副写“西接彩虹云蒸霞蔚，东国连德义璧合珠联”，把德义桥与彩虹写进对句。"
+      ],
+      "quotes": [
+        {
+          "text": "德风桥建于清代道光二年，是一痤至今保存完整的石桥。桥西四只石狮栩栩如生。",
+          "source": "中国桥梁网《海宁市斜桥镇路仲德风桥》",
+          "sourceId": "china-qiao-defeng"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "德风桥的桥联把西边的彩虹和东边的德义桥写在同一副对句里。"
+      ],
+      "tags": [
+        "三孔",
+        "石梁桥",
+        "海宁",
+        "路仲"
+      ],
+      "image": {
+        "src": "assets/images/haining-defeng.jpg",
+        "alt": "路仲德风桥三跨石梁",
+        "credit": "中国桥梁网《海宁市斜桥镇路仲德风桥》",
+        "sourceId": "china-qiao-defeng",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-defeng"
+      ]
+    },
+    {
+      "id": "haining-changan",
+      "name": "长安虹桥",
+      "aliases": [
+        "虹桥",
+        "长安桥"
+      ],
+      "county": "海宁市",
+      "group": "海宁古桥",
+      "status": "extant",
+      "statusLabel": "现存",
+      "mapVisible": true,
+      "protection": {
+        "level": "县级文物保护单位",
+        "rank": 2,
+        "year": null,
+        "batch": null,
+        "note": "中国桥梁网页面记为县级文物保护单位；公布批次待核。"
+      },
+      "era": {
+        "label": "南宋咸淳年间已有，清咸丰元年（1851）重建",
+        "dynasty": "清",
+        "year": 1851,
+        "sortYear": 1851,
+        "note": "至少在南宋咸淳年间已建成，现存桥为清咸丰元年重建。"
+      },
+      "location": {
+        "county": "海宁市",
+        "town": "长安镇",
+        "village": "长安社区",
+        "address": "海宁市长安镇中街与西街相连处，跨上塘河",
+        "waterway": "上塘河",
+        "waterSystem": "haining",
+        "lat": 30.463,
+        "lng": 120.583,
+        "precision": "town",
+        "note": "按长安镇区方位推算，非桥址实测。"
+      },
+      "architecture": {
+        "type": "石拱桥",
+        "arches": 1,
+        "lengthM": 11.5,
+        "widthM": 4.2,
+        "riseM": 6.7,
+        "middleSpanM": 10.5,
+        "steps": null,
+        "material": "石",
+        "features": [
+          "单孔石拱",
+          "桥栏有人物浮雕",
+          "桥顶栏板镌篆书铭文"
+        ],
+        "note": "尺寸据中国桥梁网页面；桥高6.7米、跨度10.5米。"
+      },
+      "summary": "海宁长安镇上塘河上的单孔石拱桥，南宋时已见记载，桥栏有人物浮雕。",
+      "history": [
+        "长安虹桥位于海宁市长安镇中街与西街相连处，跨上塘河。南宋咸淳《临安志》已记载此桥，又名长安桥。",
+        "现存桥为清咸丰元年（1851年）重建，单孔石拱，长11.5米，宽4.2米，高6.7米，跨度10.5米。",
+        "桥两侧石栏板刻有人物浮雕，桥顶栏板镌篆书铭文；1989年桥旁建虹桥记略碑亭。"
+      ],
+      "quotes": [
+        {
+          "text": "据南宋咸淳《临安志》记载，虹桥又名长安桥。至少在南宋咸淳年间（1265—1274），此桥即已建成。",
+          "source": "中国桥梁网《海宁市长安镇虹桥》",
+          "sourceId": "china-qiao-changan"
+        }
+      ],
+      "couplets": [],
+      "poems": [],
+      "trivia": [
+        "长安虹桥的名字至少可追溯到南宋，桥栏上至今保留人物浮雕。"
+      ],
+      "tags": [
+        "县级文保",
+        "单孔",
+        "石拱桥",
+        "长安"
+      ],
+      "image": {
+        "src": "assets/images/haining-changanhong.jpg",
+        "alt": "长安虹桥单孔石拱与上塘河",
+        "credit": "中国桥梁网《海宁市长安镇虹桥》",
+        "sourceId": "china-qiao-changan",
+        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+      },
+      "sources": [
+        "china-qiao-changan"
+      ]
+    }
+  ]
+}

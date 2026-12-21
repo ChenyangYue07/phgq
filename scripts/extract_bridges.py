@@ -46,6 +46,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 CURATED = DATA / "curated" / "bridges.seed.json"
+JIAXING_EXTRA = DATA / "curated" / "jiaxing-extension.json"
 SOURCES_FILE = DATA / "sources.json"
 OUT_JSON = DATA / "bridges.json"
 OUT_CSV = DATA / "bridges.csv"
@@ -529,10 +530,10 @@ def validate_and_enrich(
 
         lat = bridge.get("location", {}).get("lat")
         lng = bridge.get("location", {}).get("lng")
-        if lat is not None and not (30.40 <= lat <= 30.90):
-            errors.append(f"{bridge['name']} 纬度超出平湖范围：{lat}")
-        if lng is not None and not (120.90 <= lng <= 121.40):
-            errors.append(f"{bridge['name']} 经度超出平湖范围：{lng}")
+        if lat is not None and not (30.30 <= lat <= 31.25):
+            errors.append(f"{bridge['name']} 纬度超出嘉兴范围：{lat}")
+        if lng is not None and not (120.25 <= lng <= 121.35):
+            errors.append(f"{bridge['name']} 经度超出嘉兴范围：{lng}")
 
         image = bridge.get("image")
         if image and not (ROOT / image["src"]).exists():
@@ -604,7 +605,16 @@ def validate_and_enrich(
     provincial = [
         b for b in bridges if b["protection"].get("level") == "省级文物保护单位"
     ]
-    city_level = [b for b in bridges if b["protection"].get("level") == "市级文物保护单位"]
+    national = [
+        b
+        for b in bridges
+        if str(b["protection"].get("level", "")).startswith("全国重点")
+    ]
+    city_level = [
+        b
+        for b in bridges
+        if b["protection"].get("level") in ("市级文物保护单位", "县级文物保护单位")
+    ]
     points = [b for b in bridges if b["protection"].get("level") == "文物保护点"]
     ungraded = [
         b
@@ -624,6 +634,7 @@ def validate_and_enrich(
         "rebuilt": sum(1 for b in bridges if b["status"] == "rebuilt"),
         "lostOrUncertain": sum(1 for b in bridges if b["status"] in ("lost", "uncertain")),
         "provincial": len(provincial),
+        "national": len(national),
         "cityLevel": len(city_level),
         "protectionPoints": len(points),
         "ungraded": len(ungraded),
@@ -634,6 +645,7 @@ def validate_and_enrich(
         "dynasties": dynasties,
         "officialMunicipalMatched": len(set(matched_municipal)),
         "officialArticleMatched": len(set(matched_articles)),
+        "sources": len(sources_doc.get("sources", [])),
     }
 
     dataset_hash = hashlib.sha256(
@@ -693,6 +705,7 @@ def validate_and_enrich(
 CSV_FIELDS = [
     ("id", lambda b: b["id"]),
     ("名称", lambda b: b["name"]),
+    ("县市", lambda b: b.get("county", "")),
     ("别名", lambda b: "、".join(b.get("aliases", []))),
     ("桥群", lambda b: b.get("group") or ""),
     ("状态", lambda b: b.get("statusLabel", "")),
@@ -739,6 +752,18 @@ def main() -> None:
     log("桥见平湖 · 数据管线")
     log("=" * 52)
     seed = read_json(CURATED)
+    if JIAXING_EXTRA.exists():
+        extra = read_json(JIAXING_EXTRA)
+        existing_ids = {bridge.get("id") for bridge in seed["bridges"]}
+        for bridge in extra.get("bridges", []):
+            if bridge.get("id") not in existing_ids:
+                seed["bridges"].append(bridge)
+                existing_ids.add(bridge.get("id"))
+        existing_systems = {system["id"] for system in seed["meta"]["waterSystems"]}
+        for system in extra.get("meta", {}).get("waterSystems", []):
+            if system.get("id") not in existing_systems:
+                seed["meta"]["waterSystems"].append(system)
+                existing_systems.add(system.get("id"))
     sources_doc = read_json(SOURCES_FILE)
 
     items = load_jiaxing_index(args.refresh)
