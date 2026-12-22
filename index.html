@@ -7,7 +7,7 @@
   <meta name="description" content="桥见平湖：从平湖出发，以嘉兴七县市的地图、年轮、水脉与冷知识，重访嘉兴古桥、河道与地方记忆。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="桥见平湖 · 数字古桥志">
-  <meta property="og:description" content="一座桥，一页水域的地方志。156 座嘉兴古桥、14 条水脉、桥联与方志，在数字地图上重新相遇。">
+  <meta property="og:description" content="一座桥，一页水域的地方志。156 座嘉兴古桥、37 条水脉、桥联与方志，在数字地图上重新相遇。">
   <meta property="og:image" content="assets/images/majiumiao.jpg">
   <title>桥见平湖 · 数字古桥志</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a84432'/%3E%3Cpath d='M12 42h40M18 42V27c0-8 6-14 14-14s14 6 14 14v15M28 42V31c0-3 2-5 4-5s4 2 4 5v11' fill='none' stroke='%23f2eee4' stroke-width='3.5'/%3E%3C/svg%3E">
@@ -81,7 +81,7 @@
 
         <div class="hero-topline">
           <span>N 30°42′ / E 121°01′</span>
-          <span>浙江 · 嘉兴 · 平湖</span>
+          <span>浙江 · 嘉兴</span>
           <span>Digital Humanities / 2026</span>
         </div>
 
@@ -103,7 +103,7 @@
                 <span class="button-dot"></span>
               </a>
             </div>
-            <p class="hero-note">收录 156 座嘉兴古桥 · 14 条水脉 · 4 副桥联 · 61 则冷知识</p>
+            <p class="hero-note">从平湖出发，沿地图走到嘉兴七县市。</p>
           </div>
 
           <aside class="hero-side">
@@ -120,12 +120,7 @@
           </aside>
         </div>
 
-        <div class="hero-stats" id="hero-stats" aria-label="数据集统计">
-          <div><strong>—</strong><span>座桥入谱</span></div>
-          <div><strong>—</strong><span>条水脉</span></div>
-          <div><strong>—</strong><span>处省级文保</span></div>
-          <div><strong>—</strong><span>年最早记载</span></div>
-        </div>
+        <section class="hero-daily" id="hero-daily" aria-label="今日一桥" hidden></section>
       </section>
 
       <section class="section atlas-section snap-page" id="atlas" aria-labelledby="atlas-title">
@@ -202,15 +197,14 @@
               <div class="map-tip" id="map-tip" hidden></div>
               <div class="search-feedback" id="search-feedback" aria-live="polite" hidden></div>
               <div class="map-empty" id="map-empty" hidden>当前筛选下没有落图桥点</div>
-              <div class="map-mode-chip" id="map-mode-chip" hidden></div>
               <div class="map-lens" id="map-lens" hidden>
                 <button class="map-lens-backdrop" type="button" data-lens-close aria-label="关闭图谱视图"></button>
                 <svg class="lens-svg" id="lens-svg" viewBox="0 0 900 920" aria-hidden="true"></svg>
-                <div class="lens-hud" id="lens-hud" hidden>
+                <div class="lens-hud" id="lens-hud">
                   <header class="lens-hud-head">
                     <div>
-                      <p class="lens-hud-kicker" id="lens-hud-kicker">CHRONOLOGY</p>
-                      <h3 class="lens-hud-title" id="lens-hud-title">桥的年轮</h3>
+                      <p class="lens-hud-kicker" id="lens-hud-kicker">BRIDGE INDEX</p>
+                      <h3 class="lens-hud-title" id="lens-hud-title">古桥图谱</h3>
                     </div>
                     <div class="lens-hud-tools">
                       <span class="lens-hud-hint" id="lens-hud-hint"></span>
@@ -218,38 +212,13 @@
                     </div>
                   </header>
                   <div class="lens-hud-controls" id="lens-hud-controls">
-                    <div class="lens-panel" data-lens-panel="timeline">
-                      <div class="era-filter-list" id="timeline-steps"></div>
-                    </div>
-                    <div class="lens-panel" data-lens-panel="water" hidden>
-                      <div class="water-system-list" id="water-system-list"></div>
-                      <div class="water-system-detail" id="water-system-detail"></div>
-                    </div>
-                    <div class="lens-panel" data-lens-panel="trivia" hidden>
-                      <div class="lens-trivia-card" id="trivia-active-card"></div>
-                      <div class="lens-trivia-actions">
-                        <button type="button" id="trivia-prev" aria-label="上一条">←</button>
-                        <button type="button" id="trivia-next" aria-label="下一条">→</button>
-                        <button type="button" id="trivia-random">抽一条</button>
+                    <div class="lens-panel" data-lens-panel="index">
+                      <div class="search-box map-search index-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                        <input type="search" id="index-search" placeholder="搜桥名 / 县市 / 村镇 / 河道" aria-label="在桥谱中搜索古桥" autocomplete="off">
                       </div>
-                    </div>
-                  </div>
-                  <div class="lens-chip-strip" id="lens-chip-strip"></div>
-                </div>
-                <section class="map-lens-card" id="map-lens-card" role="dialog" aria-modal="true" aria-labelledby="map-lens-title">
-                  <header class="map-lens-head">
-                    <div>
-                      <p class="map-lens-kicker" id="map-lens-kicker">BRIDGE INDEX</p>
-                      <h3 id="map-lens-title"><span id="map-lens-title-text">古桥图谱</span> <span id="result-count">156</span></h3>
-                    </div>
-                    <div class="map-lens-head-tools">
-                      <span class="panel-hash" id="panel-hash">DATA / —</span>
-                      <button class="map-lens-close" id="map-lens-close" type="button" aria-label="关闭图谱视图">×</button>
-                    </div>
-                  </header>
-                  <div class="map-lens-body" id="map-lens-body">
-                    <div class="atlas-pane is-active" data-atlas-pane="index">
-                      <div class="filter-row" role="group" aria-label="筛选古桥">
+                      <div class="index-county-list" id="index-county-list"></div>
+                      <div class="filter-row lens-filter-row" role="group" aria-label="筛选古桥">
                         <label>
                           <span>年代</span>
                           <select id="filter-era">
@@ -270,12 +239,26 @@
                         </label>
                         <button type="button" class="filter-reset" id="filter-reset" aria-label="清除筛选">↺</button>
                       </div>
-                      <div class="bridge-list" id="bridge-list" role="list"></div>
-                      <p class="list-foot"><span id="list-foot-count">—</span> 条记录 · 未落图 = 无坐标 · 无实景 = 桥影示意</p>
-                      <div class="panel-note" id="panel-note" aria-hidden="true"></div>
+                      <div class="index-unmapped" id="index-unmapped" hidden></div>
+                    </div>
+                    <div class="lens-panel" data-lens-panel="timeline">
+                      <div class="era-filter-list" id="timeline-steps"></div>
+                    </div>
+                    <div class="lens-panel" data-lens-panel="water" hidden>
+                      <div class="water-system-list" id="water-system-list"></div>
+                      <div class="water-system-detail" id="water-system-detail"></div>
+                    </div>
+                    <div class="lens-panel" data-lens-panel="trivia" hidden>
+                      <div class="lens-trivia-card" id="trivia-active-card"></div>
+                      <div class="lens-trivia-actions">
+                        <button type="button" id="trivia-prev" aria-label="上一条">←</button>
+                        <button type="button" id="trivia-next" aria-label="下一条">→</button>
+                        <button type="button" id="trivia-random">抽一条</button>
+                      </div>
                     </div>
                   </div>
-                </section>
+                  <div class="lens-chip-strip" id="lens-chip-strip"></div>
+                </div>
               </div>
             </div>
             <div class="map-caption">

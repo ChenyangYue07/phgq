@@ -48,101 +48,336 @@
     "waterSystems": [
       {
         "id": "danghu",
+        "county": "平湖市",
         "name": "当湖—南河水系",
         "subtitle": "城中之水，桥最密处",
         "description": "市河、甘河、日晖漾与南河头连成老城的水骨架。五座南河头古桥和当湖第一桥，几乎都在这条水脉上。",
-        "color": "#52756d"
+        "color": "#52756d",
+        "shortName": "当湖"
       },
       {
         "id": "donghu",
+        "county": "平湖市",
         "name": "东湖水系",
-        "subtitle": "九水汇湖，一桥锁钥",
+        "subtitle": "县东湖的关锁",
         "description": "东湖由多水汇聚。吕公桥旧时扼守东湖北部，被称为“县东湖的关锁”。",
-        "color": "#65828f"
+        "color": "#65828f",
+        "shortName": "东湖"
       },
       {
         "id": "caoqiao",
+        "county": "平湖市",
         "name": "曹桥—赵泾港水系",
-        "subtitle": "古桥三最，乡野仍在",
+        "subtitle": "古桥谱系最密的一片",
         "description": "马厩庙大桥、丁店桥、沈庄桥分别对应体量最大、现存最早石梁、最早石拱等地方说法，是平湖古桥谱系最密集的一片。",
-        "color": "#788768"
+        "color": "#788768",
+        "shortName": "曹桥"
       },
       {
         "id": "xindai",
+        "county": "平湖市",
         "name": "新埭塘水系",
-        "subtitle": "北栅与南栅，一对姐妹",
+        "subtitle": "新埭老镇的姐妹桥",
         "description": "落北港与南栅港一北一南，太平桥、青云桥以“姐妹”并称，同处新埭老镇。",
-        "color": "#8b7668"
+        "color": "#8b7668",
+        "shortName": "新埭塘"
       },
       {
         "id": "shantang",
+        "county": "平湖市",
         "name": "山塘界河水系",
-        "subtitle": "一桥跨浙沪",
+        "subtitle": "一半在浙江，一半在上海",
         "description": "成美桥南北跨山塘河，北岸是上海廊下，南岸是平湖新仓，桥身天然成为省界的注脚。",
-        "color": "#8a8262"
+        "color": "#8a8262",
+        "shortName": "山塘"
       },
       {
         "id": "dushan",
+        "county": "平湖市",
         "name": "独山塘水系",
-        "subtitle": "旧构件重生的清溪桥",
+        "subtitle": "清溪上的旧构件",
         "description": "清溪桥跨清溪（今独山塘）。1956年，村民收集散落各处的旧桥构件，在原址重新组桥。",
-        "color": "#5e7d7e"
+        "color": "#5e7d7e",
+        "shortName": "独山塘"
       },
       {
         "id": "fuzhen",
+        "county": "平湖市",
         "name": "平湖塘—东寺港水系",
-        "subtitle": "城北的两座长桥",
+        "subtitle": "城北的一拱一梁",
         "description": "利生桥跨东寺港，钟南仁寿桥跨范家浜。一拱一梁，记录城北水网的不同技术选择。",
-        "color": "#6f7890"
+        "color": "#6f7890",
+        "shortName": "平湖塘"
       },
       {
         "id": "shanqing",
+        "county": "平湖市",
         "name": "杉青港水系",
-        "subtitle": "五孔联洞，长虹卧波",
+        "subtitle": "长跨度的五孔石梁",
         "description": "仁寿桥横跨杉青港，五孔联洞平板石桥，是平湖境内少见的长跨度石梁桥。",
-        "color": "#7d6b7a"
+        "color": "#7d6b7a",
+        "shortName": "杉青港"
       },
       {
-        "id": "nanhu",
-        "name": "南湖—海盐塘水系",
-        "subtitle": "城郊水网，三桥串珠",
-        "description": "塔塘桥、三步两爿桥与秀城桥分别落在海盐塘、放生河与秀水旁，串起嘉兴城郊的水路。",
-        "color": "#647d76"
+        "id": "nanhu-haiyantang",
+        "county": "南湖区",
+        "name": "海盐塘水系",
+        "subtitle": "余新镇的海盐塘",
+        "description": "塔塘桥跨海盐塘；海盐塘由嘉兴城南向东南，连接余新、凤桥一带的河港。",
+        "color": "#647d76",
+        "shortName": "海盐塘"
       },
       {
-        "id": "xiuzhou",
-        "name": "秀洲—运河西部水系",
-        "subtitle": "长虹卧波，鱼池七孔",
-        "description": "长虹桥跨京杭古运河，鱼池汇桥与问松桥分处油车港、新塍，构成秀洲北部的桥水网络。",
-        "color": "#7f8266"
+        "id": "nanhu-fangsheng",
+        "county": "南湖区",
+        "name": "放生河—凤桥水系",
+        "subtitle": "凤桥老街的桥群",
+        "description": "三步两爿桥、新篁南星桥等八座桥沿放生河、丁溪与凤桥老街分布，是南湖区桥点最密的一片。",
+        "color": "#6d8b86",
+        "shortName": "凤桥"
       },
       {
-        "id": "jiashan",
-        "name": "嘉善—西塘水系",
-        "subtitle": "廊棚石桥，水乡日常",
-        "description": "宝善桥在天凝，五福桥与送子来凤桥在西塘，一条水乡线路串联起嘉善的桥与市。",
-        "color": "#8a7768"
+        "id": "nanhu-yunhe",
+        "county": "南湖区",
+        "name": "运河—环城河水系",
+        "subtitle": "城西与城北的水门",
+        "description": "北丽桥、荷花堤桥、秀城桥、秋泾桥跨京杭运河、环城河与秀水，串起嘉兴老城的西门、北门和水关。",
+        "color": "#7c9a91",
+        "shortName": "运河—环城河"
       },
       {
-        "id": "haiyan",
-        "name": "海盐—盐嘉塘水系",
-        "subtitle": "三孔石拱，五跨石梁",
-        "description": "沈荡大桥、冯夷桥与蔡家坟桥分别展示三孔石拱、伸臂石梁和五跨石梁柱桥的不同做法。",
-        "color": "#667e8b"
+        "id": "nanhu-changshui",
+        "county": "南湖区",
+        "name": "长水塘水系",
+        "subtitle": "城南长水街道与大桥镇",
+        "description": "义圣王桥、张百子桥在长水街道，里斗石龙桥、陆宣泾桥在大桥镇，分处长水塘南北。",
+        "color": "#5b7b86",
+        "shortName": "长水塘"
       },
       {
-        "id": "tongxiang",
-        "name": "桐乡—濮院运河",
-        "subtitle": "庙桥河上，桥群九座",
-        "description": "大有桥、大德桥在濮院，司马高桥在崇福；它们把运河边的古镇与石桥连成一线。",
-        "color": "#89756e"
+        "id": "xiuzhou-yunhe",
+        "county": "秀洲区",
+        "name": "京杭古运河（王江泾）",
+        "subtitle": "长虹桥横跨的古运河",
+        "description": "长虹桥横跨京杭古运河，王江泾段的闻店桥、绿涧桥同属运河水网。",
+        "color": "#7f8266",
+        "shortName": "王江泾运河"
       },
       {
-        "id": "haining",
-        "name": "海宁—上塘河 / 渟溪",
-        "subtitle": "路仲双桥，长安虹影",
-        "description": "德义桥、德风桥在路仲，长安虹桥在上塘河；三座桥分属渟溪和上塘河两个水路节点。",
-        "color": "#6f7d8c"
+        "id": "xiuzhou-xincheng",
+        "county": "秀洲区",
+        "name": "新塍塘水系",
+        "subtitle": "新塍古镇的桥",
+        "description": "问松桥、天竺桥、凤鸣桥与火炬村永兴桥沿新塍塘及支流分布。",
+        "color": "#8a8a6a",
+        "shortName": "新塍塘"
+      },
+      {
+        "id": "xiuzhou-yuchihui",
+        "county": "秀洲区",
+        "name": "鱼池汇港水系",
+        "subtitle": "油车港的水口",
+        "description": "鱼池汇桥跨鱼池汇港，里仁桥在油车港与新城交界的水网中。",
+        "color": "#6f8167",
+        "shortName": "鱼池汇"
+      },
+      {
+        "id": "xiuzhou-jiuligang",
+        "county": "秀洲区",
+        "name": "九里港水系",
+        "subtitle": "洪合与王店的界河",
+        "description": "国界桥、越界桥跨九里港，三建村环桥跨环桥港，是秀洲南部的界河桥群。",
+        "color": "#777f6f",
+        "shortName": "九里港"
+      },
+      {
+        "id": "jiashan-xitang",
+        "county": "嘉善县",
+        "name": "西塘—烧香港水系",
+        "subtitle": "西塘市河与烧香港",
+        "description": "五福桥跨烧香港，送子来凤桥、卧龙桥在西塘市河，三桥连成西塘的水巷。",
+        "color": "#8a7768",
+        "shortName": "西塘"
+      },
+      {
+        "id": "jiashan-fushanjing",
+        "county": "嘉善县",
+        "name": "天凝—福善泾水系",
+        "subtitle": "福善泾与洪溪",
+        "description": "宝善桥跨福善泾，洪溪安澜桥在天凝镇洪溪，是同一条水乡线路的两座石桥。",
+        "color": "#947f6f",
+        "shortName": "天凝"
+      },
+      {
+        "id": "jiashan-dayun",
+        "county": "嘉善县",
+        "name": "大云塘水系",
+        "subtitle": "大云镇的水口",
+        "description": "青龙桥位于大云镇，跨大云塘支流。",
+        "color": "#7f6f65",
+        "shortName": "大云塘"
+      },
+      {
+        "id": "jiashan-ganyao",
+        "county": "嘉善县",
+        "name": "干窑市河水系",
+        "subtitle": "干窑窑业老街",
+        "description": "晋贤桥在干窑镇，跨干窑市河，是窑乡老街留存的石桥。",
+        "color": "#8b8060",
+        "shortName": "干窑"
+      },
+      {
+        "id": "jiashan-taozhuang",
+        "county": "嘉善县",
+        "name": "汾湖—陶庄水系",
+        "subtitle": "陶庄、姚庄的湖荡",
+        "description": "积善桥、流庆桥在陶庄，耳顺桥在姚庄，属于汾湖周边河港。",
+        "color": "#6f7c70",
+        "shortName": "陶庄"
+      },
+      {
+        "id": "haiyan-shendang",
+        "county": "海盐县",
+        "name": "沈荡—陈家港水系",
+        "subtitle": "沈荡镇河",
+        "description": "沈荡大桥跨陈家港，冯夷桥跨沈荡河，两桥在沈荡老街南北相望。",
+        "color": "#667e8b",
+        "shortName": "沈荡"
+      },
+      {
+        "id": "haiyan-baibu",
+        "county": "海盐县",
+        "name": "百步亭港水系",
+        "subtitle": "百步镇的水口",
+        "description": "蔡家坟桥跨百步亭港，是百步镇区保存的五跨石梁柱桥。",
+        "color": "#5e7d88",
+        "shortName": "百步"
+      },
+      {
+        "id": "haiyan-yucheng",
+        "county": "海盐县",
+        "name": "于城港水系",
+        "subtitle": "于城镇",
+        "description": "景星桥位于于城镇，跨于城港支流。",
+        "color": "#718894",
+        "shortName": "于城"
+      },
+      {
+        "id": "haiyan-tongyuan",
+        "county": "海盐县",
+        "name": "通元港水系",
+        "subtitle": "通元镇",
+        "description": "望龙桥位于通元镇，跨通元港支流。",
+        "color": "#5f7380",
+        "shortName": "通元"
+      },
+      {
+        "id": "tongxiang-yunhe",
+        "county": "桐乡市",
+        "name": "京杭运河（崇福—大麻）",
+        "subtitle": "运河故道",
+        "description": "司马高桥在崇福跨京杭运河故道；松老高桥、望仙桥在大麻跨运河。",
+        "color": "#89756e",
+        "shortName": "崇福运河"
+      },
+      {
+        "id": "tongxiang-puyuan",
+        "county": "桐乡市",
+        "name": "濮院—庙桥港水系",
+        "subtitle": "濮院老街",
+        "description": "大有桥、大德桥跨庙桥港，女儿桥跨梅泾河，其他桥多分布在濮院市河。",
+        "color": "#94786f",
+        "shortName": "濮院"
+      },
+      {
+        "id": "tongxiang-wuzhen",
+        "county": "桐乡市",
+        "name": "乌镇市河水系",
+        "subtitle": "乌镇水阁",
+        "description": "仁济桥、通济桥、咸宁桥、景行桥等十座石桥沿乌镇市河两岸排开。",
+        "color": "#7f6f78",
+        "shortName": "乌镇"
+      },
+      {
+        "id": "tongxiang-zhouquan",
+        "county": "桐乡市",
+        "name": "洲泉—三洞环桥港水系",
+        "subtitle": "洲泉镇",
+        "description": "聚宝桥跨三洞环桥港，万年桥、长宁桥等六桥分布在洲泉镇水网。",
+        "color": "#82796d",
+        "shortName": "洲泉"
+      },
+      {
+        "id": "tongxiang-dama",
+        "county": "桐乡市",
+        "name": "大麻—大漾河 / 土桥横港水系",
+        "subtitle": "大麻镇的河港",
+        "description": "大洋桥跨大漾河，永顺桥、东永丰桥、西永丰桥跨土桥横港。",
+        "color": "#8e7c72",
+        "shortName": "大麻"
+      },
+      {
+        "id": "tongxiang-gaoqiao",
+        "county": "桐乡市",
+        "name": "高桥—盐官桥港水系",
+        "subtitle": "高桥镇的八桥",
+        "description": "盐官桥、智义板桥、塔石桥等八桥沿盐官桥港及高桥市河分布。",
+        "color": "#6f7b73",
+        "shortName": "高桥"
+      },
+      {
+        "id": "tongxiang-chongfu",
+        "county": "桐乡市",
+        "name": "崇福—北沙渚塘水系",
+        "subtitle": "崇福镇",
+        "description": "北沙桥跨北沙渚塘，大通新桥梁、万兴桥在崇福镇区。",
+        "color": "#8a7e6a",
+        "shortName": "崇福"
+      },
+      {
+        "id": "tongxiang-longxiang",
+        "county": "桐乡市",
+        "name": "龙翔—杭州塘水系",
+        "subtitle": "龙翔街道",
+        "description": "万年高桥跨杭州塘与京杭运河故道，迎香桥、甑山桥在龙翔街道。",
+        "color": "#77706f",
+        "shortName": "龙翔"
+      },
+      {
+        "id": "haining-tingxi",
+        "county": "海宁市",
+        "name": "路仲—渟溪水系",
+        "subtitle": "路仲古镇",
+        "description": "德义桥、德风桥在斜桥路仲，跨渟溪，是路仲古镇的一对石桥。",
+        "color": "#6f7d8c",
+        "shortName": "路仲"
+      },
+      {
+        "id": "haining-shangtang",
+        "county": "海宁市",
+        "name": "上塘河—盐官水系",
+        "subtitle": "长安镇与盐官",
+        "description": "长安虹桥跨上塘河，宜家桥在盐官，属盐官下河与上塘河之间的水网。",
+        "color": "#627a87",
+        "shortName": "上塘河"
+      },
+      {
+        "id": "haining-luotang",
+        "county": "海宁市",
+        "name": "硖石—洛塘河水系",
+        "subtitle": "硖石老街与洛塘河",
+        "description": "会源桥跨洛塘河，紫薇桥、下渡桥在硖石，新桥、茅桥也归入老城水网。",
+        "color": "#7d8b96",
+        "shortName": "洛塘河"
+      },
+      {
+        "id": "haining-lujiabang",
+        "county": "海宁市",
+        "name": "许村—鲁家浜水系",
+        "subtitle": "许村镇",
+        "description": "鲁家桥跨鲁家浜，是许村镇水网里的单孔石桥。",
+        "color": "#6a8284",
+        "shortName": "鲁家浜"
       }
     ]
   },
