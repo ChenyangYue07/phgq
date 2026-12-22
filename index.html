@@ -104,23 +104,20 @@
               </a>
             </div>
             <p class="hero-note">从平湖出发，沿地图走到嘉兴七县市。</p>
+            <section class="hero-daily hero-daily-mobile" id="hero-daily-mobile" aria-label="今日一桥" hidden></section>
           </div>
 
           <aside class="hero-side">
             <p class="vertical-copy" aria-hidden="true">水在城下 · 桥在水上 · 人在桥上</p>
+            <section class="hero-daily" id="hero-daily" aria-label="今日一桥" hidden></section>
             <div class="hero-quote-card">
               <span class="quote-mark">“</span>
               <p id="hero-quote">三洞环桥号吕公，口碑藉藉满湖东。</p>
               <footer><span id="hero-quote-bridge">吕公桥</span><span>·</span><span>清·张云锦</span></footer>
             </div>
-            <a class="hero-scroll" href="#atlas">
-              <span>向下，入水</span>
-              <svg viewBox="0 0 20 36" aria-hidden="true"><path d="M10 2v28m-6-7 6 8 6-8"/></svg>
-            </a>
           </aside>
         </div>
 
-        <section class="hero-daily" id="hero-daily" aria-label="今日一桥" hidden></section>
       </section>
 
       <section class="section atlas-section snap-page" id="atlas" aria-labelledby="atlas-title">
@@ -140,6 +137,7 @@
                 <strong id="map-scope-title">嘉兴市域古桥分布</strong>
                 <span id="map-scope-note">点击县市进入</span>
                 <button class="map-county-back" id="map-county-back" type="button" hidden>← 嘉兴全图</button>
+                <button class="map-home-button" id="map-home-button" type="button">← 开始页</button>
               </div>
               <div class="map-legend" aria-label="地图图例">
                 <span><i class="legend-dot national"></i>国保</span>
@@ -246,7 +244,6 @@
                     </div>
                     <div class="lens-panel" data-lens-panel="water" hidden>
                       <div class="water-system-list" id="water-system-list"></div>
-                      <div class="water-system-detail" id="water-system-detail"></div>
                     </div>
                     <div class="lens-panel" data-lens-panel="trivia" hidden>
                       <div class="lens-trivia-card" id="trivia-active-card"></div>

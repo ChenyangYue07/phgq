@@ -24,6 +24,7 @@ const state = {
   filters: { q: '', era: 'all', type: 'all', level: 'all' },
   filtered: [],
   atlasMode: 'index',
+  sceneView: 'home',
   timelineEra: 'all',
   waterSystemFilter: null,
   indexCounty: null,
@@ -114,45 +115,33 @@ function renderAll() {
   setupRevealObserver();
 }
 
-function syncSceneProgress() {
+function setSceneView(view, options = {}) {
   const home = $('#home-view');
+  if (!home || home.hidden) return;
+  const map = view === 'map';
+  state.sceneView = map ? 'map' : 'home';
+  document.body.classList.toggle('scene-entered', map);
+  document.body.classList.toggle('atlas-active', map);
   const scene = $('#scene');
-  if (!home || home.hidden || !scene) return;
-  const total = Math.max(1, scene.offsetHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, window.scrollY / total));
-  const reveal = Math.min(1, progress / 0.86);
-  const entered = progress > 0.86;
-  scene.style.setProperty('--hero-opacity', Math.max(0, 1 - progress * 1.12).toFixed(3));
-  scene.style.setProperty('--hero-shift', `${(-progress * 26).toFixed(1)}px`);
-  scene.style.setProperty('--map-opacity', Math.min(1, 0.94 + 0.06 * reveal).toFixed(3));
-  scene.style.setProperty('--map-scale', (1.06 - 0.06 * reveal).toFixed(4));
-  document.body.classList.toggle('scene-entered', entered);
-  document.body.classList.toggle('atlas-active', entered);
+  if (scene) {
+    scene.style.removeProperty('--hero-opacity');
+    scene.style.removeProperty('--hero-shift');
+    scene.style.removeProperty('--map-opacity');
+    scene.style.removeProperty('--map-scale');
+  }
   const header = $('#site-header');
   if (header) {
-    header.classList.toggle('is-scrolled', window.scrollY > 22);
-    const footer = $('.site-footer');
-    const headerH = header.offsetHeight || 68;
-    let inverted = entered;
-    if (footer && footer.getBoundingClientRect().top <= headerH) inverted = true;
-    header.classList.toggle('is-inverted', inverted);
+    header.classList.toggle('is-scrolled', map);
+    header.classList.toggle('is-inverted', map);
   }
+  if (!map) {
+    closeMapLens();
+    setAtlasImmersive(false);
+  }
+  if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function setupGlobalEvents() {
-  let ticking = false;
-  const updateHeader = () => {
-    syncSceneProgress();
-    ticking = false;
-  };
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateHeader);
-      ticking = true;
-    }
-  }, { passive: true });
-  updateHeader();
-
   window.addEventListener('hashchange', () => handleRoute(false));
   window.addEventListener('popstate', () => handleRoute(false));
 
@@ -160,7 +149,7 @@ function setupGlobalEvents() {
     const modeLink = event.target.closest('a[data-atlas-mode]');
     if (modeLink && !$('#home-view').hidden) {
       event.preventDefault();
-      scrollToPage('#atlas', 'instant');
+      setSceneView('map');
       window.history.pushState(null, '', '#atlas');
       openMapLens(modeLink.dataset.atlasMode);
       if (modeLink.hasAttribute('data-trivia-random')) window.setTimeout(randomTriviaCard, 220);
@@ -171,7 +160,7 @@ function setupGlobalEvents() {
     const href = link.getAttribute('href');
     if (!PAGE_HASHES.includes(href)) return;
     event.preventDefault();
-    scrollToPage(href, reducedMotion ? 'auto' : 'smooth');
+    setSceneView(href === '#atlas' ? 'map' : 'home');
     window.history.pushState(null, '', href);
   });
 
@@ -190,7 +179,6 @@ function setupGlobalEvents() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       if (state.projection && !$('#home-view').hidden) renderMap();
-      syncSceneProgress();
     }, 260);
   }, { passive: true });
 
@@ -199,7 +187,7 @@ function setupGlobalEvents() {
     if (meta && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (!$('#home-view').hidden) {
-        scrollToPage('#atlas', reducedMotion ? 'auto' : 'smooth');
+        setSceneView('map');
         closeMapLens();
         window.setTimeout(() => $('#bridge-search')?.focus({ preventScroll: true }), 120);
       }
@@ -216,25 +204,6 @@ function setupGlobalEvents() {
       hideMapTip();
     }
   });
-}
-
-function scrollToPage(hash, behavior = 'smooth') {
-  const target = document.querySelector(hash);
-  if (!target) return;
-  if (hash !== '#atlas') {
-    closeMapLens();
-    if (document.body.classList.contains('map-immersive')) setAtlasImmersive(false);
-  }
-  let top;
-  if (hash === '#top') {
-    top = 0;
-  } else if (hash === '#atlas' && $('#scene')) {
-    top = Math.max(0, $('#scene').offsetHeight - window.innerHeight);
-  } else {
-    top = target.getBoundingClientRect().top + window.scrollY - 68;
-  }
-  window.scrollTo({ top: Math.max(0, top), behavior });
-  syncSceneProgress();
 }
 
 const PAGE_HASHES = ['#top', '#atlas'];
@@ -304,9 +273,6 @@ function setPage(view) {
   detail.hidden = view !== 'detail';
   document.body.classList.remove('no-scroll');
   hideToast();
-  if (view === 'home') {
-    syncSceneProgress();
-  }
   if (view !== 'home') {
     document.body.classList.remove('atlas-active');
     document.body.classList.remove('scene-entered');
@@ -331,14 +297,7 @@ function handleRoute(initial = false) {
   }
   setPage('home');
   document.title = '桥见平湖 · 数字古桥志';
-  const target = hash && hash !== '#' ? document.querySelector(hash) : null;
-  if (target) {
-    window.setTimeout(() => {
-      scrollToPage(hash, initial || reducedMotion ? 'instant' : 'smooth');
-    }, 30);
-  } else if (initial) {
-    window.scrollTo(0, 0);
-  }
+  setSceneView(hash === '#atlas' ? 'map' : 'home');
 }
 
 function showDetail(id, options = {}) {
@@ -350,6 +309,10 @@ function showDetail(id, options = {}) {
   }
   setPage('detail');
   renderDetail(bridge);
+  const header = $('#site-header');
+  if (header) {
+    header.classList.add('is-inverted', 'is-scrolled');
+  }
   document.title = `${bridge.name} · 桥见平湖`;
   window.scrollTo({ top: 0, behavior: 'auto' });
   if (!options.silent) {
@@ -401,11 +364,11 @@ function renderHero() {
 }
 
 function renderDailyBridge() {
-  const host = $('#hero-daily');
-  if (!host) return;
+  const hosts = [$('#hero-daily'), $('#hero-daily-mobile')].filter(Boolean);
+  if (!hosts.length) return;
   const pool = state.bridges.filter((bridge) => bridge.featured);
   if (!pool.length) {
-    host.hidden = true;
+    hosts.forEach((host) => { host.hidden = true; });
     return;
   }
   const day = Math.floor(Date.now() / 86400000);
@@ -413,16 +376,18 @@ function renderDailyBridge() {
   const thumb = bridge.image?.src
     ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="lazy">`
     : bridgeScene(bridge);
-  host.hidden = false;
-  host.innerHTML = `<a class="hero-daily-link" href="#bridge/${encodeURIComponent(bridge.id)}">
-    <span class="hero-daily-kicker">TODAY'S BRIDGE<br><em>今日一桥</em></span>
+  const markup = `<a class="hero-daily-link" href="#bridge/${encodeURIComponent(bridge.id)}">
     <span class="hero-daily-thumb">${thumb}</span>
     <span class="hero-daily-copy">
+      <span class="hero-daily-kicker">TODAY'S BRIDGE / 今日一桥</span>
       <strong>${escapeHtml(bridge.name)}</strong>
       <small>${escapeHtml(bridge.era?.label || '年代待考')} · ${escapeHtml(bridge.location?.town || '')} · ${escapeHtml(bridge.architecture?.type || '形制待考')}</small>
     </span>
-    <span class="hero-daily-arrow">看这座桥 ↗</span>
   </a>`;
+  hosts.forEach((host) => {
+    host.hidden = false;
+    host.innerHTML = markup;
+  });
 }
 
 /* ---------------------------------------------------------
@@ -541,14 +506,18 @@ const TIMELINE_ERAS = [
   { name: '元', years: '1271—1368' },
   { name: '明', years: '1368—1644' },
   { name: '清', years: '1644—1912' },
-  { name: '民国', years: '1912—1949' },
-  { name: '近现代', years: '1949—' },
+  { name: '民国/近现代', years: '1912—' },
   { name: '待考', years: '年代待考' },
 ];
 
+function timelineEraName(bridge) {
+  const dynasty = bridge.era?.dynasty || '待考';
+  return dynasty === '民国' || dynasty === '近现代' ? '民国/近现代' : dynasty;
+}
+
 const LENS_META = {
   index: { kicker: 'BRIDGE INDEX', title: '古桥图谱', hint: '点圆点或桥名，也可以按县市筛选' },
-  timeline: { kicker: 'CHRONOLOGY', title: '桥的年轮', hint: '由内到外：元 · 明 · 清 · 民国 · 近现代 · 待考' },
+  timeline: { kicker: 'CHRONOLOGY', title: '桥的年轮', hint: '由内到外：元 · 明 · 清 · 民国/近现代 · 待考' },
   water: { kicker: 'WATERWAYS', title: '水脉谱', hint: '点一条水脉，和河流一起看' },
   trivia: { kicker: 'FIELD NOTES', title: '冷知识', hint: '点一颗星，读一条冷知识' },
 };
@@ -557,18 +526,16 @@ const LENS_ERA_COLORS = {
   元: '#d7b37d',
   明: '#9db4a5',
   清: '#e4c58f',
-  民国: '#b6a7c0',
-  近现代: '#8fb4be',
+  '民国/近现代': '#b6a7c0',
   待考: '#7d8a83',
 };
 
 const LENS_RADII = {
   元: 48,
-  明: 104,
-  清: 160,
-  民国: 216,
-  近现代: 272,
-  待考: 328,
+  明: 110,
+  清: 172,
+  '民国/近现代': 234,
+  待考: 296,
 };
 
 const COUNTY_ORDER = ['平湖市', '南湖区', '秀洲区', '嘉善县', '海盐县', '桐乡市', '海宁市'];
@@ -583,7 +550,7 @@ function lensPointsForMode(mode) {
 function timelinePointGroups() {
   const groups = new Map(TIMELINE_ERAS.map((era) => [era.name, []]));
   state.lensPoints.forEach((point) => {
-    const era = point.bridge.era?.dynasty || '待考';
+    const era = timelineEraName(point.bridge);
     if (!groups.has(era)) groups.set(era, []);
     groups.get(era).push(point);
   });
@@ -602,8 +569,8 @@ function indexLayout() {
   });
   groups.forEach((points) => {
     points.sort((a, b) => {
-      const da = TIMELINE_ERAS.findIndex((era) => era.name === (a.bridge.era?.dynasty || '待考'));
-      const db = TIMELINE_ERAS.findIndex((era) => era.name === (b.bridge.era?.dynasty || '待考'));
+      const da = TIMELINE_ERAS.findIndex((era) => era.name === timelineEraName(a.bridge));
+      const db = TIMELINE_ERAS.findIndex((era) => era.name === timelineEraName(b.bridge));
       if (da !== db) return (da < 0 ? 99 : da) - (db < 0 ? 99 : db);
       return (a.bridge.era?.sortYear || 0) - (b.bridge.era?.sortYear || 0);
     });
@@ -745,10 +712,8 @@ function lensGraphicsFor(mode, targets) {
     const groups = state.waterRoutes.map((route, index) => {
       const points = routeMapPoints(route);
       const d = smoothSvgPath(points);
-      const labelAt = points[Math.floor(points.length / 2)];
       return `<g class="lens-water-group" data-system="${escapeAttr(route.system.id)}">
         <path class="lens-water-route" data-system="${escapeAttr(route.system.id)}" d="${d}" pathLength="1" stroke="${escapeAttr(route.color)}" style="--route-color:${escapeAttr(route.color)}; animation-delay:${index * 55}ms"></path>
-        <text class="lens-route-label" data-system="${escapeAttr(route.system.id)}" x="${(labelAt[0] + 7).toFixed(1)}" y="${(labelAt[1] - 6).toFixed(1)}" fill="${escapeAttr(route.color)}">${escapeHtml(route.label)}</text>
       </g>`;
     }).join('');
     return `<g class="lens-water-routes">${groups}</g>`;
@@ -795,7 +760,7 @@ function lensDotsMarkup(mode) {
   return lensPointsForMode(mode).map((point) => {
     const bridge = point.bridge;
     const position = state.lensPositions.get(bridge.id) || { x: point.x, y: point.y };
-    const era = bridge.era?.dynasty || '待考';
+    const era = timelineEraName(bridge);
     const system = bridge.location?.waterSystem || '';
     const systemInfo = state.waterSystems.find((item) => item.id === system);
     const hasNote = Boolean(bridge.trivia?.length);
@@ -860,13 +825,11 @@ function updateLensHighlights() {
   const dots = $$('.lens-dot', svg);
   const rings = $$('.lens-ring', svg);
   const routes = $$('.lens-water-route', svg);
-  const labels = $$('.lens-route-label', svg);
   const yearLabels = $$('.lens-year-label', svg);
   const indexLabels = $$('.lens-index-label', svg);
   dots.forEach((dot) => dot.classList.remove('is-active', 'is-dim'));
   rings.forEach((ring) => ring.classList.remove('is-active'));
   routes.forEach((route) => route.classList.remove('is-active', 'is-dim'));
-  labels.forEach((label) => label.classList.remove('is-active', 'is-dim'));
   yearLabels.forEach((label) => label.classList.remove('is-active', 'is-dim'));
   indexLabels.forEach((label) => label.classList.remove('is-active', 'is-dim'));
   if (mode === 'timeline') {
@@ -888,11 +851,6 @@ function updateLensHighlights() {
       const match = !selected || route.dataset.system === selected;
       route.classList.toggle('is-active', Boolean(selected) && route.dataset.system === selected);
       route.classList.toggle('is-dim', !match);
-    });
-    labels.forEach((label) => {
-      const match = !selected || label.dataset.system === selected;
-      label.classList.toggle('is-active', Boolean(selected) && label.dataset.system === selected);
-      label.classList.toggle('is-dim', !match);
     });
     dots.forEach((dot) => {
       const match = !selected || dot.dataset.system === selected;
@@ -925,8 +883,8 @@ function renderTimelinePane() {
   const pool = state.filtered;
   const counts = new Map(TIMELINE_ERAS.map((era) => [era.name, 0]));
   pool.forEach((bridge) => {
-    const dynasty = bridge.era?.dynasty || '待考';
-    counts.set(dynasty, (counts.get(dynasty) || 0) + 1);
+    const eraName = timelineEraName(bridge);
+    counts.set(eraName, (counts.get(eraName) || 0) + 1);
   });
   steps.innerHTML = [
     `<button class="era-filter ${state.timelineEra === 'all' ? 'is-active' : ''}" type="button" data-era="all"><strong>全部</strong><span>${pool.length} 座</span></button>`,
@@ -936,7 +894,6 @@ function renderTimelinePane() {
 
 function renderWaterPane() {
   const systemsHost = $('#water-system-list');
-  const detail = $('#water-system-detail');
   if (!systemsHost) return;
   const pool = state.filtered;
   const counts = new Map();
@@ -960,22 +917,13 @@ function renderWaterPane() {
   systemsHost.innerHTML = `<button class="lens-water-pill lens-water-all ${!state.waterSystemFilter ? 'is-active' : ''}" type="button" data-water-system="all" aria-pressed="${!state.waterSystemFilter}" title="全部水脉">
       <i style="--system-color:#8b9d90"></i><span>全部</span><em>${pool.length}</em>
     </button>${groups}`;
-  const selected = state.waterSystems.find((system) => system.id === state.waterSystemFilter);
-  if (detail) {
-    detail.innerHTML = selected
-      ? `<p class="water-detail-kicker">WATER SYSTEM / ${selected.bridgeCount || 0} BRIDGES</p>
-         <h4>${escapeHtml(selected.name)}</h4>
-         <p class="water-detail-sub">${escapeHtml(selected.subtitle || '')}</p>
-         <p class="water-detail-desc">${escapeHtml(selected.description || '')}</p>`
-      : '<p class="water-detail-empty">点一条水脉，看它串起哪些桥；地图会同步只留下这一条水脉。</p>';
-  }
 }
 
 function renderTriviaPane() {
   const host = $('#trivia-active-card');
   if (!host) return;
   if (!state.triviaItems.length) {
-    host.innerHTML = '<p class="water-detail-empty">还没有冷知识条目。</p>';
+    host.innerHTML = '<p class="lens-trivia-empty">还没有冷知识条目。</p>';
     return;
   }
   state.triviaIndex = ((state.triviaIndex % state.triviaItems.length) + state.triviaItems.length) % state.triviaItems.length;
@@ -1013,7 +961,7 @@ function renderLensChips() {
   if (!strip) return;
   let bridges = [];
   if (state.atlasMode === 'timeline' && state.timelineEra !== 'all') {
-    bridges = state.filtered.filter((bridge) => (bridge.era?.dynasty || '待考') === state.timelineEra);
+    bridges = state.filtered.filter((bridge) => timelineEraName(bridge) === state.timelineEra);
   } else if (state.atlasMode === 'water' && state.waterSystemFilter) {
     bridges = state.filtered.filter((bridge) => bridge.location?.waterSystem === state.waterSystemFilter);
   }
@@ -1022,10 +970,10 @@ function renderLensChips() {
     strip.innerHTML = '';
     return;
   }
-  const order = ['元', '明', '清', '民国', '近现代', '待考'];
+  const order = TIMELINE_ERAS.map((era) => era.name);
   bridges = bridges.slice().sort((a, b) => {
-    const da = order.indexOf(a.era?.dynasty || '待考');
-    const db = order.indexOf(b.era?.dynasty || '待考');
+    const da = order.indexOf(timelineEraName(a));
+    const db = order.indexOf(timelineEraName(b));
     if (da !== db) return (da < 0 ? 99 : da) - (db < 0 ? 99 : db);
     return (a.era?.sortYear || 0) - (b.era?.sortYear || 0);
   });
@@ -1071,6 +1019,12 @@ function setAtlasMode(mode, options = {}) {
   if (mode !== 'water') state.waterSystemFilter = null;
   if (mode !== 'index') state.indexCounty = null;
   if (mode === 'water' && options.waterSystemId) state.waterSystemFilter = options.waterSystemId;
+  if (mode === 'water' && state.waterSystemFilter) {
+    const selectedSystem = state.waterSystems.find((system) => system.id === state.waterSystemFilter);
+    if (selectedSystem?.county && state.selectedCounty && state.selectedCounty !== selectedSystem.county) {
+      state.selectedCounty = selectedSystem.county;
+    }
+  }
   closeMapPopover();
   closeMapInspector();
   renderAtlasModes();
@@ -1136,6 +1090,12 @@ function selectTimelineEra(era) {
 
 function selectWaterSystem(id) {
   state.waterSystemFilter = id === 'all' || !id ? null : id;
+  if (state.waterSystemFilter) {
+    const selectedSystem = state.waterSystems.find((system) => system.id === state.waterSystemFilter);
+    if (selectedSystem?.county && state.selectedCounty && state.selectedCounty !== selectedSystem.county) {
+      state.selectedCounty = selectedSystem.county;
+    }
+  }
   closeMapPopover();
   closeMapInspector();
   renderWaterPane();
@@ -1370,7 +1330,7 @@ function generatedWaterRoute(bridges) {
     const angle = ((seed % 360) - 180) * Math.PI / 180;
     const ux = Math.cos(angle);
     const uy = Math.sin(angle);
-    const half = 0.022;
+    const half = 0.03;
     return [0, 1, 2, 3, 4].map((index) => {
       const t = (index - 2) / 2;
       const bend = Math.sin((index / 4) * Math.PI) * 0.0025;
@@ -1402,7 +1362,7 @@ function generatedWaterRoute(bridges) {
   const first = sorted[0];
   const last = sorted[sorted.length - 1];
   const span = Math.hypot(last[0] - first[0], last[1] - first[1]);
-  const ext = Math.min(0.03, Math.max(0.006, span * 0.22));
+  const ext = Math.min(0.04, Math.max(0.012, span * 0.24));
   return [
     [first[0] - ux * ext, first[1] - uy * ext],
     ...sorted,
@@ -1440,7 +1400,8 @@ function drawRivers(project) {
     const last = points[points.length - 1];
     d += ` T${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
     const labelAt = points[Math.floor(points.length / 2)];
-    return `<g class="map-river-group" data-water-system="${escapeAttr(route.system.id)}" tabindex="0" role="button" aria-label="${escapeAttr(route.system.name)}，打开水脉谱">
+    return `<g class="map-river-group" data-water-system="${escapeAttr(route.system.id)}" data-county="${escapeAttr(route.system.county || '')}" tabindex="0" role="button" aria-label="${escapeAttr(route.system.name)}，打开水脉谱">
+      <path class="map-river-hit" d="${d}" aria-hidden="true"></path>
       <path class="map-river" d="${d}" style="stroke:${escapeAttr(route.color)}"></path><path class="map-river-flow" d="${d}"></path>
       <text class="map-river-label" x="${labelAt[0] + 7}" y="${labelAt[1] - 5}">${escapeHtml(route.label)}</text>
     </g>`;
@@ -1596,7 +1557,7 @@ function updateMapScope() {
 function getMapBridges() {
   let list = state.filtered;
   if (state.atlasMode === 'timeline' && state.timelineEra !== 'all') {
-    list = list.filter((bridge) => bridge.era?.dynasty === state.timelineEra);
+    list = list.filter((bridge) => timelineEraName(bridge) === state.timelineEra);
   }
   if (state.atlasMode === 'water' && state.waterSystemFilter) {
     list = list.filter((bridge) => bridge.location?.waterSystem === state.waterSystemFilter);
@@ -1866,6 +1827,10 @@ function setupMapEvents() {
     closeMapPopover();
     closeMapInspector();
     returnToJiaxing();
+  });
+  $('#map-home-button')?.addEventListener('click', () => {
+    setSceneView('home');
+    window.history.pushState(null, '', '#top');
   });
 
   map.addEventListener('pointerover', (event) => {
@@ -2175,8 +2140,13 @@ function renderDetail(bridge) {
       : '据人工校注来源';
   const isImage = Boolean(bridge.image);
 
-  view.innerHTML = `
+  view.innerHTML = `<div class="detail-shell">
     <a class="detail-back" href="#atlas">← 回到古桥图谱</a>
+    <div class="detail-record" aria-hidden="true">
+      <span>JIAXING / BRIDGE RECORD</span>
+      <span>NODE · ${escapeHtml(bridge.id.toUpperCase())}</span>
+      <span>${escapeHtml(formatCoords(bridge))}</span>
+    </div>
     <header class="detail-hero">
       <div class="detail-title-block">
         <div class="detail-badges">
@@ -2274,7 +2244,7 @@ function renderDetail(bridge) {
         <div class="map-lightbox-map">${miniMapSVG(bridge, true)}</div>
         <p class="map-lightbox-note">${escapeHtml(bridge.location?.note || '地图为研究示意，非测绘成果。')}</p>
       </div>
-    </div>`;
+    </div></div>`;
 }
 
 function renderTextSection(bridge) {
@@ -2504,8 +2474,8 @@ function architectureDiagram(bridge) {
   const width = 760;
   const height = 310;
   const seed = hashString(bridge.id);
-  const stone = bridge.status === 'uncertain' || bridge.status === 'lost' ? '#8d958b' : '#a6ab99';
-  const stroke = '#334a44';
+  const stone = bridge.status === 'uncertain' || bridge.status === 'lost' ? '#9ca69b' : '#bfc7b4';
+  const stroke = '#d3ded5';
 
   if (isBeam) {
     const openings = Math.max(1, arches || 3);
@@ -2591,11 +2561,11 @@ function architectureDiagram(bridge) {
 
 function dimensionLine(x1, y, x2, y2, label) {
   return `
-    <g stroke="#334a44" stroke-width=".7" opacity=".55">
+    <g stroke="#d7b37d" stroke-width=".7" opacity=".68">
       <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y2}"></line>
       <line x1="${x1}" y1="${y - 4}" x2="${x1}" y2="${y + 4}"></line>
       <line x1="${x2}" y1="${y - 4}" x2="${x2}" y2="${y + 4}"></line>
-      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="#334a44" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
+      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="#d7b37d" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
     </g>`;
 }
 
