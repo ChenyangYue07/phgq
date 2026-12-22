@@ -30,30 +30,14 @@
         <small>JIAXING BRIDGE ATLAS</small>
       </span>
     </a>
-    <nav class="desktop-nav" aria-label="主导航">
-      <a href="#atlas" data-atlas-mode="index">古桥图谱</a>
-      <a href="#atlas" data-atlas-mode="timeline">桥的年轮</a>
-      <a href="#atlas" data-atlas-mode="water">水脉谱</a>
-      <a href="#atlas" data-atlas-mode="trivia">冷知识</a>
-    </nav>
     <div class="header-tools">
       <span class="header-count" id="header-count">— 桥 · — 水脉</span>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span>
-        <span class="sr-only">打开导航</span>
-      </button>
     </div>
   </header>
 
-  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-    <a href="#atlas" data-atlas-mode="index">古桥图谱</a>
-    <a href="#atlas" data-atlas-mode="timeline">桥的年轮</a>
-    <a href="#atlas" data-atlas-mode="water">水脉谱</a>
-    <a href="#atlas" data-atlas-mode="trivia">冷知识</a>
-  </nav>
-
   <main id="app">
     <div id="home-view">
+      <div class="scene" id="scene">
       <section class="hero snap-page" id="top" aria-labelledby="hero-title">
         <div class="hero-scene" aria-hidden="true">
           <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -221,6 +205,37 @@
               <div class="map-mode-chip" id="map-mode-chip" hidden></div>
               <div class="map-lens" id="map-lens" hidden>
                 <button class="map-lens-backdrop" type="button" data-lens-close aria-label="关闭图谱视图"></button>
+                <svg class="lens-svg" id="lens-svg" viewBox="0 0 900 920" aria-hidden="true"></svg>
+                <div class="lens-hud" id="lens-hud" hidden>
+                  <header class="lens-hud-head">
+                    <div>
+                      <p class="lens-hud-kicker" id="lens-hud-kicker">CHRONOLOGY</p>
+                      <h3 class="lens-hud-title" id="lens-hud-title">桥的年轮</h3>
+                    </div>
+                    <div class="lens-hud-tools">
+                      <span class="lens-hud-hint" id="lens-hud-hint"></span>
+                      <button class="lens-close" type="button" data-lens-close aria-label="关闭图谱视图">×</button>
+                    </div>
+                  </header>
+                  <div class="lens-hud-controls" id="lens-hud-controls">
+                    <div class="lens-panel" data-lens-panel="timeline">
+                      <div class="era-filter-list" id="timeline-steps"></div>
+                    </div>
+                    <div class="lens-panel" data-lens-panel="water" hidden>
+                      <div class="water-system-list" id="water-system-list"></div>
+                      <div class="water-system-detail" id="water-system-detail"></div>
+                    </div>
+                    <div class="lens-panel" data-lens-panel="trivia" hidden>
+                      <div class="lens-trivia-card" id="trivia-active-card"></div>
+                      <div class="lens-trivia-actions">
+                        <button type="button" id="trivia-prev" aria-label="上一条">←</button>
+                        <button type="button" id="trivia-next" aria-label="下一条">→</button>
+                        <button type="button" id="trivia-random">抽一条</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lens-chip-strip" id="lens-chip-strip"></div>
+                </div>
                 <section class="map-lens-card" id="map-lens-card" role="dialog" aria-modal="true" aria-labelledby="map-lens-title">
                   <header class="map-lens-head">
                     <div>
@@ -259,35 +274,6 @@
                       <p class="list-foot"><span id="list-foot-count">—</span> 条记录 · 未落图 = 无坐标 · 无实景 = 桥影示意</p>
                       <div class="panel-note" id="panel-note" aria-hidden="true"></div>
                     </div>
-
-                    <div class="atlas-pane" data-atlas-pane="timeline" hidden>
-                      <div class="year-ring-layout">
-                        <div class="year-ring-panel">
-                          <div class="year-ring" id="year-ring" aria-label="按朝代分层的年轮图"></div>
-                          <p class="year-ring-caption">每一圈是一个年代，圈上的点是一座桥。点一圈，或点右边的年代。</p>
-                        </div>
-                        <div class="year-ring-main">
-                          <p class="pane-note">点一个年代，地图只保留这一朝的桥。</p>
-                          <div class="era-filter-list" id="timeline-steps"></div>
-                          <div class="pane-bridge-list" id="timeline-list"></div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="atlas-pane" data-atlas-pane="water" hidden>
-                      <p class="pane-note">点一条水脉，地图只保留属于它的桥。</p>
-                      <div class="water-system-list" id="water-system-list"></div>
-                      <div class="water-system-detail" id="water-system-detail"></div>
-                      <div class="pane-bridge-list" id="water-bridge-list"></div>
-                    </div>
-
-                    <div class="atlas-pane" data-atlas-pane="trivia" hidden>
-                      <div class="pane-note-row">
-                        <p class="pane-note">点一条冷知识，地图会跳到那座桥。</p>
-                        <button class="text-button" type="button" id="trivia-random">抽一条</button>
-                      </div>
-                      <div class="pane-bridge-list" id="trivia-map-list"></div>
-                    </div>
                   </div>
                 </section>
               </div>
@@ -300,6 +286,7 @@
 
         </div>
       </section>
+      </div>
 
     </div>
 
@@ -311,12 +298,6 @@
       <div class="footer-brand">
         <span class="brand-seal" aria-hidden="true">桥</span>
         <div><strong>桥见平湖</strong><p>以桥为经，以水为纬。</p></div>
-      </div>
-      <div class="footer-links">
-        <a href="#atlas" data-atlas-mode="index">古桥图谱</a>
-        <a href="#atlas" data-atlas-mode="timeline">桥的年轮</a>
-        <a href="#atlas" data-atlas-mode="water">水脉谱</a>
-        <a href="#atlas" data-atlas-mode="trivia">冷知识</a>
       </div>
       <p class="footer-note">地图底图 © DataV.GeoAtlas · 照片版权归原网站及原作者</p>
     </div>
