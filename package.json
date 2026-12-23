@@ -2,7 +2,7 @@
   "name": "qiaojian-pinghu",
   "version": "1.0.0",
   "private": true,
-  "description": "桥见平湖：嘉兴平湖古桥分布与介绍的数字人文网站",
+  "description": "桥见嘉兴：嘉兴古桥分布与介绍的数字人文网站",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",

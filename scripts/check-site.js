@@ -135,7 +135,7 @@ function main() {
 }
 
 async function finish() {
-  console.log('桥见平湖 · 项目自检');
+  console.log('桥见嘉兴 · 项目自检');
   console.log('='.repeat(48));
   checks.forEach((line) => console.log(line));
   warnings.forEach((message) => console.log(`  ! ${message}`));

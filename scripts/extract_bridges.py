@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-桥见平湖：古桥源数据采集与整理脚本
+桥见嘉兴：古桥源数据采集与整理脚本
 ====================================
 
 流程：
@@ -749,7 +749,7 @@ def main() -> None:
     if not SOURCES_FILE.exists():
         raise SystemExit(f"找不到来源清单：{SOURCES_FILE}")
 
-    log("桥见平湖 · 数据管线")
+    log("桥见嘉兴 · 数据管线")
     log("=" * 52)
     seed = read_json(CURATED)
     existing_ids = {bridge.get("id") for bridge in seed["bridges"]}

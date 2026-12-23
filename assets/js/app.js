@@ -1,5 +1,5 @@
 /* =========================================================
-   桥见平湖 · application
+   桥见嘉兴 · application
    Vanilla JavaScript. All bridge facts come from data/bridges.json.
    ========================================================= */
 'use strict';
@@ -39,6 +39,7 @@ const state = {
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sceneTransitionTimer = null;
 
 document.addEventListener('DOMContentLoaded', init);
 
@@ -67,6 +68,7 @@ async function loadData() {
 
   const data = await bridgeResponse.json();
   state.data = data;
+  const waterSystemNames = new Map((data.meta?.waterSystems || []).map((system) => [system.id, system.name || '']));
   state.bridges = data.bridges.map((bridge) => ({
     ...bridge,
     searchText: [
@@ -78,7 +80,8 @@ async function loadData() {
       bridge.location?.town || '',
       bridge.location?.village || '',
       bridge.county || bridge.location?.county || '',
-      bridge.location?.waterway || '',
+      bridge.location?.waterway && bridge.location.waterway !== '河道待考' ? bridge.location.waterway : '',
+      waterSystemNames.get(bridge.location?.waterSystem) || '',
       bridge.architecture?.type || '',
       ...(bridge.tags || [])
     ].join(' ').toLowerCase()
@@ -135,10 +138,31 @@ function setSceneView(view, options = {}) {
     header.classList.toggle('is-inverted', map);
   }
   if (!map) {
+    window.clearTimeout(sceneTransitionTimer);
+    document.body.classList.remove('scene-transitioning');
+    closeMapPopover();
+    closeMapInspector();
+    hideMapTip();
     closeMapLens();
     setAtlasImmersive(false);
   }
   if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function transitionSceneToMap() {
+  if (state.sceneView === 'map') return;
+  if (reducedMotion) {
+    setSceneView('map');
+    return;
+  }
+  window.clearTimeout(sceneTransitionTimer);
+  document.body.classList.remove('scene-transitioning');
+  void document.body.offsetWidth;
+  document.body.classList.add('scene-transitioning');
+  setSceneView('map');
+  sceneTransitionTimer = window.setTimeout(() => {
+    document.body.classList.remove('scene-transitioning');
+  }, 1120);
 }
 
 function setupGlobalEvents() {
@@ -146,6 +170,12 @@ function setupGlobalEvents() {
   window.addEventListener('popstate', () => handleRoute(false));
 
   document.addEventListener('click', (event) => {
+    const bridgeLink = event.target.closest('a[href^="#bridge/"]');
+    if (bridgeLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      openBridgeWithTransition(bridgeLink.getAttribute('href'));
+      return;
+    }
     const modeLink = event.target.closest('a[data-atlas-mode]');
     if (modeLink && !$('#home-view').hidden) {
       event.preventDefault();
@@ -160,7 +190,8 @@ function setupGlobalEvents() {
     const href = link.getAttribute('href');
     if (!PAGE_HASHES.includes(href)) return;
     event.preventDefault();
-    setSceneView(href === '#atlas' ? 'map' : 'home');
+    if (href === '#atlas') transitionSceneToMap();
+    else setSceneView('home');
     window.history.pushState(null, '', href);
   });
 
@@ -296,7 +327,7 @@ function handleRoute(initial = false) {
     return;
   }
   setPage('home');
-  document.title = '桥见平湖 · 数字古桥志';
+  document.title = '桥见嘉兴';
   setSceneView(hash === '#atlas' ? 'map' : 'home');
 }
 
@@ -309,15 +340,81 @@ function showDetail(id, options = {}) {
   }
   setPage('detail');
   renderDetail(bridge);
+  setupDetailReveal();
   const header = $('#site-header');
   if (header) {
-    header.classList.add('is-inverted', 'is-scrolled');
+    header.classList.remove('is-inverted', 'is-scrolled');
   }
-  document.title = `${bridge.name} · 桥见平湖`;
+  document.title = `${bridge.name} · 桥见嘉兴`;
   window.scrollTo({ top: 0, behavior: 'auto' });
   if (!options.silent) {
     $('#detail-view h1')?.focus({ preventScroll: true });
   }
+}
+
+function openBridgeWithTransition(href) {
+  const id = decodeURIComponent(String(href || '').replace('#bridge/', ''));
+  const bridge = state.bridgeById.get(id);
+  if (!bridge) {
+    window.location.hash = href || '#atlas';
+    return;
+  }
+  if (reducedMotion) {
+    window.history.pushState(null, '', href);
+    showDetail(id);
+    return;
+  }
+  if (document.body.classList.contains('bridge-transitioning')) return;
+  const overlay = $('#console-transition');
+  const title = $('#console-transition-title');
+  if (!overlay) {
+    window.history.pushState(null, '', href);
+    showDetail(id);
+    return;
+  }
+  if (title) title.textContent = bridge.name;
+  document.body.classList.add('bridge-transitioning');
+  closeMapPopover();
+  closeMapInspector();
+  hideMapTip();
+  overlay.hidden = false;
+  overlay.classList.remove('is-open', 'is-leaving');
+  void overlay.offsetWidth;
+  overlay.classList.add('is-open');
+  window.setTimeout(() => {
+    window.history.pushState(null, '', href);
+    showDetail(id, { silent: true });
+    overlay.classList.add('is-leaving');
+    window.setTimeout(() => {
+      overlay.hidden = true;
+      overlay.classList.remove('is-open', 'is-leaving');
+      document.body.classList.remove('bridge-transitioning');
+    }, 780);
+  }, 620);
+}
+
+function setupDetailReveal() {
+  const nodes = $$('#detail-view .detail-section, #detail-view .detail-pager');
+  if (!nodes.length) return;
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    nodes.forEach((node) => node.classList.add('detail-reveal', 'is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  nodes.forEach((node) => {
+    node.classList.add('detail-reveal');
+    observer.observe(node);
+  });
+  window.setTimeout(() => {
+    nodes.forEach((node) => node.classList.add('is-visible'));
+  }, 1800);
 }
 
 /* ---------------------------------------------------------
@@ -328,10 +425,6 @@ function renderGlobalMeta() {
   const stats = state.data.meta.stats;
   $('#header-count').textContent = `${stats.total} 桥 · ${stats.waterSystems} 水脉`;
   $('#footer-hash').textContent = `DATASET / ${state.data.meta.datasetHash}`;
-  const note = $('.hero-note');
-  if (note) {
-    note.textContent = '从平湖出发，沿地图走到嘉兴七县市。';
-  }
 }
 
 function renderHero() {
@@ -909,7 +1002,7 @@ function renderWaterPane() {
       <div class="water-system-group-list">${systems.map((system) => {
         const active = state.waterSystemFilter === system.id;
         return `<button class="lens-water-pill ${active ? 'is-active' : ''}" type="button" data-water-system="${escapeAttr(system.id)}" aria-pressed="${active}" title="${escapeAttr(system.name)}">
-          <i style="--system-color:${escapeAttr(system.color)}"></i><span>${escapeHtml(system.shortName || waterSystemShortName(system.name))}</span><em>${counts.get(system.id) || 0}</em>
+          <i style="--system-color:${escapeAttr(system.color)}"></i><span>${escapeHtml(system.name || system.shortName || waterSystemShortName(system.name))}</span><em>${counts.get(system.id) || 0}</em>
         </button>`;
       }).join('')}</div>
     </div>`;
@@ -1377,7 +1470,7 @@ function buildWaterRoutes() {
     const manualRoute = manual.get(system.id);
     return {
       system,
-      label: system.shortName || waterSystemShortName(system.name),
+      label: system.name || system.shortName || waterSystemShortName(system.name),
       color: system.color || '#8b9d90',
       points: manualRoute ? manualRoute.points : generatedWaterRoute(bridges),
       bridges,
@@ -1386,26 +1479,113 @@ function buildWaterRoutes() {
   }).filter((route) => route.points.length > 1);
 }
 
+function waterSystemForBridge(bridge) {
+  if (!bridge?.location?.waterSystem) return null;
+  return state.waterSystems.find((system) => system.id === bridge.location.waterSystem) || null;
+}
+
+function waterwayLabelOf(bridge) {
+  const raw = String(bridge?.location?.waterway || '').trim();
+  if (raw && raw !== '河道待考' && raw !== '待考') return raw;
+  const system = waterSystemForBridge(bridge);
+  return system?.name || system?.shortName || '待考';
+}
+
+function riverGeometry(route, project) {
+  const points = route.points.map(([lng, lat]) => project(lng, lat));
+  let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+  for (let i = 1; i < points.length - 1; i += 1) {
+    const current = points[i];
+    const next = points[i + 1];
+    const mx = (current[0] + next[0]) / 2;
+    const my = (current[1] + next[1]) / 2;
+    d += ` Q${current[0].toFixed(1)} ${current[1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+  }
+  const last = points[points.length - 1];
+  d += ` T${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+  return { d, labelAt: points[Math.floor(points.length / 2)] };
+}
+
 function drawRivers(project) {
   return state.waterRoutes.map((route) => {
-    const points = route.points.map(([lng, lat]) => project(lng, lat));
-    let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
-    for (let i = 1; i < points.length - 1; i += 1) {
-      const current = points[i];
-      const next = points[i + 1];
-      const mx = (current[0] + next[0]) / 2;
-      const my = (current[1] + next[1]) / 2;
-      d += ` Q${current[0].toFixed(1)} ${current[1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
-    }
-    const last = points[points.length - 1];
-    d += ` T${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
-    const labelAt = points[Math.floor(points.length / 2)];
+    const { d, labelAt } = riverGeometry(route, project);
     return `<g class="map-river-group" data-water-system="${escapeAttr(route.system.id)}" data-county="${escapeAttr(route.system.county || '')}" tabindex="0" role="button" aria-label="${escapeAttr(route.system.name)}，打开水脉谱">
-      <path class="map-river-hit" d="${d}" aria-hidden="true"></path>
       <path class="map-river" d="${d}" style="stroke:${escapeAttr(route.color)}"></path><path class="map-river-flow" d="${d}"></path>
-      <text class="map-river-label" x="${labelAt[0] + 7}" y="${labelAt[1] - 5}">${escapeHtml(route.label)}</text>
+      <text class="map-river-label" x="${(labelAt[0] + 7).toFixed(1)}" y="${(labelAt[1] - 5).toFixed(1)}">${escapeHtml(route.label)}</text>
     </g>`;
   }).join('');
+}
+
+function drawRiverHitLayer(project) {
+  return state.waterRoutes.map((route) => {
+    const { d, labelAt } = riverGeometry(route, project);
+    return `<g class="map-river-hit-group" data-water-system="${escapeAttr(route.system.id)}">
+      <path class="map-river-hit" d="${d}" aria-hidden="true"></path>
+      <circle class="map-river-hit-node" cx="${labelAt[0].toFixed(1)}" cy="${labelAt[1].toFixed(1)}" r="16" aria-hidden="true"></circle>
+    </g>`;
+  }).join('');
+}
+
+function drawRiverPins(project) {
+  if (!state.selectedCounty) return '';
+  return state.waterRoutes
+    .filter((route) => route.system.county === state.selectedCounty)
+    .map((route) => {
+      const { labelAt } = riverGeometry(route, project);
+      const anchorEnd = labelAt[0] > 640;
+      const x = anchorEnd ? labelAt[0] - 9 : labelAt[0] + 9;
+      const y = labelAt[1] - 8;
+      const shortLabel = route.system.shortName || waterSystemShortName(route.system.name);
+      return `<g class="map-river-pin" data-water-system="${escapeAttr(route.system.id)}" tabindex="0" role="button" aria-label="${escapeAttr(route.system.name)}，打开水脉谱">
+        <title>${escapeHtml(route.label)}</title>
+        <circle class="map-river-pin-dot" cx="${labelAt[0].toFixed(1)}" cy="${labelAt[1].toFixed(1)}" r="2.6"></circle>
+        <text class="map-river-pin-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchorEnd ? 'end' : 'start'}">${escapeHtml(shortLabel)}</text>
+        <text class="map-river-pin-label-full" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchorEnd ? 'end' : 'start'}">${escapeHtml(route.label)}</text>
+      </g>`;
+    }).join('');
+}
+
+function nearestRiverAtEvent(event) {
+  const svg = $('#bridge-map');
+  const matrix = svg?.getScreenCTM?.();
+  if (!svg || !matrix) return null;
+  const point = svg.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const local = point.matrixTransform(matrix.inverse());
+  let nearest = null;
+  let nearestDistance = Infinity;
+  $$('#map-content .map-river-group .map-river').forEach((path) => {
+    const systemId = path.closest('.map-river-group')?.dataset.waterSystem;
+    if (!systemId) return;
+    const length = path.getTotalLength();
+    if (!length) return;
+    const steps = Math.max(12, Math.min(42, Math.round(length / 12)));
+    for (let i = 0; i <= steps; i += 1) {
+      const sample = path.getPointAtLength((length * i) / steps);
+      const distance = Math.hypot(sample.x - local.x, sample.y - local.y);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = systemId;
+      }
+    }
+  });
+  return nearestDistance <= 36 ? nearest : null;
+}
+
+function countyMarkerAtEvent(event) {
+  const marker = $$('.map-county-marker').find((node) => {
+    const rect = node.getBoundingClientRect();
+    return event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+  });
+  return marker?.dataset.county || null;
+}
+
+function highlightRiverSystem(systemId) {
+  $$('#map-content .map-river-group').forEach((group) => {
+    group.classList.toggle('is-hover', Boolean(systemId) && group.dataset.waterSystem === systemId);
+  });
 }
 
 const FULL_MAP_VIEW = { x: 0, y: 0, w: 900, h: 920 };
@@ -1612,10 +1792,13 @@ function renderMap(options = {}) {
     ${countyPaths}
     ${drawRivers(project)}
     ${countyMarks}
+    ${drawRiverHitLayer(project)}
     ${markers}
+    ${drawRiverPins(project)}
     ${float}
     <text class="map-note" x="26" y="890">JIAXING / SCHEMATIC MAP · NOT FOR NAVIGATION</text>
   `;
+  content.classList.toggle('has-county', Boolean(selectedFeature));
   const searching = Boolean(state.filters.q.trim());
   if (searching) {
     $$('#map-content .map-marker, #map-content .map-cluster').forEach((node) => node.classList.add('is-search-hit'));
@@ -1835,18 +2018,28 @@ function setupMapEvents() {
 
   map.addEventListener('pointerover', (event) => {
     const marker = event.target.closest('.map-marker');
-    if (!marker) return;
-    const bridge = state.bridgeById.get(marker.dataset.id);
-    if (!bridge) return;
-    highlightMapForBridge(bridge.id);
-    showMapTip(bridge, Number(marker.dataset.x), Number(marker.dataset.y));
+    if (marker) {
+      const bridge = state.bridgeById.get(marker.dataset.id);
+      if (!bridge) return;
+      highlightMapForBridge(bridge.id);
+      showMapTip(bridge, Number(marker.dataset.x), Number(marker.dataset.y));
+      return;
+    }
+    const river = event.target.closest('.map-river-hit-group, .map-river-pin');
+    if (river?.dataset.waterSystem) highlightRiverSystem(river.dataset.waterSystem);
   });
   map.addEventListener('pointerout', (event) => {
     if (event.target.closest('.map-marker') && !event.relatedTarget?.closest?.('.map-marker')) {
       hideMapTip();
       highlightMapForBridge(null);
     }
+    const river = event.target.closest('.map-river-hit-group, .map-river-pin');
+    if (river) {
+      const next = event.relatedTarget?.closest?.('.map-river-hit-group, .map-river-pin');
+      if (!next || next.dataset.waterSystem !== river.dataset.waterSystem) highlightRiverSystem(null);
+    }
   });
+  map.addEventListener('pointerleave', () => highlightRiverSystem(null));
   map.addEventListener('focusin', (event) => {
     const marker = event.target.closest('.map-marker');
     if (!marker) return;
@@ -1876,9 +2069,24 @@ function setupMapEvents() {
       focusMapOnPoint(Number(cluster.dataset.x), Number(cluster.dataset.y), 1.55);
       return;
     }
-    const river = event.target.closest('.map-river-group');
+    const riverPin = event.target.closest('.map-river-pin');
+    if (riverPin) {
+      openMapLens('water', { waterSystemId: riverPin.dataset.waterSystem || null });
+      return;
+    }
+    const river = event.target.closest('.map-river-group, .map-river-hit-group');
     if (river) {
-      openMapLens('water', { waterSystemId: river.dataset.waterSystem || null });
+      const coveredCounty = river.classList.contains('map-river-hit-group')
+        ? countyMarkerAtEvent(event)
+        : null;
+      if (coveredCounty) {
+        selectCounty(coveredCounty);
+        return;
+      }
+      const systemId = river.classList.contains('map-river-hit-group')
+        ? (nearestRiverAtEvent(event) || river.dataset.waterSystem || null)
+        : (river.dataset.waterSystem || null);
+      openMapLens('water', { waterSystemId: systemId });
       return;
     }
     const county = event.target.closest('[data-county]');
@@ -1905,7 +2113,7 @@ function setupMapEvents() {
       showClusterPopover(cluster.dataset.ids.split(',').filter(Boolean));
       return;
     }
-    const river = event.target.closest('.map-river-group');
+    const river = event.target.closest('.map-river-group, .map-river-pin');
     if (river) {
       event.preventDefault();
       openMapLens('water', { waterSystemId: river.dataset.waterSystem || null });
@@ -2078,7 +2286,7 @@ function openBridgeInspector(bridge) {
     <div class="map-inspector-body">
       <p class="map-inspector-kicker">${escapeHtml(levelShort(bridge))} · ${escapeHtml(bridge.era?.label || '年代待考')}</p>
       <h4>${escapeHtml(bridge.name)}</h4>
-      <p class="map-inspector-meta">${escapeHtml(bridge.architecture?.type || '形制待考')} · ${escapeHtml(bridge.location?.waterway || '河道待考')}</p>
+      <p class="map-inspector-meta">${escapeHtml(bridge.architecture?.type || '形制待考')} · ${escapeHtml(waterwayLabelOf(bridge))}</p>
       <div class="map-inspector-actions">
         <a href="#bridge/${encodeURIComponent(bridge.id)}">查看桥志 <span>↗</span></a>
         <button type="button" class="map-inspector-reset">回到全图</button>
@@ -2161,7 +2369,7 @@ function renderDetail(bridge) {
         <div class="detail-facts">
           <div class="detail-fact"><span>ERA / 年代</span><strong>${escapeHtml(bridge.era?.label || '待考')}</strong></div>
           <div class="detail-fact"><span>PLACE / 位置</span><strong>${escapeHtml(bridge.location?.town || '待考')} ${escapeHtml(bridge.location?.village || '')}</strong></div>
-          <div class="detail-fact"><span>WATER / 河道</span><strong>${escapeHtml(bridge.location?.waterway || '待考')}</strong></div>
+          <div class="detail-fact"><span>WATER / 水脉</span><strong>${escapeHtml(waterwayLabelOf(bridge))}</strong></div>
           <div class="detail-fact"><span>FORM / 桥型</span><strong>${escapeHtml(bridge.architecture?.type || '待考')}${bridge.architecture?.arches ? ` · ${bridge.architecture.arches}孔` : ''}</strong></div>
           <div class="detail-fact"><span>PROTECTION / 级别</span><strong>${escapeHtml(bridge.protection?.level || '待考')}</strong></div>
           <div class="detail-fact"><span>SOURCE / 核验</span><strong>${escapeHtml(verifyLabel)}</strong></div>
@@ -2460,7 +2668,7 @@ function bridgeScene(bridge) {
       </g>
       <g font-family="monospace" fill="${palette[2]}" opacity=".55">
         <text x="32" y="45" font-size="8" letter-spacing="3">${label}</text>
-        <text x="32" y="62" font-size="7" letter-spacing="1">${escapeHtml(bridge.location?.waterway || bridge.county || 'JIAXING')}</text>
+        <text x="32" y="62" font-size="7" letter-spacing="1">${escapeHtml(waterwayLabelOf(bridge) || bridge.county || 'JIAXING')}</text>
         <text x="868" y="670" font-size="7" text-anchor="end">${escapeHtml(bridge.name)} / ${bridge.era?.year || '—'}</text>
       </g>
     </svg>`;
@@ -2474,8 +2682,8 @@ function architectureDiagram(bridge) {
   const width = 760;
   const height = 310;
   const seed = hashString(bridge.id);
-  const stone = bridge.status === 'uncertain' || bridge.status === 'lost' ? '#9ca69b' : '#bfc7b4';
-  const stroke = '#d3ded5';
+  const stone = bridge.status === 'uncertain' || bridge.status === 'lost' ? '#8d958b' : '#a6ab99';
+  const stroke = '#334a44';
 
   if (isBeam) {
     const openings = Math.max(1, arches || 3);
@@ -2561,11 +2769,11 @@ function architectureDiagram(bridge) {
 
 function dimensionLine(x1, y, x2, y2, label) {
   return `
-    <g stroke="#d7b37d" stroke-width=".7" opacity=".68">
+    <g stroke="#334a44" stroke-width=".7" opacity=".55">
       <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y2}"></line>
       <line x1="${x1}" y1="${y - 4}" x2="${x1}" y2="${y + 4}"></line>
       <line x1="${x2}" y1="${y - 4}" x2="${x2}" y2="${y + 4}"></line>
-      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="#d7b37d" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
+      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="#334a44" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
     </g>`;
 }
 
