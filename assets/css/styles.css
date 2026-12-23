@@ -2000,6 +2000,7 @@ body.map-modal-open{ overflow: hidden; }
   background: rgba(10, 22, 20, .78);
   backdrop-filter: blur(7px);
   opacity: 0;
+  overflow-y: auto;
   transition: opacity .25s var(--ease);
 }
 .map-lightbox[hidden]{ display: none; }
@@ -2007,7 +2008,8 @@ body.map-modal-open{ overflow: hidden; }
 .map-lightbox-card{
   position: relative;
   width: min(840px, 94vw);
-  max-height: 92vh;
+  max-height: calc(100svh - 48px);
+  overflow-y: auto;
   padding: 18px 18px 13px;
   background: var(--paper);
   box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
@@ -2046,7 +2048,7 @@ body.map-modal-open{ overflow: hidden; }
   color: var(--ink);
 }
 .map-lightbox-map{
-  height: min(68vh, 700px);
+  height: min(68vh, 700px, calc(100svh - 190px));
   margin-top: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -2897,7 +2899,7 @@ body.map-immersive .site-header{ display: none; }
 .map-river-hit{
   fill: none;
   stroke: rgba(0, 0, 0, .001);
-  stroke-width: 40;
+  stroke-width: 18;
   pointer-events: stroke;
 }
 .map-river-hit-node{
@@ -3694,6 +3696,7 @@ body:not(.scene-entered) .scene #map-content .map-county{
   place-items: center;
   overflow: hidden;
   color: var(--paper);
+  background-color: #040d0b;
   background:
     radial-gradient(circle at 50% 58%, rgba(73, 111, 99, .3), transparent 42%),
     linear-gradient(160deg, #182b27, #0b1715);
@@ -3764,14 +3767,240 @@ body.bridge-transitioning{ overflow: hidden; }
 @keyframes consoleRule{ to { transform: scaleX(1); } }
 @keyframes consoleBreathe{ 0%, 100%{ opacity: .45; } 50%{ opacity: 1; } }
 
+body.bridge-cinematic .scene .map-toolbar,
+body.bridge-cinematic .scene .map-caption,
+body.bridge-cinematic .scene .map-controls,
+body.bridge-cinematic .scene .map-coord,
+body.bridge-cinematic .scene .map-scale,
+body.bridge-cinematic .scene .map-literature,
+body.bridge-cinematic .scene .atlas-vertical-title{
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+body.bridge-cinematic #bridge-map{ pointer-events: none; }
+body.bridge-cinematic .scene .atlas-section .map-stage::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 14%, rgba(4, 14, 12, .72) 100%);
+  animation: cinematicVignette .45s ease both;
+}
+@keyframes cinematicVignette{ from{ opacity: 0; } to{ opacity: 1; } }
+.map-cinematic-target{ pointer-events: none; }
+.map-cinematic-target-ring{
+  fill: none;
+  stroke: #f0d7a9;
+  stroke-width: .9;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cinematicRing 1.8s ease-out infinite;
+}
+.map-cinematic-target-ring-2{ animation-delay: .55s; }
+.map-cinematic-target-core{
+  fill: #fff0cf;
+  filter: drop-shadow(0 0 7px rgba(240, 215, 169, .9));
+}
+.map-cinematic-target-label{
+  fill: #fff0cf;
+  font-family: var(--serif);
+  font-size: 8px;
+  letter-spacing: .08em;
+  paint-order: stroke;
+  stroke: rgba(5, 16, 14, .92);
+  stroke-width: 3.4px;
+}
+@keyframes cinematicRing{
+  0%{ transform: scale(.45); opacity: .95; }
+  100%{ transform: scale(1.85); opacity: 0; }
+}
+
+.bridge-model-stage{
+  position: fixed;
+  inset: 0;
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  overflow: hidden;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 50% 46%, #1b3d34 0%, #071411 61%, #040d0b 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.bridge-model-stage[hidden]{ display: none; }
+.bridge-model-stage.is-open{ opacity: 1; pointer-events: auto; }
+.bridge-model-grid{
+  position: absolute;
+  inset: 0;
+  opacity: .55;
+  background-image:
+    linear-gradient(rgba(211, 227, 217, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(211, 227, 217, .055) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 75%);
+}
+.bridge-model-head{
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.bridge-model-head span{
+  display: block;
+  color: #d7b37d;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .22em;
+}
+.bridge-model-head strong{
+  display: block;
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.7vw, 48px);
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.2;
+}
+.bridge-model-visual{
+  position: relative;
+  z-index: 2;
+  width: min(920px, 88vw);
+  opacity: 0;
+  transform: translateY(22px) scale(.84);
+  filter: blur(7px);
+  transition: opacity .55s .08s ease, transform .9s .08s cubic-bezier(.22, 1, .36, 1), filter .75s .08s ease;
+}
+.bridge-model-stage.is-open .bridge-model-visual{
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.bridge-model-visual svg{
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 24px rgba(215, 179, 125, .22));
+}
+.bridge-model-meta{
+  position: relative;
+  z-index: 2;
+  color: rgba(242, 238, 228, .55);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.bridge-model-scan{
+  position: absolute;
+  z-index: 3;
+  left: 8%;
+  right: 8%;
+  top: 18%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(240, 215, 169, .72), transparent);
+  box-shadow: 0 0 18px rgba(240, 215, 169, .35);
+  opacity: 0;
+  animation: modelScan 3.4s 1.6s linear infinite;
+}
+@keyframes modelScan{
+  0%{ top: 18%; opacity: 0; }
+  14%{ opacity: .8; }
+  74%{ top: 80%; opacity: .8; }
+  88%, 100%{ top: 80%; opacity: 0; }
+}
+
+.model-grid{ pointer-events: none; }
+.model-pool{ pointer-events: none; }
+.model-face .model-body{
+  fill: #c6aa75;
+  stroke: #f7e4bc;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 12px rgba(240, 215, 169, .18));
+}
+.model-face .model-deck{
+  fill: #d4bd91;
+  stroke: #f7e4bc;
+  stroke-width: 1.1;
+}
+.model-face .model-pier{
+  fill: #9b936f;
+  stroke: #e7d5ae;
+  stroke-width: .9;
+}
+.model-deck-line{
+  fill: none;
+  stroke: #fff0cf;
+  stroke-width: 1.2;
+  opacity: .88;
+}
+.model-depth .model-body,
+.model-depth .model-deck,
+.model-depth .model-pier{
+  fill: rgba(126, 112, 80, .34);
+  stroke: rgba(240, 215, 169, .28);
+}
+.model-reflection{
+  opacity: .15;
+  filter: blur(1px);
+}
+.model-reflection .model-body,
+.model-reflection .model-deck,
+.model-reflection .model-pier{
+  fill: rgba(215, 179, 125, .48);
+  stroke: rgba(255, 240, 207, .32);
+}
+.model-readout{ opacity: .8; }
+.bridge-model-visual .model-face,
+.bridge-model-visual .model-depth,
+.bridge-model-visual .model-reflection{
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: reduce){
+  body.bridge-cinematic .scene .atlas-section .map-stage::after,
+  .map-cinematic-target-ring,
+  .bridge-model-stage,
+  .bridge-model-visual,
+  .bridge-model-scan{
+    animation: none !important;
+    transition: none !important;
+  }
+  .bridge-model-stage{ opacity: 0; }
+}
+
 body.scene-transitioning .scene .hero{
   display: flex;
   visibility: visible;
   pointer-events: none;
   animation: sceneHeroOut .85s cubic-bezier(.4, 0, .2, 1) both;
 }
-.scene-transitioning .scene .atlas-section .map-stage{
-  animation: sceneMapIn 1.05s cubic-bezier(.22, 1, .36, 1) both;
+body.scene-transitioning .scene #map-content .map-county{
+  fill-opacity: 0;
+  stroke: rgba(215, 179, 125, .95);
+  stroke-width: 2.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mapEdgeFlow 1.55s .55s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+body.scene-transitioning #bridge-map{ pointer-events: none; }
+body.scene-transitioning .scene #map-content .map-county-marker,
+body.scene-transitioning .scene #map-content .map-river-group,
+body.scene-transitioning .scene #map-content .map-river-pin,
+body.scene-transitioning .scene #map-content .map-marker,
+body.scene-transitioning .scene #map-content .map-cluster,
+body.scene-transitioning .scene #map-content .map-note{
+  opacity: 0;
+  animation: sceneDetailsIn .65s 1.75s ease both;
 }
 .scene-transitioning .scene .map-toolbar,
 .scene-transitioning .scene .map-caption,
@@ -3781,11 +4010,19 @@ body.scene-transitioning .scene .hero{
 .scene-transitioning .scene .map-literature,
 .scene-transitioning .scene .atlas-vertical-title{
   visibility: visible;
-  animation: sceneChromeIn .6s .34s ease both;
+  animation: sceneChromeIn .6s 1.75s ease both;
 }
 @keyframes sceneHeroOut{
-  from{ opacity: 1; transform: scale(1); filter: blur(0); }
-  to{ opacity: 0; transform: scale(1.035); filter: blur(3px); }
+  from{ opacity: 1; }
+  to{ opacity: 0; }
+}
+@keyframes mapEdgeFlow{
+  0%{ stroke-dashoffset: 1; fill-opacity: 0; }
+  68%{ stroke-dashoffset: 0; fill-opacity: 0; }
+  100%{ stroke-dashoffset: 0; fill-opacity: 1; }
+}
+@keyframes sceneDetailsIn{
+  to{ opacity: 1; }
 }
 @keyframes sceneMapIn{
   from{ opacity: .68; transform: scale(1.08); filter: blur(4px); }
