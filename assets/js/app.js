@@ -497,32 +497,24 @@ function returnToAtlasWithTransition() {
     go();
     return;
   }
-  if (typeof document.startViewTransition === 'function') {
-    detailReturnLock = true;
-    try {
-      const transition = document.startViewTransition(() => new Promise((resolve) => {
-        const finish = () => requestAnimationFrame(() => requestAnimationFrame(resolve));
-        window.addEventListener('hashchange', finish, { once: true });
-        go();
-        window.setTimeout(finish, 700);
-      }));
-      Promise.resolve(transition.finished).finally(() => {
-        detailReturnLock = false;
-      });
-      return;
-    } catch (error) {
-      detailReturnLock = false;
-    }
-  }
   detailReturnLock = true;
-  document.body.classList.add('detail-returning');
+  const veil = document.createElement('div');
+  veil.className = 'detail-return-veil';
+  veil.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(veil);
+  window.requestAnimationFrame(() => veil.classList.add('is-visible'));
   window.setTimeout(() => {
     go();
     window.setTimeout(() => {
-      document.body.classList.remove('detail-returning');
-      detailReturnLock = false;
-    }, 420);
-  }, 220);
+      veil.classList.remove('is-visible');
+      const finish = () => {
+        veil.remove();
+        detailReturnLock = false;
+      };
+      veil.addEventListener('transitionend', finish, { once: true });
+      window.setTimeout(finish, 520);
+    }, 110);
+  }, 240);
 }
 
 function setupDetailReveal() {
@@ -2693,22 +2685,21 @@ function renderDetailF(bridge) {
   ];
   const glanceHtml = glance.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
   const historyHtml = (bridge.history || []).length
-    ? `<div class="detail-f-timeline">${bridge.history.map((paragraph, i) => `
+    ? `<div class="detail-f-timeline">${bridge.history.map((paragraph) => `
         <div class="detail-f-timeline-item">
-          <span>${String(i + 1).padStart(2, '0')}</span>
           <p>${escapeHtml(paragraph)}</p>
         </div>`).join('')}</div>`
     : '<p class="detail-f-empty">暂无沿革记录。</p>';
   const triviaHtml = (bridge.trivia || []).length
-    ? `<div class="detail-f-trivias">${bridge.trivia.map((text, i) => `
-        <div class="detail-f-trivia"><span>${String(i + 1).padStart(2, '0')}</span><p>${escapeHtml(text)}</p></div>`).join('')}</div>`
+    ? `<div class="detail-f-trivias">${bridge.trivia.map((text) => `
+        <div class="detail-f-trivia"><p>${escapeHtml(text)}</p></div>`).join('')}</div>`
     : '<p class="detail-f-empty">暂无冷知识记录。</p>';
   const sourcesHtml = sourceLinks.length
     ? `<div class="detail-f-sources">${sourceLinks.map((source, i) => `
         <a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(source.title)}</a>`).join('')}</div>`
     : '<p class="detail-f-empty">暂无来源记录。</p>';
   const features = (bridge.architecture?.features || []).join(' · ');
-  const defaultTab = (bridge.history || []).length ? 'history' : 'overview';
+  const defaultTab = 'overview';
   const tabs = [
     ['overview', '概览', ''],
     ['scale', '桥的尺度', '01'],
@@ -2753,27 +2744,27 @@ function renderDetailF(bridge) {
         </nav>
         <div class="detail-f-panels">
           <section class="detail-f-panel" id="detail-panel-overview" role="tabpanel" aria-labelledby="detail-tab-overview" data-detail-panel="overview" hidden>
-            <div class="detail-f-kicker">00 / 概览</div>
-            <div class="detail-f-overview-body">
-              <figure class="detail-f-overview-photo">
-                ${isImage
-                  ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="eager">`
-                  : bridgeScene(bridge)}
-                <figcaption>${imageCredit}<small>${imageNote}</small></figcaption>
-              </figure>
-              <div class="detail-f-overview-data">
-                <div class="detail-f-facts">${factsHtml}</div>
-                <div class="detail-f-glance">
-                  <dl>${glanceHtml}</dl>
+              <div class="detail-f-kicker">00 / 概览</div>
+              <div class="detail-f-overview-body">
+                <div class="detail-f-overview-data">
+                  <div class="detail-f-facts">${factsHtml}</div>
+                  <div class="detail-f-glance">
+                    <dl>${glanceHtml}</dl>
+                  </div>
                 </div>
+                <figure class="detail-f-overview-photo">
+                  ${isImage
+                    ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="eager">`
+                    : bridgeScene(bridge)}
+                  <figcaption>${imageCredit}<small>${imageNote}</small></figcaption>
+                </figure>
               </div>
-            </div>
           </section>
           <section class="detail-f-panel" id="detail-panel-scale" role="tabpanel" aria-labelledby="detail-tab-scale" data-detail-panel="scale" hidden>
             <div class="detail-f-kicker">01 / 桥的尺度</div>
             <h2 class="detail-f-h2">桥的尺度</h2>
             <figure class="detail-f-arch">
-              ${architectureDiagram(bridge, true)}
+              ${architectureDiagram(bridge)}
               <figcaption><span>依据桥型、孔数与尺寸数据生成 · 非测绘图</span><span>${escapeHtml(bridge.architecture?.note || '')}</span></figcaption>
             </figure>
             ${archData(bridge, false)}
