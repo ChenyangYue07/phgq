@@ -2658,7 +2658,7 @@ function renderDetailF(bridge) {
         <a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(source.title)}</a>`).join('')}</div>`
     : '<p class="detail-f-empty">暂无来源记录。</p>';
   const features = (bridge.architecture?.features || []).join(' · ');
-  const defaultTab = 'overview';
+  const defaultTab = (bridge.history || []).length ? 'history' : 'overview';
   const tabs = [
     ['overview', '概览', ''],
     ['scale', '桥的尺度', '01'],
@@ -2695,21 +2695,20 @@ function renderDetailF(bridge) {
         </div>
         <h1 class="detail-f-title" tabindex="-1">${escapeHtml(bridge.name)}</h1>
         <p class="detail-f-alias">${bridge.aliases?.length ? `又名 ${bridge.aliases.map(escapeHtml).join(' / ')}` : '无别名记录'} · ${escapeHtml(bridge.era?.label || '年代待考')}</p>
-        <p class="detail-f-summary">${escapeHtml(bridge.summary)}</p>
       </div>
       <div class="detail-f-body">
         <nav class="detail-f-nav" role="tablist" aria-label="桥志章节" aria-orientation="vertical">
           ${tabsHtml}
-          <div class="detail-f-nav-hint">点击切换<br>← → 键切换</div>
+          <div class="detail-f-nav-hint">点击左侧目录切换<br>← → 键快速浏览</div>
         </nav>
         <div class="detail-f-panels">
           <section class="detail-f-panel" id="detail-panel-overview" role="tabpanel" aria-labelledby="detail-tab-overview" data-detail-panel="overview" hidden>
             <div class="detail-f-kicker">00 / 概览</div>
-            <h2 class="detail-f-h2">桥志概览</h2>
+            <h2 class="detail-f-h2">一眼看完</h2>
             <div class="detail-f-facts">${factsHtml}</div>
             <div class="detail-f-overview-bottom">
               <div class="detail-f-glance">
-                <h4>AT A GLANCE / 基本资料</h4>
+                <h4>AT A GLANCE / 一眼</h4>
                 <dl>${glanceHtml}</dl>
               </div>
               <div class="detail-f-credit-block">
@@ -2722,7 +2721,7 @@ function renderDetailF(bridge) {
             <div class="detail-f-kicker">01 / 桥的尺度</div>
             <h2 class="detail-f-h2">桥的尺度</h2>
             <figure class="detail-f-arch">
-              ${architectureDiagram(bridge)}
+              ${architectureDiagram(bridge, true)}
               <figcaption><span>依据桥型、孔数与尺寸数据生成 · 非测绘图</span><span>${escapeHtml(bridge.architecture?.note || '')}</span></figcaption>
             </figure>
             ${archData(bridge, false)}
@@ -2747,16 +2746,10 @@ function renderDetailF(bridge) {
             <div class="detail-f-kicker">05 / 位置与来源</div>
             <h2 class="detail-f-h2">桥在水上的位置</h2>
             <div class="detail-f-location">
-              <div class="detail-f-location-map">
-                <div class="detail-f-map">${miniMap(bridge, true)}</div>
-                <p class="detail-f-map-note">${escapeHtml(bridge.location?.address || '')}${bridge.location?.note ? ` · ${escapeHtml(bridge.location.note)}` : ''}</p>
-              </div>
-              <div class="detail-f-location-sources">
-                <h3 class="detail-f-subhead">SOURCES / 来源</h3>
-                ${sourcesHtml}
-                <h3 class="detail-f-subhead">IMAGE / 图片</h3>
-                <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
-              </div>
+              <div class="detail-f-map">${miniMap(bridge)}</div>
+              <p class="detail-f-map-note">${escapeHtml(bridge.location?.address || '')}${bridge.location?.note ? ` · ${escapeHtml(bridge.location.note)}` : ''}</p>
+              ${sourcesHtml}
+              <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
             </div>
           </section>
         </div>
@@ -2850,29 +2843,25 @@ function formatCoords(bridge) {
   return `${lat}°N / ${lng}°E`;
 }
 
-function miniMap(bridge, plain = false) {
-  return `<div class="mini-location${plain ? ' is-plain' : ''}">
+function miniMap(bridge) {
+  return `<div class="mini-location">
     <button class="mini-map-expand" type="button" data-detail-map-expand aria-label="放大${escapeAttr(bridge.name)}位置图">
       <span aria-hidden="true">⤢</span><span>放大</span>
     </button>
-    ${miniMapSVG(bridge, false, plain)}
+    ${miniMapSVG(bridge)}
     <span class="mini-label">${escapeHtml(bridge.location?.town || '')} / SCHEMATIC</span>
   </div>`;
 }
 
-function miniMapSVG(bridge, focus = false, plain = false) {
+function miniMapSVG(bridge, focus = false) {
   if (!state.projection) return '';
   const selectedCounty = countyNameOf(bridge);
-  const activeFill = plain ? 'rgba(168,131,75,.17)' : 'rgba(215,179,125,.09)';
-  const activeStroke = plain ? 'rgba(168,131,75,.88)' : 'rgba(232,207,158,.82)';
-  const otherFill = plain ? 'rgba(125,147,136,.08)' : 'rgba(137,165,151,.045)';
-  const otherStroke = plain ? 'rgba(23,38,36,.36)' : 'rgba(200,216,204,.3)';
   const countyPaths = countyFeatures().map((feature) => {
     const name = feature.properties?.name || '';
     const active = name === selectedCounty;
     return `<path d="${geometryToPath(feature.geometry, state.projection.project)}"
-      fill="${active ? activeFill : otherFill}"
-      stroke="${active ? activeStroke : otherStroke}"
+      fill="${active ? 'rgba(215,179,125,.09)' : 'rgba(137,165,151,.045)'}"
+      stroke="${active ? 'rgba(232,207,158,.82)' : 'rgba(200,216,204,.3)'}"
       stroke-width="${active ? 1.4 : .8}"></path>`;
   }).join('');
   let point = '';
@@ -2883,10 +2872,10 @@ function miniMapSVG(bridge, focus = false, plain = false) {
     focusX = x;
     focusY = y;
     point = `
-      <line x1="${x}" y1="${y - 55}" x2="${x}" y2="${y - 13}" stroke="${plain ? 'rgba(168,131,75,.8)' : 'rgba(215,179,125,.7)'}" stroke-width=".8" stroke-dasharray="2 2"/>
-      <circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${plain ? 'rgba(168,131,75,.55)' : 'rgba(215,179,125,.5)'}"></circle>
-      <circle cx="${x}" cy="${y}" r="4" fill="${plain ? '#a8834b' : '#d7b37d'}"></circle>
-      <text x="${x + 16}" y="${y + 4}" fill="${plain ? '#a8834b' : '#d7b37d'}" font-size="9" font-family="serif">${escapeHtml(bridge.name)}</text>`;
+      <line x1="${x}" y1="${y - 55}" x2="${x}" y2="${y - 13}" stroke="rgba(215,179,125,.7)" stroke-width=".8" stroke-dasharray="2 2"/>
+      <circle cx="${x}" cy="${y}" r="11" fill="none" stroke="rgba(215,179,125,.5)"></circle>
+      <circle cx="${x}" cy="${y}" r="4" fill="#d7b37d"></circle>
+      <text x="${x + 16}" y="${y + 4}" fill="#d7b37d" font-size="9" font-family="serif">${escapeHtml(bridge.name)}</text>`;
   }
   let viewBox = '0 0 900 920';
   if (focus && focusX != null) {
@@ -2897,7 +2886,7 @@ function miniMapSVG(bridge, focus = false, plain = false) {
     viewBox = `${vx} ${vy} ${zoomW} ${zoomH}`;
   }
   return `<svg viewBox="${viewBox}" role="img" aria-label="${escapeAttr(bridge.name)}位置示意">
-    <rect width="900" height="920" fill="${plain ? 'transparent' : '#172a27'}"></rect>
+    <rect width="900" height="920" fill="#172a27"></rect>
     ${countyPaths}
     ${point}
   </svg>`;
@@ -3121,7 +3110,7 @@ function bridgeModelMarkup(bridge) {
   </svg>`;
 }
 
-function architectureDiagram(bridge) {
+function architectureDiagram(bridge, darkMode = false) {
   const a = bridge.architecture || {};
   const type = a.type || '';
   const isBeam = type.includes('石梁') || type.includes('梁式') || type.includes('石板') || type.includes('平板');
@@ -3129,8 +3118,10 @@ function architectureDiagram(bridge) {
   const width = 760;
   const height = 310;
   const seed = hashString(bridge.id);
-  const stone = bridge.status === 'uncertain' || bridge.status === 'lost' ? '#8d958b' : '#a6ab99';
-  const stroke = '#334a44';
+  const stone = darkMode
+    ? (bridge.status === 'uncertain' || bridge.status === 'lost' ? '#4a5951' : '#52685e')
+    : (bridge.status === 'uncertain' || bridge.status === 'lost' ? '#8d958b' : '#a6ab99');
+  const stroke = darkMode ? '#d7c6a5' : '#334a44';
 
   if (isBeam) {
     const openings = Math.max(1, arches || 3);
@@ -3152,7 +3143,7 @@ function architectureDiagram(bridge) {
           <text x="${left}" y="133">DECK / 石梁桥面</text>
           <text x="${right}" y="285" text-anchor="end">WATERLINE</text>
         </g>
-        ${dimensionLine(left, 86, right, 86, a.lengthM ? `${a.lengthM} m` : 'longitudinal section')}
+        ${dimensionLine(left, 86, right, 86, a.lengthM ? `${a.lengthM} m` : 'longitudinal section', stroke)}
         ${piers.map((x, i) => `<text x="${x}" y="278" font-family="monospace" font-size="7" fill="${stroke}" opacity=".55" text-anchor="middle">P${i + 1}</text>`).join('')}
         <text x="35" y="32" font-family="serif" font-size="14" fill="${stroke}">${escapeHtml(bridge.name)} · ${escapeHtml(type)}</text>
         <text x="725" y="32" text-anchor="end" font-family="monospace" font-size="7" fill="${stroke}" opacity=".55">ELEVATION / NOT TO SCALE</text>
@@ -3194,7 +3185,7 @@ function architectureDiagram(bridge) {
         <g stroke="${stroke}" stroke-width="1" opacity=".5">
           <path d="M70 252h620" stroke-dasharray="2 4"></path>
         </g>
-        ${dimensionLine(70, 72, 690, 72, a.lengthM ? `${a.lengthM} m` : 'length / n.a.')}
+        ${dimensionLine(70, 72, 690, 72, a.lengthM ? `${a.lengthM} m` : 'length / n.a.', stroke)}
         <g fill="${stroke}" opacity=".7" font-family="monospace" font-size="8">
           <text x="225" y="121" text-anchor="middle">聚秀桥</text>
           <text x="535" y="121" text-anchor="middle">常丰桥</text>
@@ -3246,7 +3237,7 @@ function architectureDiagram(bridge) {
       <g stroke="${stroke}" stroke-width="1" opacity=".5">
         <path d="M70 252h620" stroke-dasharray="2 4"></path>
       </g>
-      ${dimensionLine(70, 72, 690, 72, lengthLabel)}
+      ${dimensionLine(70, 72, 690, 72, lengthLabel, stroke)}
       ${centers.map((x) => `<line x1="${x}" y1="${base + 17}" x2="${x}" y2="275" stroke="${stroke}" stroke-width=".7" stroke-dasharray="2 3" opacity=".5"></line>`).join('')}
       <g fill="${stroke}" font-family="monospace" font-size="8" opacity=".68">
         <text x="35" y="31" font-family="serif" font-size="14">${escapeHtml(bridge.name)} · ${escapeHtml(type)}</text>
@@ -3262,13 +3253,13 @@ function architectureDiagram(bridge) {
     </svg>`;
 }
 
-function dimensionLine(x1, y, x2, y2, label) {
+function dimensionLine(x1, y, x2, y2, label, color = '#334a44') {
   return `
-    <g stroke="#334a44" stroke-width=".7" opacity=".55">
+    <g stroke="${color}" stroke-width=".7" opacity=".55">
       <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y2}"></line>
       <line x1="${x1}" y1="${y - 4}" x2="${x1}" y2="${y + 4}"></line>
       <line x1="${x2}" y1="${y - 4}" x2="${x2}" y2="${y + 4}"></line>
-      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="#334a44" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
+      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="${color}" font-family="monospace" font-size="8" stroke="none">${escapeHtml(label)}</text>
     </g>`;
 }
 
