@@ -2789,10 +2789,16 @@ function renderDetailF(bridge) {
             <div class="detail-f-kicker">05 / 位置与来源</div>
             <h2 class="detail-f-h2">桥在水上的位置</h2>
             <div class="detail-f-location">
-              <div class="detail-f-map">${miniMap(bridge)}</div>
-              <p class="detail-f-map-note">${escapeHtml(bridge.location?.address || '')}${bridge.location?.note ? ` · ${escapeHtml(bridge.location.note)}` : ''}</p>
-              ${sourcesHtml}
-              <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
+              <div class="detail-f-location-map">
+                <div class="detail-f-map">${miniMap(bridge, true)}</div>
+                <p class="detail-f-map-note">${escapeHtml(bridge.location?.address || '')}${bridge.location?.note ? ` · ${escapeHtml(bridge.location.note)}` : ''}</p>
+              </div>
+              <div class="detail-f-location-sources">
+                <h3 class="detail-f-subhead">SOURCES / 来源</h3>
+                ${sourcesHtml}
+                <h3 class="detail-f-subhead">IMAGE / 图片</h3>
+                <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
+              </div>
             </div>
           </section>
         </div>
@@ -2886,25 +2892,29 @@ function formatCoords(bridge) {
   return `${lat}°N / ${lng}°E`;
 }
 
-function miniMap(bridge) {
-  return `<div class="mini-location">
+function miniMap(bridge, plain = false) {
+  return `<div class="mini-location${plain ? ' is-plain' : ''}">
     <button class="mini-map-expand" type="button" data-detail-map-expand aria-label="放大${escapeAttr(bridge.name)}位置图">
       <span aria-hidden="true">⤢</span><span>放大</span>
     </button>
-    ${miniMapSVG(bridge)}
+    ${miniMapSVG(bridge, false, plain)}
     <span class="mini-label">${escapeHtml(bridge.location?.town || '')} / SCHEMATIC</span>
   </div>`;
 }
 
-function miniMapSVG(bridge, focus = false) {
+function miniMapSVG(bridge, focus = false, plain = false) {
   if (!state.projection) return '';
   const selectedCounty = countyNameOf(bridge);
+  const activeFill = plain ? 'rgba(168,131,75,.17)' : 'rgba(215,179,125,.09)';
+  const activeStroke = plain ? 'rgba(168,131,75,.88)' : 'rgba(232,207,158,.82)';
+  const otherFill = plain ? 'rgba(125,147,136,.08)' : 'rgba(137,165,151,.045)';
+  const otherStroke = plain ? 'rgba(23,38,36,.36)' : 'rgba(200,216,204,.3)';
   const countyPaths = countyFeatures().map((feature) => {
     const name = feature.properties?.name || '';
     const active = name === selectedCounty;
     return `<path d="${geometryToPath(feature.geometry, state.projection.project)}"
-      fill="${active ? 'rgba(215,179,125,.09)' : 'rgba(137,165,151,.045)'}"
-      stroke="${active ? 'rgba(232,207,158,.82)' : 'rgba(200,216,204,.3)'}"
+      fill="${active ? activeFill : otherFill}"
+      stroke="${active ? activeStroke : otherStroke}"
       stroke-width="${active ? 1.4 : .8}"></path>`;
   }).join('');
   let point = '';
@@ -2915,10 +2925,10 @@ function miniMapSVG(bridge, focus = false) {
     focusX = x;
     focusY = y;
     point = `
-      <line x1="${x}" y1="${y - 55}" x2="${x}" y2="${y - 13}" stroke="rgba(215,179,125,.7)" stroke-width=".8" stroke-dasharray="2 2"/>
-      <circle cx="${x}" cy="${y}" r="11" fill="none" stroke="rgba(215,179,125,.5)"></circle>
-      <circle cx="${x}" cy="${y}" r="4" fill="#d7b37d"></circle>
-      <text x="${x + 16}" y="${y + 4}" fill="#d7b37d" font-size="9" font-family="serif">${escapeHtml(bridge.name)}</text>`;
+      <line x1="${x}" y1="${y - 55}" x2="${x}" y2="${y - 13}" stroke="${plain ? 'rgba(168,131,75,.8)' : 'rgba(215,179,125,.7)'}" stroke-width=".8" stroke-dasharray="2 2"/>
+      <circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${plain ? 'rgba(168,131,75,.55)' : 'rgba(215,179,125,.5)'}"></circle>
+      <circle cx="${x}" cy="${y}" r="4" fill="${plain ? '#a8834b' : '#d7b37d'}"></circle>
+      <text x="${x + 16}" y="${y + 4}" fill="${plain ? '#a8834b' : '#d7b37d'}" font-size="9" font-family="serif">${escapeHtml(bridge.name)}</text>`;
   }
   let viewBox = '0 0 900 920';
   if (focus && focusX != null) {
@@ -2929,7 +2939,7 @@ function miniMapSVG(bridge, focus = false) {
     viewBox = `${vx} ${vy} ${zoomW} ${zoomH}`;
   }
   return `<svg viewBox="${viewBox}" role="img" aria-label="${escapeAttr(bridge.name)}位置示意">
-    <rect width="900" height="920" fill="#172a27"></rect>
+    <rect width="900" height="920" fill="${plain ? 'transparent' : '#172a27'}"></rect>
     ${countyPaths}
     ${point}
   </svg>`;
