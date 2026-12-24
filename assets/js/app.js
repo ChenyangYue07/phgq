@@ -3372,3 +3372,60 @@ function showFatal(error) {
       <pre style="margin-top:24px;padding:16px;background:#172624;color:#d7e2d8;text-align:left;font-size:11px;overflow:auto">python scripts/extract_bridges.py\nnpm start\n# http://localhost:4173</pre>
     </section>`;
 }
+
+// Keep photo, location and sources in a persistent right rail on bridge records.
+function arrangeBridgeDetail() {
+  const detail = document.querySelector('.detail-f');
+  if (!detail || detail.dataset.twoColumnReady) return;
+  const body = detail.querySelector('.detail-f-body');
+  const nav = body && body.querySelector('.detail-f-nav');
+  const panels = body && body.querySelector('.detail-f-panels');
+  if (!body || !nav || !panels) return;
+  const main = document.createElement('div');
+  main.className = 'detail-f-main';
+  body.insertBefore(main, nav);
+  main.append(nav, panels);
+  const aside = document.createElement('aside');
+  aside.className = 'detail-f-aside';
+  aside.setAttribute('aria-label', '图片、位置与来源');
+  const photo = panels.querySelector('.detail-f-overview-photo');
+  if (photo) aside.append(photo);
+  const locationPanel = panels.querySelector('[data-detail-panel=location]');
+  const location = locationPanel && locationPanel.querySelector('.detail-f-location-map');
+  const sources = locationPanel && locationPanel.querySelector('.detail-f-location-sources');
+  if (location) {
+    const section = document.createElement('section');
+    section.className = 'detail-f-aside-location';
+    const heading = document.createElement('h3');
+    heading.className = 'detail-f-subhead';
+    heading.textContent = 'LOCATION / 位置';
+    section.append(heading, location);
+    aside.append(section);
+  }
+  if (sources) {
+    const section = document.createElement('section');
+    section.className = 'detail-f-aside-sources';
+    section.append(sources);
+    aside.append(section);
+  }
+  if (locationPanel) locationPanel.remove();
+  const locationTab = panels.parentElement.querySelector('[data-detail-tab=location]');
+  if (locationTab) locationTab.remove();
+  body.append(aside);
+  detail.dataset.twoColumnReady = 'true';
+}
+const bridgeDetailObserver = new MutationObserver(arrangeBridgeDetail);
+bridgeDetailObserver.observe(document.querySelector('#detail-view') || document.body, { childList: true, subtree: true });
+arrangeBridgeDetail();
+
+// County view keeps river lines but hides waterway names and pins.
+function drawRivers(project) {
+  return state.waterRoutes.map((route) => {
+    const geometry = riverGeometry(route, project);
+    const d = geometry.d;
+    const point = geometry.labelAt;
+    const label = state.selectedCounty ? '' : '<text class="map-river-label" x="' + (point[0] + 7).toFixed(1) + '" y="' + (point[1] - 5).toFixed(1) + '">' + escapeHtml(route.label) + '</text>';
+    return '<g class="map-river-group" data-water-system="' + escapeAttr(route.system.id) + '" data-county="' + escapeAttr(route.system.county || '') + '" tabindex="0" role="button" aria-label="' + escapeAttr(route.system.name) + '，打开水脉谱"><path class="map-river" d="' + d + '" style="stroke:' + escapeAttr(route.color) + '"></path><path class="map-river-flow" d="' + d + '"></path>' + label + '</g>';
+  }).join('');
+}
+function drawRiverPins() { return ''; }
