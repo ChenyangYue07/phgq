@@ -3429,3 +3429,6 @@ function drawRivers(project) {
   }).join('');
 }
 function drawRiverPins() { return ''; }
+
+const oldLocationTabIndex = detailTabOrder.indexOf('location');
+if (oldLocationTabIndex >= 0) detailTabOrder.splice(oldLocationTabIndex, 1);
