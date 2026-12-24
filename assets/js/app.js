@@ -352,12 +352,6 @@ function showDetail(id, options = {}) {
   }
 }
 
-function clearBridgeCinematic() {
-  document.body.classList.remove('bridge-cinematic');
-  $$('#map-content .map-cinematic-target').forEach((node) => node.remove());
-  $$('#map-content .map-marker.is-selected').forEach((marker) => marker.classList.remove('is-selected'));
-}
-
 function hideBridgeModelStage() {
   const stage = $('#bridge-model-stage');
   if (!stage || stage.hidden) return;
@@ -387,74 +381,6 @@ function showBridgeModelStage(bridge, done) {
   window.setTimeout(done, 950);
 }
 
-function focusBridgeForCinematic(bridge, done) {
-  if (!state.projection || bridge.location?.lat == null || bridge.location?.lng == null) {
-    done();
-    return;
-  }
-  const [x, y] = state.projection.project(bridge.location.lng, bridge.location.lat);
-  document.body.classList.add('bridge-cinematic');
-  closeMapPopover();
-  closeMapInspector();
-  hideMapTip();
-  $$('#map-content .map-marker').forEach((marker) => {
-    marker.classList.toggle('is-selected', marker.dataset.id === bridge.id);
-  });
-  const content = $('#map-content');
-  content?.insertAdjacentHTML('beforeend', `<g class="map-cinematic-target" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-    <circle class="map-cinematic-target-ring" r="14"></circle>
-    <circle class="map-cinematic-target-ring map-cinematic-target-ring-2" r="14"></circle>
-    <circle class="map-cinematic-target-core" r="3"></circle>
-    <text class="map-cinematic-target-label" x="17" y="-20">${escapeHtml(bridge.name)}</text>
-  </g>`);
-  const currentWidth = Math.max(240, state.mapView?.w || 900);
-  const targetWidth = Math.min(currentWidth, 235);
-  const factor = Math.pow(targetWidth / currentWidth, 1 / 3);
-  const widths = [1, 2, 3].map((step) => currentWidth * Math.pow(factor, step));
-  const starts = [0, 440, 800];
-  const durations = [440, 360, 340];
-  widths.forEach((width, index) => {
-    window.setTimeout(() => {
-      animateMapView(clampMapView(x, y, width), durations[index]);
-    }, starts[index]);
-  });
-  window.setTimeout(() => {
-    applyMapView(clampMapView(x, y, widths[2]));
-    done();
-  }, 1220);
-}
-
-function startConsoleOverlay(id, href, bridge) {
-  const overlay = $('#console-transition');
-  const title = $('#console-transition-title');
-  if (!overlay) {
-    window.history.pushState(null, '', href);
-    showDetail(id);
-    return;
-  }
-  if (title) title.textContent = bridge.name;
-  document.body.classList.add('bridge-transitioning');
-  closeMapPopover();
-  closeMapInspector();
-  hideMapTip();
-  overlay.hidden = false;
-  overlay.classList.remove('is-open', 'is-leaving');
-  void overlay.offsetWidth;
-  overlay.classList.add('is-open');
-  window.setTimeout(() => {
-    window.history.pushState(null, '', href);
-    showDetail(id, { silent: true });
-    clearBridgeCinematic();
-    hideBridgeModelStage();
-    overlay.classList.add('is-leaving');
-    window.setTimeout(() => {
-      overlay.hidden = true;
-      overlay.classList.remove('is-open', 'is-leaving');
-      document.body.classList.remove('bridge-transitioning');
-    }, 780);
-  }, 620);
-}
-
 function openBridgeWithTransition(href) {
   const id = decodeURIComponent(String(href || '').replace('#bridge/', ''));
   const bridge = state.bridgeById.get(id);
@@ -462,25 +388,22 @@ function openBridgeWithTransition(href) {
     window.location.hash = href || '#atlas';
     return;
   }
-  if (reducedMotion) {
-    window.history.pushState(null, '', href);
-    showDetail(id);
-    return;
-  }
   if (document.body.classList.contains('bridge-transitioning')) return;
-  if (!$('#console-transition')) {
+  const fromConsole = !$('#home-view').hidden && state.sceneView === 'map' && !$('#atlas').hidden;
+  if (reducedMotion || !fromConsole || !$('#bridge-model-stage')) {
     window.history.pushState(null, '', href);
     showDetail(id);
-    return;
-  }
-  const fromConsole = !$('#home-view').hidden && state.sceneView === 'map' && !$('#atlas').hidden;
-  if (!fromConsole || bridge.location?.lat == null || bridge.location?.lng == null || !state.projection) {
-    startConsoleOverlay(id, href, bridge);
     return;
   }
   document.body.classList.add('bridge-transitioning');
-  focusBridgeForCinematic(bridge, () => {
-    showBridgeModelStage(bridge, () => startConsoleOverlay(id, href, bridge));
+  closeMapPopover();
+  closeMapInspector();
+  hideMapTip();
+  showBridgeModelStage(bridge, () => {
+    window.history.pushState(null, '', href);
+    showDetail(id, { silent: true });
+    hideBridgeModelStage();
+    document.body.classList.remove('bridge-transitioning');
   });
 }
 
@@ -1661,7 +1584,7 @@ function drawRiverPins(project) {
       const shortLabel = route.system.shortName || waterSystemShortName(route.system.name);
       return `<g class="map-river-pin" data-water-system="${escapeAttr(route.system.id)}" tabindex="0" role="button" aria-label="${escapeAttr(route.system.name)}，打开水脉谱">
         <title>${escapeHtml(route.label)}</title>
-        <circle class="map-river-pin-dot" cx="${labelAt[0].toFixed(1)}" cy="${labelAt[1].toFixed(1)}" r="2.6"></circle>
+        <line class="map-river-pin-leader" x1="${labelAt[0].toFixed(1)}" y1="${labelAt[1].toFixed(1)}" x2="${(labelAt[0] + (anchorEnd ? -5 : 5)).toFixed(1)}" y2="${(labelAt[1] - 5).toFixed(1)}"></line>
         <text class="map-river-pin-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchorEnd ? 'end' : 'start'}">${escapeHtml(shortLabel)}</text>
         <text class="map-river-pin-label-full" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchorEnd ? 'end' : 'start'}">${escapeHtml(route.label)}</text>
       </g>`;
@@ -1902,7 +1825,7 @@ function renderMap(options = {}) {
     const [x, y] = project(bridge.location.lng, bridge.location.lat);
     return { bridge, x, y };
   });
-  const clusters = clusterPoints(points, 25);
+  const clusters = clusterPoints(points, 1);
   const markers = clusters.map((cluster) => (
     cluster.items.length === 1
       ? singleMarker(cluster.items[0], cluster.x, cluster.y)
@@ -2971,7 +2894,7 @@ function architectureDiagram(bridge) {
       ${centers.map((x) => `<line x1="${x}" y1="${base + 17}" x2="${x}" y2="275" stroke="${stroke}" stroke-width=".7" stroke-dasharray="2 3" opacity=".5"></line>`).join('')}
       <g fill="${stroke}" font-family="monospace" font-size="8" opacity=".68">
         <text x="35" y="31" font-family="serif" font-size="14">${escapeHtml(bridge.name)} · ${escapeHtml(type)}</text>
-        <text x="725" y="31" text-anchor="end">${escapeHtml(riseLabel)}</text>
+        <text x="709" y="201" text-anchor="start" font-size="7">${escapeHtml(riseLabel)}</text>
         <text x="35" y="286">${escapeHtml(a.features?.[0] || '拱券')}</text>
         <text x="725" y="286" text-anchor="end">${arches || '—'} ARCHES / ELEVATION</text>
       </g>
