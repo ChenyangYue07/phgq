@@ -210,6 +210,7 @@ function setupGlobalEvents() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       if (state.projection && !$('#home-view').hidden) renderMap();
+      if (document.body.classList.contains('detail-page')) fitDetailToOneScreen();
     }, 260);
   }, { passive: true });
 
@@ -299,6 +300,9 @@ function setupAtlasChrome() {
 function setPage(view) {
   const home = $('#home-view');
   const detail = $('#detail-view');
+  const detailMode = view === 'detail';
+  document.body.classList.toggle('detail-page', detailMode);
+  document.documentElement.classList.toggle('detail-page', detailMode);
   if (view !== 'detail') closeDetailMap();
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
@@ -341,6 +345,8 @@ function showDetail(id, options = {}) {
   setPage('detail');
   renderDetail(bridge);
   setupDetailReveal();
+  window.requestAnimationFrame(fitDetailToOneScreen);
+  if (document.fonts?.ready) document.fonts.ready.then(fitDetailToOneScreen);
   const header = $('#site-header');
   if (header) {
     header.classList.remove('is-inverted', 'is-scrolled');
@@ -350,6 +356,33 @@ function showDetail(id, options = {}) {
   if (!options.silent) {
     $('#detail-view h1')?.focus({ preventScroll: true });
   }
+}
+
+function fitDetailToOneScreen() {
+  if (!document.body.classList.contains('detail-page')) return;
+  const view = $('#detail-view');
+  const shell = view?.querySelector('.detail-shell');
+  if (!view || !shell) return;
+  const padX = 36;
+  const padY = 20;
+  const availW = Math.max(280, view.clientWidth - padX);
+  const availH = Math.max(220, view.clientHeight - padY);
+  shell.style.transform = 'none';
+  let scale = 0.4;
+  let height = 0;
+  for (let candidate = 1.2; candidate >= 0.4; candidate -= 0.02) {
+    shell.style.width = `${availW / candidate}px`;
+    height = shell.scrollHeight;
+    if (height * candidate <= availH + 1) {
+      scale = candidate;
+      break;
+    }
+  }
+  shell.style.width = `${availW / scale}px`;
+  height = shell.scrollHeight;
+  const y = Math.max(0, (availH - height * scale) / 2);
+  shell.style.transform = `translate(0px, ${y}px) scale(${scale})`;
+  shell.dataset.detailScale = scale.toFixed(3);
 }
 
 function hideBridgeModelStage() {
@@ -2737,6 +2770,7 @@ function bridgeModelMarkup(bridge) {
   const mid = 380;
   let mask = '';
   let front = '';
+  const twin = a.form === 'twin';
   if (isBeam) {
     const deckY = 158;
     const deckH = 16;
@@ -2748,6 +2782,25 @@ function bridgeModelMarkup(bridge) {
       <rect class="model-deck" x="${left}" y="${deckY}" width="${right - left}" height="${deckH}" rx="3"></rect>
       <path class="model-deck-line" d="M${left} ${deckY}H${right}"></path>
       ${piers}`;
+  } else if (twin) {
+    const leftMask = `modelMaskLeft-${safeId}`;
+    const rightMask = `modelMaskRight-${safeId}`;
+    const leftBody = `M${left} ${waterY} L${left} 190 Q229 132 380 190 L380 ${waterY} Z`;
+    const rightBody = `M380 ${waterY} L380 190 Q531 132 ${right} 190 L${right} ${waterY} Z`;
+    mask = `
+      <mask id="${leftMask}">
+        <rect width="760" height="380" fill="#fff"></rect>
+        <ellipse cx="229" cy="${waterY + 4}" rx="68" ry="110" fill="#000"></ellipse>
+      </mask>
+      <mask id="${rightMask}">
+        <rect width="760" height="380" fill="#fff"></rect>
+        <ellipse cx="531" cy="${waterY + 4}" rx="68" ry="110" fill="#000"></ellipse>
+      </mask>`;
+    front = `
+      <g mask="url(#${leftMask})"><path class="model-body" d="${leftBody}"></path></g>
+      <g mask="url(#${rightMask})"><path class="model-body" d="${rightBody}"></path></g>
+      <path class="model-deck-line" d="M${left} 190 Q229 132 380 190"></path>
+      <path class="model-deck-line" d="M380 190 Q531 132 ${right} 190"></path>`;
   } else {
     const rise = spans === 1 ? 170 : spans <= 3 ? 150 : spans <= 5 ? 125 : 100;
     const topY = waterY - rise;
@@ -2772,6 +2825,7 @@ function bridgeModelMarkup(bridge) {
       </g>
       <path class="model-deck-line" d="M${left} ${sideY} Q${mid} ${topY} ${right} ${sideY}"></path>`;
   }
+  const modelKind = isBeam ? 'BEAM' : twin ? 'TWIN ARCH' : 'ARCH';
   return `<svg viewBox="0 0 760 380" role="img" aria-label="${escapeAttr(bridge.name)}桥体模型">
     <defs>
       ${mask}
@@ -2804,9 +2858,9 @@ function bridgeModelMarkup(bridge) {
       <path d="M190 322H570" stroke="url(#modelWater-${safeId})" stroke-width=".6" opacity=".4"></path>
     </g>
     <g class="model-readout" fill="#d7b37d" font-family="monospace">
-      <text x="28" y="35" font-size="8" letter-spacing="2.2">HOLOGRAPHIC MODEL / ${isBeam ? 'BEAM' : 'ARCH'} · ${spans} ${spans === 1 ? 'SPAN' : 'SPANS'}</text>
+      <text x="28" y="35" font-size="8" letter-spacing="2.2">HOLOGRAPHIC MODEL / ${modelKind} · ${spans} ${spans === 1 ? 'SPAN' : 'SPANS'}</text>
       <text x="732" y="35" font-size="8" text-anchor="end">${escapeHtml(bridge.era?.year || '—')} / ${escapeHtml(bridge.name)}</text>
-      <text x="28" y="356" font-size="7" letter-spacing="1">${escapeHtml(a.type || '形制待考')} · ${spans} 孔</text>
+      <text x="28" y="356" font-size="7" letter-spacing="1">${escapeHtml(a.type || '形制待考')} · ${twin ? '2 座单孔桥' : `${spans} 孔`}</text>
       <text x="732" y="356" font-size="7" letter-spacing="1" text-anchor="end">${escapeHtml(waterwayLabelOf(bridge))}</text>
     </g>
   </svg>`;
@@ -2847,6 +2901,54 @@ function architectureDiagram(bridge) {
         ${piers.map((x, i) => `<text x="${x}" y="278" font-family="monospace" font-size="7" fill="${stroke}" opacity=".55" text-anchor="middle">P${i + 1}</text>`).join('')}
         <text x="35" y="32" font-family="serif" font-size="14" fill="${stroke}">${escapeHtml(bridge.name)} · ${escapeHtml(type)}</text>
         <text x="725" y="32" text-anchor="end" font-family="monospace" font-size="7" fill="${stroke}" opacity=".55">ELEVATION / NOT TO SCALE</text>
+      </svg>`;
+  }
+
+  if (a.form === 'twin') {
+    const base = 242;
+    const leftMask = `archLeftMask-${bridge.id.replace(/[^a-z0-9-]/gi, '')}-${seed}`;
+    const rightMask = `archRightMask-${bridge.id.replace(/[^a-z0-9-]/gi, '')}-${seed}`;
+    const leftBody = `M70 ${base} C94 214 170 146 225 134 C280 146 356 214 380 ${base} L380 252 L70 252 Z`;
+    const rightBody = `M380 ${base} C404 214 480 146 535 134 C590 146 666 214 690 ${base} L690 252 L380 252 Z`;
+    const leftDeck = `M70 ${base} C94 214 170 146 225 134 C280 146 356 214 380 ${base}`;
+    const rightDeck = `M380 ${base} C404 214 480 146 535 134 C590 146 666 214 690 ${base}`;
+    return `
+      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttr(bridge.name)}双桥立面示意">
+        <defs>
+          <mask id="${leftMask}">
+            <rect width="${width}" height="${height}" fill="#fff"></rect>
+            <ellipse cx="225" cy="${base + 18}" rx="54" ry="84" fill="#000"></ellipse>
+          </mask>
+          <mask id="${rightMask}">
+            <rect width="${width}" height="${height}" fill="#fff"></rect>
+            <ellipse cx="535" cy="${base + 18}" rx="54" ry="84" fill="#000"></ellipse>
+          </mask>
+        </defs>
+        <line x1="35" y1="${base}" x2="725" y2="${base}" stroke="#93aba4" stroke-width=".8" stroke-dasharray="3 4"></line>
+        <g mask="url(#${leftMask})">
+          <path d="${leftBody}" fill="${stone}" stroke="${stroke}" stroke-width="1.4"></path>
+          <path d="${leftBody}" fill="none" stroke="${stroke}" stroke-width=".7" transform="translate(0 6)" opacity=".35"></path>
+        </g>
+        <g mask="url(#${rightMask})">
+          <path d="${rightBody}" fill="${stone}" stroke="${stroke}" stroke-width="1.4"></path>
+          <path d="${rightBody}" fill="none" stroke="${stroke}" stroke-width=".7" transform="translate(0 6)" opacity=".35"></path>
+        </g>
+        <path d="${leftDeck}" fill="none" stroke="${stroke}" stroke-width=".9" opacity=".7"></path>
+        <path d="${rightDeck}" fill="none" stroke="${stroke}" stroke-width=".9" opacity=".7"></path>
+        <path d="M376 ${base}v10 M384 ${base}v10" stroke="${stroke}" stroke-width="1" opacity=".55"></path>
+        <g stroke="${stroke}" stroke-width="1" opacity=".5">
+          <path d="M70 252h620" stroke-dasharray="2 4"></path>
+        </g>
+        ${dimensionLine(70, 72, 690, 72, a.lengthM ? `${a.lengthM} m` : 'length / n.a.')}
+        <g fill="${stroke}" opacity=".7" font-family="monospace" font-size="8">
+          <text x="225" y="121" text-anchor="middle">聚秀桥</text>
+          <text x="535" y="121" text-anchor="middle">常丰桥</text>
+        </g>
+        <g fill="${stroke}" font-family="monospace" font-size="8" opacity=".68">
+          <text x="35" y="31" font-family="serif" font-size="14">${escapeHtml(bridge.name)} · 两座单孔石拱桥</text>
+          <text x="35" y="286">${escapeHtml(a.features?.[0] || '两桥首尾相接')}</text>
+          <text x="725" y="286" text-anchor="end">2 BRIDGES / 2 SINGLE ARCHES</text>
+        </g>
       </svg>`;
   }
 

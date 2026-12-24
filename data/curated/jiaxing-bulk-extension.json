@@ -8,8 +8,8 @@
       ],
       "county": "桐乡市",
       "group": "桐乡古桥",
-      "status": "extant",
-      "statusLabel": "现存",
+      "status": "rebuilt",
+      "statusLabel": "1985年拆除改建",
       "featured": false,
       "mapVisible": true,
       "protection": {
@@ -53,7 +53,8 @@
       },
       "summary": "单桥位于龙翔街道单桥村，跨京杭大运河，与皂林双桥东西相望，故名",
       "history": [
-        "单桥位于龙翔街道单桥村，跨京杭大运河，与皂林双桥东西相望，故名"
+        "单桥位于龙翔街道单桥村，跨京杭大运河，与皂林双桥东西相望，故名",
+        "（原为单孔石拱桥，为拓宽大运河，1985年被拆除，如今的已经是钢筋水泥桥了。）"
       ],
       "quotes": [
         {
@@ -71,13 +72,6 @@
         "清",
         "桐乡市"
       ],
-      "image": {
-        "src": "assets/images/jiaxing-jxql393.jpg",
-        "alt": "万年高桥石拱桥",
-        "credit": "中国桥梁网《嘉兴市桐乡市万年高桥》",
-        "sourceId": "china-qiao-jxql393",
-        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
-      },
       "sources": [
         "china-qiao-jxql393"
       ]
@@ -168,8 +162,8 @@
       "aliases": [],
       "county": "桐乡市",
       "group": "桐乡古桥",
-      "status": "extant",
-      "statusLabel": "现存",
+      "status": "rebuilt",
+      "statusLabel": "1994年拆除重建",
       "featured": false,
       "mapVisible": true,
       "protection": {
@@ -180,11 +174,11 @@
         "note": "据中国桥梁网页面；具体公布批次与级别以文物部门为准。"
       },
       "era": {
-        "label": "清代",
-        "dynasty": "清",
+        "label": "明成化三年（1467）始建",
+        "dynasty": "明",
         "year": 1467,
         "sortYear": 1467,
-        "note": "据中国桥梁网页面自动整理；具体年代以原文为准。"
+        "note": "清雍正六年（1728）、光绪元年（1875）两次重建；1994年因运河航道拓宽拆除。"
       },
       "location": {
         "county": "桐乡市",
@@ -201,23 +195,30 @@
       "architecture": {
         "type": "石拱桥",
         "arches": 1,
-        "lengthM": 1000.0,
-        "widthM": 5.0,
-        "riseM": null,
+        "lengthM": 32,
+        "widthM": 5,
+        "riseM": 6,
         "middleSpanM": null,
         "sideRiseM": null,
         "steps": 36,
         "material": "石",
-        "features": [],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
+        "features": [
+          "单孔石拱",
+          "净跨12米",
+          "矢跨比1∶2",
+          "桥顶望柱雕石狮"
+        ],
+        "note": "据中国桥梁网页面整理；1994年拆除前旧桥资料。"
       },
-      "summary": "新桥路线走向由北向南，起于斜百线与C398平交口北侧约185米，终于Y816与湖麻线平交口，在大麻镇中心幼儿园西侧约250米处，路线全长约1000米，路基标准宽度15米，按二级公路标准进行设计，设计速度60千米/小时，设置双向两车道",
+      "summary": "望仙桥，俗称大麻高桥，位于镇区西北，为南北走向的单孔石拱桥。桥长32米，净跨12米，宽5米，拱矢6米，矢跨比1∶2；拱券石以纵联分节并列式砌置，南北各有36级石阶。",
       "history": [
-        "新桥路线走向由北向南，起于斜百线与C398平交口北侧约185米，终于Y816与湖麻线平交口，在大麻镇中心幼儿园西侧约250米处，路线全长约1000米，路基标准宽度15米，按二级公路标准进行设计，设计速度60千米/小时，设置双向两车道"
+        "望仙桥俗称大麻高桥，位于大麻镇区西北，南北走向，跨京杭大运河。桥长32米，净跨12米，宽5米，拱矢6米，矢跨比1∶2。拱券石以纵联分节并列式砌置，南北各有36级石阶；桥面两侧铺设石栏，顶上凿置石椅，桥顶望柱雕石狮，东西各一对。",
+        "大麻镇旧属德清县。《德清县志》载：“望仙桥，在大麻村北，因其地有麻姑仙迹，故名。”望仙桥始建于明成化三年（1467），清雍正六年（1728）、光绪元年（1875）两次重建。",
+        "1994年，望仙桥因运河航道拓宽而被拆除，新建了钢筋砼公路桥。"
       ],
       "quotes": [
         {
-          "text": "新桥路线走向由北向南，起于斜百线与C398平交口北侧约185米，终于Y816与湖麻线平交口，在大麻镇中心幼儿园西侧约250米处，路线全长约1000米，路基标准宽度15米，按二级公路标准进行设计，设计速度60千米/小时，设置双向两车道",
+          "text": "望仙桥，俗称大麻高桥，位于镇区西北，为南北走向的单孔石拱桥。桥长32米，净跨12米，宽5米，拱矢6米，矢跨比1∶2。拱券石以纵联分节并列式砌置，南北各有36级石阶。",
           "source": "中国桥梁网《嘉兴市桐乡市大麻镇望仙桥》",
           "sourceId": "china-qiao-jxql368"
         }
@@ -228,100 +229,19 @@
       "tags": [
         "未定级古桥",
         "石拱桥",
-        "清",
-        "桐乡市"
+        "明",
+        "桐乡市",
+        "重建前旧影"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql368.jpg",
-        "alt": "望仙桥石拱桥",
+        "src": "assets/images/jiaxing-jxql368-old.jpg",
+        "alt": "望仙桥重建前单孔石拱桥旧影",
         "credit": "中国桥梁网《嘉兴市桐乡市大麻镇望仙桥》",
         "sourceId": "china-qiao-jxql368",
-        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
+        "note": "中国桥梁网页面最后一张图，1994年拆除前旧影；仅用于课程学习，版权归原作者及原网站。"
       },
       "sources": [
         "china-qiao-jxql368"
-      ]
-    },
-    {
-      "id": "jiaxing-jxql008",
-      "name": "北丽桥",
-      "aliases": [],
-      "county": "南湖区",
-      "group": "南湖古桥",
-      "status": "extant",
-      "statusLabel": "现存",
-      "featured": false,
-      "mapVisible": true,
-      "protection": {
-        "level": "未定级古桥",
-        "rank": 4,
-        "year": null,
-        "batch": null,
-        "note": "据中国桥梁网页面；具体公布批次与级别以文物部门为准。"
-      },
-      "era": {
-        "label": "清代",
-        "dynasty": "清",
-        "year": 1074,
-        "sortYear": 1074,
-        "note": "据中国桥梁网页面自动整理；具体年代以原文为准。"
-      },
-      "location": {
-        "county": "南湖区",
-        "town": "南湖区",
-        "village": "",
-        "address": "南湖区",
-        "waterway": "京杭运河+环城河",
-        "waterSystem": "nanhu-yunhe",
-        "lat": 30.7004,
-        "lng": 120.8272,
-        "precision": "county",
-        "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
-      },
-      "architecture": {
-        "type": "石拱桥",
-        "arches": 1,
-        "lengthM": 46.6,
-        "widthM": 24.5,
-        "riseM": null,
-        "middleSpanM": null,
-        "sideRiseM": null,
-        "steps": null,
-        "material": "石",
-        "features": [
-          "建国北路"
-        ],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
-      },
-      "summary": "北丽桥，这座近千年的桥，与嘉兴古城的兴衰迁息息相关",
-      "history": [
-        "北丽桥，这座近千年的桥，与嘉兴古城的兴衰迁息息相关"
-      ],
-      "quotes": [
-        {
-          "text": "北丽桥，这座近千年的桥，与嘉兴古城的兴衰迁息息相关",
-          "source": "中国桥梁网《嘉兴市北丽桥》",
-          "sourceId": "china-qiao-jxql008"
-        }
-      ],
-      "couplets": [],
-      "poems": [],
-      "trivia": [],
-      "tags": [
-        "未定级古桥",
-        "石拱桥",
-        "清",
-        "南湖区"
-      ],
-      "image": {
-        "src": "assets/images/jiaxing-jxql008.jpg",
-        "alt": "北丽桥石拱桥",
-        "credit": "中国桥梁网《嘉兴市北丽桥》",
-        "sourceId": "china-qiao-jxql008",
-        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
-      },
-      "sources": [
-        "china-qiao-jxql008"
       ]
     },
     {
@@ -618,7 +538,7 @@
         "steps": null,
         "material": "石",
         "features": [
-          "人行·三孔石板梁桥"
+          "人行·三孔石梁桥"
         ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
@@ -770,7 +690,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 4,
         "lengthM": null,
         "widthM": null,
@@ -779,7 +699,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "四孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "南湖区凤桥镇大中桥“洋桥”再往北一百米左右，是大中桥",
@@ -798,13 +720,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "待考",
         "南湖区"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql034.jpg",
-        "alt": "大中桥石拱桥",
+        "alt": "大中桥石梁桥",
         "credit": "中国桥梁网《南湖区凤桥镇大中桥》",
         "sourceId": "china-qiao-jxql034",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -891,88 +813,6 @@
       },
       "sources": [
         "china-qiao-jxql035"
-      ]
-    },
-    {
-      "id": "jiaxing-jxql038",
-      "name": "余嘉桥",
-      "aliases": [
-        "俞家桥"
-      ],
-      "county": "南湖区",
-      "group": "南湖古桥",
-      "status": "extant",
-      "statusLabel": "现存",
-      "featured": false,
-      "mapVisible": true,
-      "protection": {
-        "level": "未定级古桥",
-        "rank": 4,
-        "year": null,
-        "batch": null,
-        "note": "据中国桥梁网页面；具体公布批次与级别以文物部门为准。"
-      },
-      "era": {
-        "label": "年代待考",
-        "dynasty": "待考",
-        "year": null,
-        "sortYear": 0,
-        "note": "据中国桥梁网页面自动整理；具体年代以原文为准。"
-      },
-      "location": {
-        "county": "南湖区",
-        "town": "凤桥镇",
-        "village": "",
-        "address": "南湖区凤桥镇",
-        "waterway": "河道待考",
-        "waterSystem": "nanhu-fangsheng",
-        "lat": 30.661,
-        "lng": 120.8492,
-        "precision": "town",
-        "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
-      },
-      "architecture": {
-        "type": "石拱桥",
-        "arches": 1,
-        "lengthM": null,
-        "widthM": null,
-        "riseM": null,
-        "middleSpanM": null,
-        "sideRiseM": null,
-        "steps": null,
-        "material": "石",
-        "features": [],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
-      },
-      "summary": "余嘉桥也曾写作俞家桥",
-      "history": [
-        "余嘉桥也曾写作俞家桥"
-      ],
-      "quotes": [
-        {
-          "text": "余嘉桥也曾写作俞家桥",
-          "source": "中国桥梁网《南湖区凤桥镇余嘉桥》",
-          "sourceId": "china-qiao-jxql038"
-        }
-      ],
-      "couplets": [],
-      "poems": [],
-      "trivia": [],
-      "tags": [
-        "未定级古桥",
-        "石拱桥",
-        "待考",
-        "南湖区"
-      ],
-      "image": {
-        "src": "assets/images/jiaxing-jxql038.jpg",
-        "alt": "余嘉桥石拱桥",
-        "credit": "中国桥梁网《南湖区凤桥镇余嘉桥》",
-        "sourceId": "china-qiao-jxql038",
-        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
-      },
-      "sources": [
-        "china-qiao-jxql038"
       ]
     },
     {
@@ -1092,7 +932,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石梁桥",
         "arches": 7,
         "lengthM": 34.7,
         "widthM": 2.76,
@@ -1120,13 +960,13 @@
       "trivia": [],
       "tags": [
         "市级文物保护单位",
-        "石板桥",
+        "石梁桥",
         "清",
         "南湖区"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql006.jpg",
-        "alt": "新篁南星桥石板桥",
+        "alt": "新篁南星桥石梁桥",
         "credit": "中国桥梁网《南湖区凤桥镇新篁南星桥》",
         "sourceId": "china-qiao-jxql006",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -1174,7 +1014,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石梁桥",
         "arches": 1,
         "lengthM": null,
         "widthM": null,
@@ -1183,7 +1023,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "单孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "坐落在嘉兴凤桥镇永红村11组南水弄正南方的馀粟桥便是这样一座古桥，桥面仅有约1米宽，两条青石板凑成了简单的桥面",
@@ -1202,7 +1044,7 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "民国",
         "南湖区"
       ],
@@ -1328,7 +1170,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石梁桥",
         "arches": 3,
         "lengthM": 21.72,
         "widthM": 1.57,
@@ -1338,7 +1180,7 @@
         "steps": 10,
         "material": "石",
         "features": [
-          "人行·三孔有栏梁式石板桥"
+          "人行·三孔有栏石梁桥"
         ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
@@ -1358,13 +1200,13 @@
       "trivia": [],
       "tags": [
         "市级文物保护单位",
-        "石板桥",
+        "石梁桥",
         "清",
         "南湖区"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql463.jpg",
-        "alt": "陆宣泾桥石板桥",
+        "src": "assets/images/jiaxing-jxql463-bridge.jpg",
+        "alt": "陆宣泾桥石梁桥",
         "credit": "中国桥梁网《南湖区大桥镇陆宣泾桥》",
         "sourceId": "china-qiao-jxql463",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -1652,7 +1494,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石梁桥",
         "arches": 3,
         "lengthM": 29.2,
         "widthM": 2.75,
@@ -1662,7 +1504,7 @@
         "steps": null,
         "material": "石",
         "features": [
-          "人行·三跨石板桥"
+          "人行·三跨石梁桥"
         ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
@@ -1682,13 +1524,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "明",
         "秀洲区"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql330.jpg",
-        "alt": "天竺桥石板桥",
+        "alt": "天竺桥石梁桥",
         "credit": "中国桥梁网《秀洲区新塍镇天竺桥》",
         "sourceId": "china-qiao-jxql330",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -2110,166 +1952,6 @@
       ]
     },
     {
-      "id": "jiaxing-jxql060",
-      "name": "新桥",
-      "aliases": [],
-      "county": "海宁市",
-      "group": "海宁古桥",
-      "status": "extant",
-      "statusLabel": "现存",
-      "featured": false,
-      "mapVisible": true,
-      "protection": {
-        "level": "未定级古桥",
-        "rank": 4,
-        "year": null,
-        "batch": null,
-        "note": "据中国桥梁网页面；具体公布批次与级别以文物部门为准。"
-      },
-      "era": {
-        "label": "清代",
-        "dynasty": "清",
-        "year": 1965,
-        "sortYear": 1965,
-        "note": "据中国桥梁网页面自动整理；具体年代以原文为准。"
-      },
-      "location": {
-        "county": "海宁市",
-        "town": "海宁市",
-        "village": "",
-        "address": "海宁市",
-        "waterway": "河道待考",
-        "waterSystem": "haining-luotang",
-        "lat": 30.4173,
-        "lng": 120.6263,
-        "precision": "county",
-        "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
-      },
-      "architecture": {
-        "type": "石拱桥",
-        "arches": 1,
-        "lengthM": 52.0,
-        "widthM": 11.5,
-        "riseM": null,
-        "middleSpanM": null,
-        "sideRiseM": null,
-        "steps": null,
-        "material": "石",
-        "features": [],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
-      },
-      "summary": "新桥长52米、跨径34米、宽11.5米，结构为桁架拱桥",
-      "history": [
-        "新桥长52米、跨径34米、宽11.5米，结构为桁架拱桥"
-      ],
-      "quotes": [
-        {
-          "text": "新桥长52米、跨径34米、宽11.5米，结构为桁架拱桥",
-          "source": "中国桥梁网《海宁市新桥》",
-          "sourceId": "china-qiao-jxql060"
-        }
-      ],
-      "couplets": [],
-      "poems": [],
-      "trivia": [],
-      "tags": [
-        "未定级古桥",
-        "石拱桥",
-        "清",
-        "海宁市"
-      ],
-      "image": {
-        "src": "assets/images/jiaxing-jxql060.jpg",
-        "alt": "新桥石拱桥",
-        "credit": "中国桥梁网《海宁市新桥》",
-        "sourceId": "china-qiao-jxql060",
-        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
-      },
-      "sources": [
-        "china-qiao-jxql060"
-      ]
-    },
-    {
-      "id": "jiaxing-jxql061",
-      "name": "茅桥",
-      "aliases": [],
-      "county": "海宁市",
-      "group": "海宁古桥",
-      "status": "extant",
-      "statusLabel": "现存",
-      "featured": false,
-      "mapVisible": true,
-      "protection": {
-        "level": "未定级古桥",
-        "rank": 4,
-        "year": null,
-        "batch": null,
-        "note": "据中国桥梁网页面；具体公布批次与级别以文物部门为准。"
-      },
-      "era": {
-        "label": "民国代",
-        "dynasty": "民国",
-        "year": 1979,
-        "sortYear": 1979,
-        "note": "据中国桥梁网页面自动整理；具体年代以原文为准。"
-      },
-      "location": {
-        "county": "海宁市",
-        "town": "海宁城乡",
-        "village": "",
-        "address": "海宁市海宁城乡",
-        "waterway": "河道待考",
-        "waterSystem": "haining-luotang",
-        "lat": 30.4312,
-        "lng": 120.631,
-        "precision": "county",
-        "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
-      },
-      "architecture": {
-        "type": "石拱桥",
-        "arches": 1,
-        "lengthM": 49.5,
-        "widthM": 11.0,
-        "riseM": null,
-        "middleSpanM": null,
-        "sideRiseM": null,
-        "steps": null,
-        "material": "石",
-        "features": [],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
-      },
-      "summary": "茅桥长49.5米、跨径33米、宽11米，为中承式肋拱桥，建于1979年",
-      "history": [
-        "茅桥长49.5米、跨径33米、宽11米，为中承式肋拱桥，建于1979年"
-      ],
-      "quotes": [
-        {
-          "text": "茅桥长49.5米、跨径33米、宽11米，为中承式肋拱桥，建于1979年",
-          "source": "中国桥梁网《海宁市茅桥》",
-          "sourceId": "china-qiao-jxql061"
-        }
-      ],
-      "couplets": [],
-      "poems": [],
-      "trivia": [],
-      "tags": [
-        "未定级古桥",
-        "石拱桥",
-        "民国",
-        "海宁市"
-      ],
-      "image": {
-        "src": "assets/images/jiaxing-jxql061.jpg",
-        "alt": "茅桥石拱桥",
-        "credit": "中国桥梁网《海宁市茅桥》",
-        "sourceId": "china-qiao-jxql061",
-        "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
-      },
-      "sources": [
-        "china-qiao-jxql061"
-      ]
-    },
-    {
       "id": "jiaxing-jxql421",
       "name": "会源桥",
       "aliases": [],
@@ -2501,7 +2183,7 @@
         "海宁市"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql083.jpg",
+        "src": "assets/images/jiaxing-jxql083-bridge.jpg",
         "alt": "下渡桥石拱桥",
         "credit": "中国桥梁网《海宁市硖石街道下渡桥》",
         "sourceId": "china-qiao-jxql083",
@@ -2583,7 +2265,7 @@
         "海宁市"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql071.jpg",
+        "src": "assets/images/jiaxing-jxql071-bridge.jpg",
         "alt": "鲁家桥石拱桥",
         "credit": "中国桥梁网《海宁市许村镇鲁家桥》",
         "sourceId": "china-qiao-jxql071",
@@ -2709,9 +2391,9 @@
         "precision": "county",
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
-  "architecture": {
-    "type": "石梁桥",
-    "arches": 3,
+      "architecture": {
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": 19.0,
         "widthM": 1.5,
         "riseM": null,
@@ -2719,11 +2401,11 @@
         "sideRiseM": null,
         "steps": 3,
         "material": "石",
-    "features": [
-      "三孔石梁"
-    ],
-    "note": "据中国桥梁网页面整理；三孔石梁桥，尺寸以原文为准。"
-  },
+        "features": [
+          "三孔石梁"
+        ],
+        "note": "据中国桥梁网页面整理；三孔石梁桥，尺寸以原文为准。"
+      },
       "summary": "位于万程桥南约１里许，东西方向",
       "history": [
         "位于万程桥南约１里许，东西方向"
@@ -2873,7 +2555,7 @@
       },
       "architecture": {
         "type": "石梁桥",
-        "arches": 1,
+        "arches": 3,
         "lengthM": 18.0,
         "widthM": 1.6,
         "riseM": null,
@@ -2881,7 +2563,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "位于白马乡红建村种田桥东南约１华里处，南北向，系三洞石梁桥，全长１８米，宽１.６米，桥面由９块长条石分三组联接而成，桥额有“重建百步桥”铭文，未见始建、重建字样",
@@ -2953,7 +2637,7 @@
       },
       "architecture": {
         "type": "石梁桥",
-        "arches": 1,
+        "arches": 3,
         "lengthM": 10.0,
         "widthM": 1.3,
         "riseM": null,
@@ -2961,7 +2645,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "位白马乡高地村西北方向，邱家桥南边，南北向架于陆家桥港西端，系三洞石梁桥，全长约１０米，宽１.３米，桥面由６块长条石分三节铺成，中间二桥柱分别由二块长条石竖立而成",
@@ -3033,7 +2719,7 @@
       },
       "architecture": {
         "type": "石梁桥",
-        "arches": 1,
+        "arches": 3,
         "lengthM": 17.0,
         "widthM": 1.5,
         "riseM": null,
@@ -3041,7 +2727,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "位于胜利乡六里桥旁，东南、西北向跨接于六里桥塘与乍浦塘之间的马长桥港上，南接塘桥村，北连六里桥村",
@@ -3112,8 +2800,8 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
-        "arches": 1,
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": 13.0,
         "widthM": 0.9,
         "riseM": null,
@@ -3121,7 +2809,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "位白马乡陆家桥村西南方向约３００米，南北向架于陆家桥港上",
@@ -3140,13 +2830,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "明",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql098.jpg",
-        "alt": "许店桥石板桥",
+        "alt": "许店桥石梁桥",
         "credit": "中国桥梁网《平湖市当湖街道许店桥》",
         "sourceId": "china-qiao-jxql098",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -3272,8 +2962,8 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
-        "arches": 1,
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": null,
         "widthM": null,
         "riseM": null,
@@ -3281,7 +2971,9 @@
         "sideRiseM": null,
         "steps": 5,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "俗称羊眼桥、矮墩桥，《平湖地名志》称其为东杨眼桥",
@@ -3300,13 +2992,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "民国",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql102.jpg",
-        "alt": "祥安桥石板桥",
+        "alt": "祥安桥石梁桥",
         "credit": "中国桥梁网《平湖市钟埭街道祥安桥》",
         "sourceId": "china-qiao-jxql102",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -3352,8 +3044,8 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
-        "arches": 1,
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": 12.3,
         "widthM": 1.2,
         "riseM": null,
@@ -3361,16 +3053,18 @@
         "sideRiseM": null,
         "steps": 4,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
-      "summary": "位平善公路钟埭镇西第一座公路桥旁，系三洞梁式石板桥，南偏东２５度走向",
+      "summary": "位平善公路钟埭镇西第一座公路桥旁，系三洞石梁桥，南偏东２５度走向",
       "history": [
-        "位平善公路钟埭镇西第一座公路桥旁，系三洞梁式石板桥，南偏东２５度走向"
+        "位平善公路钟埭镇西第一座公路桥旁，系三洞石梁桥，南偏东２５度走向"
       ],
       "quotes": [
         {
-          "text": "位平善公路钟埭镇西第一座公路桥旁，系三洞梁式石板桥，南偏东２５度走向",
+          "text": "位平善公路钟埭镇西第一座公路桥旁，系三洞石梁桥，南偏东２５度走向",
           "source": "中国桥梁网《平湖市钟埭街道寿生桥》",
           "sourceId": "china-qiao-jxql103"
         }
@@ -3380,13 +3074,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "待考",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql103.jpg",
-        "alt": "寿生桥石板桥",
+        "alt": "寿生桥石梁桥",
         "credit": "中国桥梁网《平湖市钟埭街道寿生桥》",
         "sourceId": "china-qiao-jxql103",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -3832,8 +3526,8 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
-        "arches": 1,
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": 23.5,
         "widthM": 1.6,
         "riseM": null,
@@ -3841,7 +3535,9 @@
         "sideRiseM": null,
         "steps": 6,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "俗称红观音桥，位曹桥乡金龙村，清.乾隆时期也称尼观音桥",
@@ -3860,13 +3556,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "清",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql111.jpg",
-        "alt": "观音桥石板桥",
+        "alt": "观音桥石梁桥",
         "credit": "中国桥梁网《平湖市曹桥街道观音桥》",
         "sourceId": "china-qiao-jxql111",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -4154,8 +3850,8 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
-        "arches": 1,
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": 14.0,
         "widthM": 1.6,
         "riseM": null,
@@ -4163,7 +3859,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "位于乍浦镇东河下埭，「乍浦备志」云：“永丰桥，原名陶家木桥，乾隆五十年（１７８５）改建以石”，系三洞梁式石桥，东西向跨于北河上，桥全长１４米，宽１.６米，桥面由九块长条石分三节连接而成，桥中洞宽３米，边洞宽１.５米，中间二桥柱均由三块长条石并立而成",
@@ -4182,13 +3880,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "待考",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql116.jpg",
-        "alt": "永丰桥石拱桥",
+        "alt": "永丰桥石梁桥",
         "credit": "中国桥梁网《平湖市乍浦镇永丰桥》",
         "sourceId": "china-qiao-jxql116",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -4267,7 +3965,7 @@
         "平湖市"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql117.jpg",
+        "src": "assets/images/jiaxing-jxql117-bridge.jpg",
         "alt": "启元桥石拱桥",
         "credit": "中国桥梁网《平湖市乍浦镇启元桥》",
         "sourceId": "china-qiao-jxql117",
@@ -4347,7 +4045,7 @@
         "平湖市"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql269.jpg",
+        "src": "assets/images/jiaxing-jxql269-bridge.jpg",
         "alt": "长生桥石拱桥",
         "credit": "中国桥梁网《平湖市乍浦镇长生桥》",
         "sourceId": "china-qiao-jxql269",
@@ -4427,7 +4125,7 @@
         "平湖市"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql121.jpg",
+        "src": "assets/images/jiaxing-jxql121-bridge.jpg",
         "alt": "寿带桥石梁桥",
         "credit": "中国桥梁网《平湖市新埭镇寿带桥》",
         "sourceId": "china-qiao-jxql121",
@@ -4554,7 +4252,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 1,
         "lengthM": 14.3,
         "widthM": 1.25,
@@ -4563,7 +4261,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "单孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "该桥为单星梁式平桥，东西跨于西新港河，西为三叉河集镇，据了解该桥重建于1962年，建全长14.3米，宽1.25米、星宽3.70米，桥高3.5米，桥面由2块长条石并列而成",
@@ -4582,13 +4282,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "待考",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql126.jpg",
-        "alt": "东石桥石拱桥",
+        "alt": "东石桥石梁桥",
         "credit": "中国桥梁网《平湖市新仓镇东石桥》",
         "sourceId": "china-qiao-jxql126",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -5194,7 +4894,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 1,
         "lengthM": 13.3,
         "widthM": 1.7,
@@ -5203,7 +4903,9 @@
         "sideRiseM": null,
         "steps": 10,
         "material": "石",
-        "features": [],
+        "features": [
+          "单孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "位于林埭镇西南边界，南北向，系单洞梁式石平桥",
@@ -5222,13 +4924,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "待考",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql141.jpg",
-        "alt": "怀忠桥石拱桥",
+        "alt": "怀忠桥石梁桥",
         "credit": "中国桥梁网《平湖市林埭镇怀忠桥》",
         "sourceId": "china-qiao-jxql141",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -5274,7 +4976,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 1,
         "lengthM": 15.0,
         "widthM": 1.62,
@@ -5283,7 +4985,9 @@
         "sideRiseM": null,
         "steps": 11,
         "material": "石",
-        "features": [],
+        "features": [
+          "单孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "2009年7月，我市文物普查队在林埭镇徐家埭村文物普查时，新发现一座“启建悦来桥”古桥，俗称张家桥",
@@ -5302,13 +5006,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "清",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql143.jpg",
-        "alt": "悦来桥石拱桥",
+        "alt": "悦来桥石梁桥",
         "credit": "中国桥梁网《平湖市林埭镇悦来桥》",
         "sourceId": "china-qiao-jxql143",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -5516,8 +5220,8 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
-        "arches": 1,
+        "type": "石梁桥",
+        "arches": 3,
         "lengthM": 11.3,
         "widthM": 1.6,
         "riseM": null,
@@ -5525,16 +5229,18 @@
         "sideRiseM": null,
         "steps": 4,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
-      "summary": "位徐埭镇东２公里的徐东村（豆腐港）村民委员会前，南北走向，系三洞梁式石板桥，全长１１.３米，宽１.６米",
+      "summary": "位徐埭镇东２公里的徐东村（豆腐港）村民委员会前，南北走向，系三洞石梁桥，全长１１.３米，宽１.６米",
       "history": [
-        "位徐埭镇东２公里的徐东村（豆腐港）村民委员会前，南北走向，系三洞梁式石板桥，全长１１.３米，宽１.６米"
+        "位徐埭镇东２公里的徐东村（豆腐港）村民委员会前，南北走向，系三洞石梁桥，全长１１.３米，宽１.６米"
       ],
       "quotes": [
         {
-          "text": "位徐埭镇东２公里的徐东村（豆腐港）村民委员会前，南北走向，系三洞梁式石板桥，全长１１.３米，宽１.６米",
+          "text": "位徐埭镇东２公里的徐东村（豆腐港）村民委员会前，南北走向，系三洞石梁桥，全长１１.３米，宽１.６米",
           "source": "中国桥梁网《平湖市林埭镇南塘桥》",
           "sourceId": "china-qiao-jxql147"
         }
@@ -5544,13 +5250,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "民国",
         "平湖市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql147.jpg",
-        "alt": "南塘桥石板桥",
+        "alt": "南塘桥石梁桥",
         "credit": "中国桥梁网《平湖市林埭镇南塘桥》",
         "sourceId": "china-qiao-jxql147",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -6326,7 +6032,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石拱桥",
         "arches": 1,
         "lengthM": 24.0,
         "widthM": 2.5,
@@ -6335,7 +6041,9 @@
         "sideRiseM": null,
         "steps": 18,
         "material": "石",
-        "features": [],
+        "features": [
+          "单孔石拱"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "甑山桥：座落于浙江省桐乡市龙翔街道正福村利东组，因桥西北原有甑山而得名",
@@ -6354,13 +6062,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石拱桥",
         "清",
         "桐乡市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql149.jpg",
-        "alt": "甑山桥石板桥",
+        "alt": "甑山桥石拱桥",
         "credit": "中国桥梁网《桐乡市龙翔街道甑山桥》",
         "sourceId": "china-qiao-jxql149",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -6570,7 +6278,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 3,
         "lengthM": 18.0,
         "widthM": 1.6,
@@ -6579,7 +6287,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "三孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "咸宁桥：位于西大街中段，跨西市河，呈南北走向，北通西栅大街，南连秀水廊",
@@ -6598,13 +6308,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "清",
         "桐乡市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql155.jpg",
-        "alt": "咸宁桥石拱桥",
+        "alt": "咸宁桥石梁桥",
         "credit": "中国桥梁网《桐乡市乌镇镇咸宁桥》",
         "sourceId": "china-qiao-jxql155",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -6890,7 +6600,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 1,
         "lengthM": 10.25,
         "widthM": 3.72,
@@ -6899,7 +6609,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "单孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "雨读桥：位于昭明书院西入口，呈东西走向，桥东堍是昭明书院西入口",
@@ -6918,13 +6630,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "明",
         "桐乡市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql167.jpg",
-        "alt": "雨读桥石拱桥",
+        "alt": "雨读桥石梁桥",
         "credit": "中国桥梁网《桐乡市乌镇镇雨读桥》",
         "sourceId": "china-qiao-jxql167",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -7392,13 +7104,13 @@
         ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
-      "summary": "栖凤桥位于濮院北横街西端，跨西市河，三孔石板桥",
+      "summary": "栖凤桥位于濮院北横街西端，跨西市河，三孔石梁桥",
       "history": [
-        "栖凤桥位于濮院北横街西端，跨西市河，三孔石板桥"
+        "栖凤桥位于濮院北横街西端，跨西市河，三孔石梁桥"
       ],
       "quotes": [
         {
-          "text": "栖凤桥位于濮院北横街西端，跨西市河，三孔石板桥",
+          "text": "栖凤桥位于濮院北横街西端，跨西市河，三孔石梁桥",
           "source": "中国桥梁网《桐乡市濮院镇栖凤桥》",
           "sourceId": "china-qiao-jxql185"
         }
@@ -7495,7 +7207,7 @@
         "桐乡市"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql187.jpg",
+        "src": "assets/images/jiaxing-jxql187-bridge.jpg",
         "alt": "定泉桥石拱桥",
         "credit": "中国桥梁网《桐乡市濮院镇定泉桥》",
         "sourceId": "china-qiao-jxql187",
@@ -8033,7 +7745,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石梁桥",
         "arches": 3,
         "lengthM": 11.65,
         "widthM": 1.1,
@@ -8063,13 +7775,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "待考",
         "桐乡市"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql277.jpg",
-        "alt": "北松桥石板桥",
+        "alt": "北松桥石梁桥",
         "credit": "中国桥梁网《桐乡市洲泉镇北松桥》",
         "sourceId": "china-qiao-jxql277",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -9151,7 +8863,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石板桥",
+        "type": "石梁桥",
         "arches": 3,
         "lengthM": 23.6,
         "widthM": 2.0,
@@ -9179,13 +8891,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石板桥",
+        "石梁桥",
         "清",
         "嘉善县"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql313.jpg",
-        "alt": "耳顺桥石板桥",
+        "alt": "耳顺桥石梁桥",
         "credit": "中国桥梁网《嘉善县姚庄镇耳顺桥》",
         "sourceId": "china-qiao-jxql313",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
@@ -9241,7 +8953,7 @@
         "steps": null,
         "material": "石",
         "features": [
-          "人行·三孔石板梁桥"
+          "人行·三孔石梁桥"
         ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
@@ -9266,7 +8978,7 @@
         "嘉善县"
       ],
       "image": {
-        "src": "assets/images/jiaxing-jxql425.jpg",
+        "src": "assets/images/jiaxing-jxql425-bridge.jpg",
         "alt": "洪溪安澜桥石梁桥",
         "credit": "中国桥梁网《嘉善县天凝镇洪溪安澜桥》",
         "sourceId": "china-qiao-jxql425",
@@ -9325,13 +9037,13 @@
         "features": [],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
-      "summary": "景星桥位于浙江省嘉兴市海盐县于城镇八字村马家塔自然村，为五跨三拼立壁墩石阶石板桥，南北走向跨宽阔的新桥港，其东侧不远已有新建的公路桥替代了它的通行功能",
+      "summary": "景星桥位于浙江省嘉兴市海盐县于城镇八字村马家塔自然村，为五跨三拼立壁墩石阶石梁桥，南北走向跨宽阔的新桥港，其东侧不远已有新建的公路桥替代了它的通行功能",
       "history": [
-        "景星桥位于浙江省嘉兴市海盐县于城镇八字村马家塔自然村，为五跨三拼立壁墩石阶石板桥，南北走向跨宽阔的新桥港，其东侧不远已有新建的公路桥替代了它的通行功能"
+        "景星桥位于浙江省嘉兴市海盐县于城镇八字村马家塔自然村，为五跨三拼立壁墩石阶石梁桥，南北走向跨宽阔的新桥港，其东侧不远已有新建的公路桥替代了它的通行功能"
       ],
       "quotes": [
         {
-          "text": "景星桥位于浙江省嘉兴市海盐县于城镇八字村马家塔自然村，为五跨三拼立壁墩石阶石板桥，南北走向跨宽阔的新桥港，其东侧不远已有新建的公路桥替代了它的通行功能",
+          "text": "景星桥位于浙江省嘉兴市海盐县于城镇八字村马家塔自然村，为五跨三拼立壁墩石阶石梁桥，南北走向跨宽阔的新桥港，其东侧不远已有新建的公路桥替代了它的通行功能",
           "source": "中国桥梁网《海盐县于城镇景星桥》",
           "sourceId": "china-qiao-jxql464"
         }
@@ -9393,7 +9105,7 @@
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
       "architecture": {
-        "type": "石拱桥",
+        "type": "石梁桥",
         "arches": 5,
         "lengthM": null,
         "widthM": 1.57,
@@ -9402,7 +9114,9 @@
         "sideRiseM": null,
         "steps": null,
         "material": "石",
-        "features": [],
+        "features": [
+          "五孔石梁"
+        ],
         "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
       },
       "summary": "该桥名望龙桥，位于通元镇通北村，东西横跨在村东的望龙港上，桥长近20米，宽1.57米，五孔四墩",
@@ -9421,13 +9135,13 @@
       "trivia": [],
       "tags": [
         "未定级古桥",
-        "石拱桥",
+        "石梁桥",
         "民国",
         "海盐县"
       ],
       "image": {
         "src": "assets/images/jiaxing-jxql241.jpg",
-        "alt": "望龙桥石拱桥",
+        "alt": "望龙桥石梁桥",
         "credit": "中国桥梁网《海盐县通元镇望龙桥》",
         "sourceId": "china-qiao-jxql241",
         "note": "中国桥梁网页面配图；仅用于课程学习，版权归原作者及原网站。"
