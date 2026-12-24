@@ -2709,9 +2709,9 @@
         "precision": "county",
         "note": "按镇/街道中心或县市中心推算，非桥址实测；同镇多点有轻微偏移。"
       },
-      "architecture": {
-        "type": "石梁桥",
-        "arches": 1,
+  "architecture": {
+    "type": "石梁桥",
+    "arches": 3,
         "lengthM": 19.0,
         "widthM": 1.5,
         "riseM": null,
@@ -2719,9 +2719,11 @@
         "sideRiseM": null,
         "steps": 3,
         "material": "石",
-        "features": [],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
-      },
+    "features": [
+      "三孔石梁"
+    ],
+    "note": "据中国桥梁网页面整理；三孔石梁桥，尺寸以原文为准。"
+  },
       "summary": "位于万程桥南约１里许，东西方向",
       "history": [
         "位于万程桥南约１里许，东西方向"

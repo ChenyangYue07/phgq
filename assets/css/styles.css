@@ -3863,10 +3863,10 @@ body.scene-transitioning .scene .hero{
 body.scene-transitioning .scene #map-content .map-county{
   fill-opacity: 0;
   stroke: rgba(215, 179, 125, .95);
-  stroke-width: .9;
+  stroke-width: 1.8;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: mapEdgeFlow 1.55s .55s cubic-bezier(.22, 1, .36, 1) forwards;
+  animation: mapEdgeFlow 1.55s .55s cubic-bezier(.22, 1, .36, 1) both;
 }
 body.scene-transitioning #bridge-map{ pointer-events: none; }
 body.scene-transitioning .scene #map-content .map-county-marker,
@@ -3893,9 +3893,24 @@ body.scene-transitioning .scene #map-content .map-note{
   to{ opacity: 0; }
 }
 @keyframes mapEdgeFlow{
-  0%{ stroke-dashoffset: 1; fill-opacity: 0; }
-  68%{ stroke-dashoffset: 0; fill-opacity: 0; }
-  100%{ stroke-dashoffset: 0; fill-opacity: 1; }
+  0%{
+    stroke: rgba(215, 179, 125, .95);
+    stroke-width: 1.8;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  68%{
+    stroke: rgba(215, 179, 125, .95);
+    stroke-width: 1.8;
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  100%{
+    stroke: rgba(200, 216, 204, .34);
+    stroke-width: .9;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
 }
 @keyframes sceneDetailsIn{
   to{ opacity: 1; }

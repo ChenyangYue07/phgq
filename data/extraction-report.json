@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T06:20:08+00:00",
-  "datasetHash": "21514895a4c9ff4a",
+  "generatedAt": "2026-12-24T06:47:38+00:00",
+  "datasetHash": "46c243b663bd729c",
   "pipeline": [
     "嘉兴市政府 CMS 列表 API → data/raw/jiaxing_col1536217_list.json",
     "平湖古桥词条 → data/raw/*.html",

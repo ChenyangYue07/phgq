@@ -647,9 +647,9 @@
       }
     ],
     "version": "1.0.0",
-    "generatedAt": "2026-12-24T06:20:08+00:00",
+    "generatedAt": "2026-12-24T06:47:38+00:00",
     "generatedBy": "scripts/extract_bridges.py",
-    "datasetHash": "21514895a4c9ff4a",
+    "datasetHash": "46c243b663bd729c",
     "accessed": "2026-12-21",
     "stats": {
       "total": 156,
@@ -9017,7 +9017,7 @@
       },
       "architecture": {
         "type": "石梁桥",
-        "arches": 1,
+        "arches": 3,
         "lengthM": 19.0,
         "widthM": 1.5,
         "riseM": null,
@@ -9025,8 +9025,10 @@
         "sideRiseM": null,
         "steps": 3,
         "material": "石",
-        "features": [],
-        "note": "据中国桥梁网页面整理；尺寸与孔数以原文为准。"
+        "features": [
+          "三孔石梁"
+        ],
+        "note": "据中国桥梁网页面整理；三孔石梁桥，尺寸以原文为准。"
       },
       "summary": "位于万程桥南约１里许，东西方向",
       "history": [

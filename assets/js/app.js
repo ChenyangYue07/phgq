@@ -1825,7 +1825,7 @@ function renderMap(options = {}) {
     const [x, y] = project(bridge.location.lng, bridge.location.lat);
     return { bridge, x, y };
   });
-  const clusters = clusterPoints(points, 1);
+  const clusters = clusterPoints(points, 25);
   const markers = clusters.map((cluster) => (
     cluster.items.length === 1
       ? singleMarker(cluster.items[0], cluster.x, cluster.y)
@@ -2065,6 +2065,7 @@ function setupMapEvents() {
   map.addEventListener('pointerover', (event) => {
     const marker = event.target.closest('.map-marker');
     if (marker) {
+      if (state.mapInspector) return;
       const bridge = state.bridgeById.get(marker.dataset.id);
       if (!bridge) return;
       highlightMapForBridge(bridge.id);
@@ -2089,6 +2090,7 @@ function setupMapEvents() {
   map.addEventListener('focusin', (event) => {
     const marker = event.target.closest('.map-marker');
     if (!marker) return;
+    if (state.mapInspector) return;
     const bridge = state.bridgeById.get(marker.dataset.id);
     if (bridge) {
       highlightMapForBridge(bridge.id);
@@ -2242,9 +2244,6 @@ function hideMapTip() {
 }
 
 function highlightMapForBridge(id) {
-  if (state.mapInspector && id && state.mapInspector.dataset.bridgeId !== id) {
-    closeMapInspector();
-  }
   $$('#map-content .map-marker').forEach((marker) => {
     marker.classList.toggle('is-active', marker.dataset.id === id);
   });
