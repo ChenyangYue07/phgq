@@ -196,6 +196,19 @@ function setupGlobalEvents() {
   });
 
   document.addEventListener('click', (event) => {
+    const returnLink = event.target.closest('.detail-f-back, .detail-f-brand');
+    if (
+      returnLink
+      && document.body.classList.contains('detail-page')
+      && !event.metaKey
+      && !event.ctrlKey
+      && !event.shiftKey
+      && !event.altKey
+    ) {
+      event.preventDefault();
+      returnToAtlasWithTransition();
+      return;
+    }
     const detailTab = event.target.closest('[data-detail-tab]');
     if (detailTab) {
       event.preventDefault();
@@ -473,6 +486,43 @@ function openBridgeWithTransition(href) {
     hideBridgeModelStage();
     document.body.classList.remove('bridge-transitioning');
   });
+}
+
+let detailReturnLock = false;
+
+function returnToAtlasWithTransition() {
+  if (detailReturnLock || window.location.hash === '#atlas') return;
+  const go = () => { window.location.hash = '#atlas'; };
+  if (reducedMotion) {
+    go();
+    return;
+  }
+  if (typeof document.startViewTransition === 'function') {
+    detailReturnLock = true;
+    try {
+      const transition = document.startViewTransition(() => new Promise((resolve) => {
+        const finish = () => requestAnimationFrame(() => requestAnimationFrame(resolve));
+        window.addEventListener('hashchange', finish, { once: true });
+        go();
+        window.setTimeout(finish, 700);
+      }));
+      Promise.resolve(transition.finished).finally(() => {
+        detailReturnLock = false;
+      });
+      return;
+    } catch (error) {
+      detailReturnLock = false;
+    }
+  }
+  detailReturnLock = true;
+  document.body.classList.add('detail-returning');
+  window.setTimeout(() => {
+    go();
+    window.setTimeout(() => {
+      document.body.classList.remove('detail-returning');
+      detailReturnLock = false;
+    }, 420);
+  }, 220);
 }
 
 function setupDetailReveal() {
@@ -2528,7 +2578,7 @@ function renderDetail(bridge) {
 
       <aside class="detail-side">
         <div class="detail-aside-block">
-          <h4>AT A GLANCE / 一眼</h4>
+          <h4>基本资料</h4>
           <dl class="aside-meta">
             <div><dt>保护级别</dt><dd>${escapeHtml(bridge.protection?.level || '待考')}</dd></div>
             <div><dt>公布年份</dt><dd>${bridge.protection?.year || '—'}</dd></div>
@@ -2704,16 +2754,18 @@ function renderDetailF(bridge) {
         <div class="detail-f-panels">
           <section class="detail-f-panel" id="detail-panel-overview" role="tabpanel" aria-labelledby="detail-tab-overview" data-detail-panel="overview" hidden>
             <div class="detail-f-kicker">00 / 概览</div>
-            <h2 class="detail-f-h2">一眼看完</h2>
-            <div class="detail-f-facts">${factsHtml}</div>
-            <div class="detail-f-overview-bottom">
-              <div class="detail-f-glance">
-                <h4>AT A GLANCE / 一眼</h4>
-                <dl>${glanceHtml}</dl>
-              </div>
-              <div class="detail-f-credit-block">
-                <h4>IMAGE / SOURCE</h4>
-                <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
+            <div class="detail-f-overview-body">
+              <figure class="detail-f-overview-photo">
+                ${isImage
+                  ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="eager">`
+                  : bridgeScene(bridge)}
+                <figcaption>${imageCredit}<small>${imageNote}</small></figcaption>
+              </figure>
+              <div class="detail-f-overview-data">
+                <div class="detail-f-facts">${factsHtml}</div>
+                <div class="detail-f-glance">
+                  <dl>${glanceHtml}</dl>
+                </div>
               </div>
             </div>
           </section>

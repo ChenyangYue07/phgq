@@ -4571,6 +4571,37 @@ body.detail-page #detail-view{ padding: 0; }
 .detail-f-glance dd{ margin: 0; text-align: right; color: rgba(242,238,228,.88); }
 .detail-f-credit{ margin: 0; font-size: 8px; line-height: 1.7; color: rgba(242,238,228,.48); }
 .detail-f-credit small{ display: block; margin-top: 5px; font-size: 6px; }
+.detail-f-overview-body{
+  display: grid;
+  grid-template-columns: minmax(300px,400px) minmax(0,1fr);
+  gap: 30px;
+  align-items: start;
+  margin-top: 12px;
+}
+.detail-f-overview-photo{ margin: 0; min-width: 0; }
+.detail-f-overview-photo img,
+.detail-f-overview-photo svg{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid rgba(242,238,228,.14);
+  background: #172a27;
+}
+.detail-f-overview-photo figcaption{
+  margin-top: 8px;
+  font-size: 8px;
+  line-height: 1.7;
+  color: rgba(242,238,228,.48);
+}
+.detail-f-overview-photo figcaption small{
+  display: block;
+  margin-top: 4px;
+  font-size: 6px;
+  color: rgba(242,238,228,.32);
+}
+.detail-f-overview-data{ min-width: 0; }
+.detail-f-overview-data .detail-f-glance{ margin-top: 16px; }
 .detail-f-arch{
   margin: 0;
   max-width: min(920px, 92vh);
@@ -4710,6 +4741,7 @@ body.detail-page #detail-view{ padding: 0; }
   .detail-f-couplet:first-child{ border-top: 0; padding-top: 0; }
   .detail-f-couplet:nth-child(2){ border-top: 0; padding-top: 0; }
   .detail-f-sources{ grid-template-columns: 1fr; }
+  .detail-f-overview-body{ grid-template-columns: 1fr; gap: 18px; }
   .detail-f-record{ display: none; }
 }
 @media (max-height: 860px){
@@ -4721,4 +4753,31 @@ body.detail-page #detail-view{ padding: 0; }
   .detail-f-h2{ font-size: 42px; margin-bottom: 12px; }
   .detail-f-timeline-item{ padding: 8px 0; }
   .detail-f-timeline-item p{ font-size: 14px; line-height: 1.55; }
+}
+
+/* Small cross-dissolve when returning from a bridge record to the atlas */
+::view-transition-group(root){
+  animation-duration: .4s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(root), ::view-transition-new(root){
+  animation-duration: .4s;
+  animation-timing-function: var(--ease);
+  animation-fill-mode: both;
+}
+::view-transition-old(root){ animation-name: detailReturnOut; }
+::view-transition-new(root){ animation-name: detailReturnIn; }
+@keyframes detailReturnOut{
+  from{ opacity: 1; transform: scale(1); filter: blur(0); }
+  to{ opacity: 0; transform: scale(1.012); filter: blur(1.2px); }
+}
+@keyframes detailReturnIn{
+  from{ opacity: 0; transform: scale(.995); filter: blur(1px); }
+  to{ opacity: 1; transform: none; filter: blur(0); }
+}
+body.detail-returning .detail-f{
+  animation: detailReturnOut .28s var(--ease) both;
+}
+body.detail-returning:not(.detail-page) #home-view{
+  animation: detailReturnIn .42s var(--ease) both;
 }
