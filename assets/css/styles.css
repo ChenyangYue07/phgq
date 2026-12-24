@@ -5090,3 +5090,17 @@ body.detail-page .map-lightbox-map svg text{ font-family: var(--sans) !important
 .detail-f-subhead{font-size:13px;}
 .detail-f-aside .detail-f-sources{gap:5px;}
 .detail-f-aside .detail-f-sources a{line-height:1.5;}
+
+
+/* Restore readable detail layout and page scrolling. */
+.detail-f-aside{ overflow: visible; padding: 4px 0 8px 22px; }
+.detail-f-aside .detail-f-overview-photo img,
+.detail-f-aside .detail-f-overview-photo svg{ width: min(100%, 132px); height: clamp(150px, 22vh, 188px); aspect-ratio: 3 / 4; object-fit: cover; }
+.detail-f-aside-location,
+.detail-f-aside-sources{ margin-top: 8px; }
+.detail-f-aside .detail-f-map .mini-location{ width: 100%; max-width: 100%; height: clamp(78px, 13vh, 116px); aspect-ratio: auto; }
+html.detail-page, body.detail-page{ overflow-x: hidden; overflow-y: auto; }
+body.detail-page #detail-view{ position: relative; inset: auto; width: 100%; height: auto; min-height: 100vh; overflow: visible; }
+.detail-f{ position: relative; inset: auto; min-height: 100vh; height: auto; overflow: visible; }
+.detail-f-body{ flex: 1 0 auto; min-height: 0; }
+.detail-f-panels{ overflow: visible; }
