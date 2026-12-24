@@ -4996,3 +4996,70 @@ body.detail-page .map-lightbox-map svg text{ font-family: var(--sans) !important
     border-top: 1px solid var(--line-strong);
   }
 }
+
+
+/* Clearer type scale and calmer reading rhythm for the light bridge record */
+.detail-f{
+  font-size: 14px;
+  line-height: 1.65;
+}
+.detail-f-brand,
+.detail-f-record{ font-size: 9px; letter-spacing: .08em; }
+.detail-f-head{ padding-top: 38px; padding-bottom: 14px; }
+.detail-f-badges{ gap: 7px; margin-bottom: 12px; }
+.detail-f-badge{ padding: 5px 10px; font-size: 10px; line-height: 1.35; }
+.detail-f-title{ font-size: clamp(54px, 5.2vw, 72px); line-height: 1.12; letter-spacing: -.035em; }
+.detail-f-alias{ margin-top: 8px; font-size: 14px; line-height: 1.65; }
+.detail-f-body{ grid-template-columns: 176px minmax(0,1fr); gap: 42px; padding-top: 34px; }
+.detail-f-nav{ padding-top: 22px; }
+.detail-f-tab{ gap: 10px; padding-top: 10px; padding-bottom: 10px; font-size: 17px; line-height: 1.5; }
+.detail-f-tab i{ font-size: 9px; }
+.detail-f-nav-hint{ font-size: 9px; }
+.detail-f-kicker{ font-size: 10px; letter-spacing: .12em; }
+.detail-f-h2{ margin: 7px 0 18px; font-size: clamp(34px, 3vw, 44px); line-height: 1.18; letter-spacing: -.025em; }
+.detail-f-fact{ padding: 12px 14px; }
+.detail-f-fact span{ margin-bottom: 5px; font-size: 10px; line-height: 1.45; }
+.detail-f-fact strong{ font-size: 14px; line-height: 1.6; }
+.detail-f-glance h4,
+.detail-f-credit-block h4{ font-size: 10px; letter-spacing: .1em; }
+.detail-f-glance dl div{ font-size: 12px; line-height: 1.65; }
+.detail-f-credit{ font-size: 11px; line-height: 1.75; }
+.detail-f-credit small{ font-size: 9px; }
+.detail-f-overview-photo figcaption{ font-size: 11px; line-height: 1.65; }
+.detail-f-overview-photo figcaption small{ font-size: 9px; }
+.detail-f-arch figcaption{ font-size: 10px; line-height: 1.6; }
+.detail-f .arch-data span{ font-size: 11px; line-height: 1.5; }
+.detail-f-features{ font-size: 12px; line-height: 1.7; }
+.detail-f-timeline{ gap: 12px; }
+.detail-f-timeline-item{ padding-left: 16px; }
+.detail-f-timeline-item p,
+.detail-f-trivia p{ font-size: 17px; line-height: 1.78; letter-spacing: .01em; }
+.detail-f-lit{ gap: 18px; }
+.detail-f-quote blockquote{ font-size: 18px; line-height: 1.8; }
+.detail-f-quote cite{ font-size: 10px; line-height: 1.55; }
+.detail-f-couplets{ gap: 16px 26px; }
+.detail-f-couplet b{ margin-bottom: 7px; font-size: 10px; }
+.detail-f-couplet p{ font-size: 14px; line-height: 1.75; }
+.detail-f-couplet small{ font-size: 11px; line-height: 1.65; }
+.detail-f-couplet-note{ font-size: 12px; line-height: 1.7; }
+.detail-f-poem h4{ font-size: 17px; }
+.detail-f-poem .poem-author{ font-size: 10px; }
+.detail-f-poem .poem-lines{ font-size: 16px; line-height: 1.9; }
+.detail-f-poem .poem-note{ font-size: 11px; line-height: 1.7; }
+.detail-f-trivias{ gap: 12px; }
+.detail-f-sources a{ font-size: 11px; line-height: 1.7; }
+.detail-f-sources a span{ font-size: 9px; }
+.detail-f-map-note{ font-size: 11px; line-height: 1.7; }
+.detail-f-subhead{ font-size: 10px; }
+.detail-f-foot{ font-size: 9px; }
+.detail-f-pager{ gap: 18px; }
+@media (max-height: 860px) and (min-width: 981px){
+  .detail-f{ padding-top: 14px; }
+  .detail-f-head{ padding-top: 22px; padding-bottom: 10px; }
+  .detail-f-title{ font-size: 54px; }
+  .detail-f-body{ padding-top: 24px; }
+  .detail-f-nav{ padding-top: 14px; }
+  .detail-f-h2{ font-size: 36px; margin-bottom: 12px; }
+  .detail-f-timeline-item p,
+  .detail-f-trivia p{ font-size: 15px; line-height: 1.65; }
+}
