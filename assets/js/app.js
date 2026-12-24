@@ -196,6 +196,12 @@ function setupGlobalEvents() {
   });
 
   document.addEventListener('click', (event) => {
+    const detailTab = event.target.closest('[data-detail-tab]');
+    if (detailTab) {
+      event.preventDefault();
+      activateDetailTab(detailTab.dataset.detailTab);
+      return;
+    }
     if (event.target.closest('[data-detail-map-expand]')) {
       openDetailMap();
       return;
@@ -216,6 +222,21 @@ function setupGlobalEvents() {
 
   document.addEventListener('keydown', (event) => {
     const meta = event.metaKey || event.ctrlKey;
+    if (
+      document.body.classList.contains('detail-page')
+      && !meta
+      && !event.target.closest?.('input, textarea, select, [contenteditable="true"]')
+      && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    ) {
+      const active = $('.detail-f-tab.is-active')?.dataset.detailTab;
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const index = detailTabOrder.indexOf(active);
+      if (index >= 0) {
+        event.preventDefault();
+        activateDetailTab(detailTabOrder[(index + direction + detailTabOrder.length) % detailTabOrder.length], true);
+      }
+      return;
+    }
     if (meta && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (!$('#home-view').hidden) {
@@ -343,10 +364,7 @@ function showDetail(id, options = {}) {
     return;
   }
   setPage('detail');
-  renderDetail(bridge);
-  setupDetailReveal();
-  window.requestAnimationFrame(fitDetailToOneScreen);
-  if (document.fonts?.ready) document.fonts.ready.then(fitDetailToOneScreen);
+  renderDetailF(bridge);
   const header = $('#site-header');
   if (header) {
     header.classList.remove('is-inverted', 'is-scrolled');
@@ -356,6 +374,23 @@ function showDetail(id, options = {}) {
   if (!options.silent) {
     $('#detail-view h1')?.focus({ preventScroll: true });
   }
+}
+
+const detailTabOrder = ['overview', 'scale', 'history', 'literature', 'trivia', 'location'];
+
+function activateDetailTab(name, focus = false) {
+  const target = detailTabOrder.includes(name) ? name : 'overview';
+  $$('.detail-f-tab').forEach((tab) => {
+    const active = tab.dataset.detailTab === target;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+    if (active && focus) tab.focus({ preventScroll: true });
+  });
+  $$('.detail-f-panel').forEach((panel) => {
+    const active = panel.dataset.detailPanel === target;
+    panel.hidden = !active;
+    if (active) panel.scrollTop = 0;
+  });
 }
 
 function fitDetailToOneScreen() {
@@ -2538,6 +2573,216 @@ function renderDetail(bridge) {
   }
 }
 
+function detailFLiteratureMarkup(bridge) {
+  const quotes = bridge.quotes || [];
+  const couplets = bridge.couplets || [];
+  const poems = bridge.poems || [];
+  if (!quotes.length && !couplets.length && !poems.length && !bridge.coupletNote) {
+    return '<p class="detail-f-empty">暂无文献与题咏记录。</p>';
+  }
+  return `<div class="detail-f-lit">
+    ${quotes.map((quote) => `
+      <article class="detail-f-quote">
+        <blockquote>${escapeHtml(quote.text)}</blockquote>
+        <cite>${escapeHtml(quote.source || '')}</cite>
+      </article>`).join('')}
+    ${couplets.length ? `<div class="detail-f-couplets">${couplets.map((couplet) => `
+      <article class="detail-f-couplet">
+        <b>${escapeHtml(couplet.side || '桥联')}</b>
+        <p>${escapeHtml(couplet.text)}</p>
+        ${couplet.reading ? `<small>${escapeHtml(couplet.reading)}</small>` : ''}
+      </article>`).join('')}</div>` : ''}
+    ${bridge.coupletNote ? `<p class="detail-f-couplet-note">${escapeHtml(bridge.coupletNote)}</p>` : ''}
+    ${poems.map((poem) => `
+      <article class="detail-f-poem">
+        <h4>${escapeHtml(poem.title || '')}</h4>
+        <p class="poem-author">${escapeHtml(poem.author || '')}</p>
+        <div class="poem-lines">${(poem.lines || []).map((line) => `<div>${escapeHtml(line)}</div>`).join('')}</div>
+        ${poem.note ? `<p class="poem-note">${escapeHtml(poem.note)}</p>` : ''}
+      </article>`).join('')}
+  </div>`;
+}
+
+function renderDetailF(bridge) {
+  const view = $('#detail-view');
+  if (!view) return;
+  const all = state.bridges;
+  const index = all.findIndex((item) => item.id === bridge.id);
+  const prev = all[(index - 1 + all.length) % all.length];
+  const next = all[(index + 1) % all.length];
+  const sourceLinks = [...new Set(bridge.sources || [])]
+    .map((id) => state.sourceById.get(id))
+    .filter(Boolean);
+  const verification = bridge.verification || {};
+  const verifyLabel = verification.articleMatched
+    ? '官方词条已核验'
+    : verification.municipalMatched
+      ? '官方市保名录已匹配'
+      : verification.planMatched
+        ? '保护规划已著录'
+        : '据人工校注来源';
+  const isImage = Boolean(bridge.image);
+  const imageCredit = isImage
+    ? escapeHtml(bridge.image.credit || '图片版权归原作者及原网站')
+    : '暂无实景图 · 依据桥型数据生成的桥影示意';
+  const imageNote = isImage ? escapeHtml(bridge.image.note || '') : 'GENERATED / SVG';
+  const facts = [
+    ['ERA / 年代', bridge.era?.label || '待考'],
+    ['PLACE / 位置', `${bridge.location?.town || '待考'} ${bridge.location?.village || ''}`],
+    ['WATER / 水脉', waterwayLabelOf(bridge)],
+    ['FORM / 桥型', `${bridge.architecture?.type || '待考'}${bridge.architecture?.arches ? ` · ${bridge.architecture.arches}孔` : ''}`],
+    ['PROTECTION / 级别', bridge.protection?.level || '待考'],
+    ['SOURCE / 核验', verifyLabel],
+  ];
+  const factsHtml = facts.map(([label, value]) => `<div class="detail-f-fact"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join('');
+  const glance = [
+    ['保护级别', bridge.protection?.level || '待考'],
+    ['公布年份', bridge.protection?.year || '—'],
+    ['坐标精度', precisionLabel(bridge.location?.precision)],
+    ['资料来源', `${sourceLinks.length} 种`],
+  ];
+  const glanceHtml = glance.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
+  const historyHtml = (bridge.history || []).length
+    ? `<div class="detail-f-timeline">${bridge.history.map((paragraph, i) => `
+        <div class="detail-f-timeline-item">
+          <span>${String(i + 1).padStart(2, '0')}</span>
+          <p>${escapeHtml(paragraph)}</p>
+        </div>`).join('')}</div>`
+    : '<p class="detail-f-empty">暂无沿革记录。</p>';
+  const triviaHtml = (bridge.trivia || []).length
+    ? `<div class="detail-f-trivias">${bridge.trivia.map((text, i) => `
+        <div class="detail-f-trivia"><span>${String(i + 1).padStart(2, '0')}</span><p>${escapeHtml(text)}</p></div>`).join('')}</div>`
+    : '<p class="detail-f-empty">暂无冷知识记录。</p>';
+  const sourcesHtml = sourceLinks.length
+    ? `<div class="detail-f-sources">${sourceLinks.map((source, i) => `
+        <a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(source.title)}</a>`).join('')}</div>`
+    : '<p class="detail-f-empty">暂无来源记录。</p>';
+  const features = (bridge.architecture?.features || []).join(' · ');
+  const defaultTab = (bridge.history || []).length ? 'history' : 'overview';
+  const tabs = [
+    ['overview', '概览', ''],
+    ['scale', '桥的尺度', '01'],
+    ['history', '沿革', '02'],
+    ['literature', '文献与题咏', '03'],
+    ['trivia', '冷知识', '04'],
+    ['location', '位置与来源', '05'],
+  ];
+  const tabsHtml = tabs.map(([id, label, number]) => `
+    <button class="detail-f-tab" type="button" role="tab" id="detail-tab-${id}" aria-controls="detail-panel-${id}" aria-selected="false" data-detail-tab="${id}">
+      ${number ? `<i>${number}</i>` : ''}<span>${label}</span>
+    </button>`).join('');
+
+  view.innerHTML = `
+    <div class="detail-f">
+      <div class="detail-f-bg" aria-hidden="true">
+        ${isImage ? `<img src="${escapeAttr(bridge.image.src)}" alt="" loading="eager">` : bridgeScene(bridge)}
+      </div>
+      <div class="detail-f-wash" aria-hidden="true"></div>
+      <header class="detail-f-top">
+        <a class="detail-f-brand" href="#atlas"><span class="mark">桥</span><span>桥见嘉兴 / JIAXING BRIDGE ATLAS</span></a>
+        <div class="detail-f-record">
+          <span>JIAXING / BRIDGE RECORD</span>
+          <span>NODE · ${escapeHtml(bridge.id.toUpperCase())}</span>
+          <span>${escapeHtml(formatCoords(bridge))}</span>
+        </div>
+      </header>
+      <div class="detail-f-head">
+        <div class="detail-f-badges">
+          <span class="detail-f-badge is-seal">${escapeHtml(bridge.protection?.level || '待考')}</span>
+          <span class="detail-f-badge">${escapeHtml(bridge.statusLabel || '')}</span>
+          ${bridge.group ? `<span class="detail-f-badge">${escapeHtml(bridge.group)}</span>` : ''}
+          <span class="detail-f-badge">${escapeHtml(verifyLabel)}</span>
+        </div>
+        <h1 class="detail-f-title" tabindex="-1">${escapeHtml(bridge.name)}</h1>
+        <p class="detail-f-alias">${bridge.aliases?.length ? `又名 ${bridge.aliases.map(escapeHtml).join(' / ')}` : '无别名记录'} · ${escapeHtml(bridge.era?.label || '年代待考')}</p>
+        <p class="detail-f-summary">${escapeHtml(bridge.summary)}</p>
+      </div>
+      <div class="detail-f-body">
+        <nav class="detail-f-nav" role="tablist" aria-label="桥志章节" aria-orientation="vertical">
+          ${tabsHtml}
+          <div class="detail-f-nav-hint">点击切换<br>← → 键切换</div>
+        </nav>
+        <div class="detail-f-panels">
+          <section class="detail-f-panel" id="detail-panel-overview" role="tabpanel" aria-labelledby="detail-tab-overview" data-detail-panel="overview" hidden>
+            <div class="detail-f-kicker">00 / 概览</div>
+            <h2 class="detail-f-h2">一眼看完</h2>
+            <div class="detail-f-facts">${factsHtml}</div>
+            <div class="detail-f-overview-bottom">
+              <div class="detail-f-glance">
+                <h4>AT A GLANCE / 一眼</h4>
+                <dl>${glanceHtml}</dl>
+              </div>
+              <div class="detail-f-credit-block">
+                <h4>IMAGE / SOURCE</h4>
+                <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
+              </div>
+            </div>
+          </section>
+          <section class="detail-f-panel" id="detail-panel-scale" role="tabpanel" aria-labelledby="detail-tab-scale" data-detail-panel="scale" hidden>
+            <div class="detail-f-kicker">01 / 桥的尺度</div>
+            <h2 class="detail-f-h2">桥的尺度</h2>
+            <figure class="detail-f-arch">
+              ${architectureDiagram(bridge)}
+              <figcaption><span>依据桥型、孔数与尺寸数据生成 · 非测绘图</span><span>${escapeHtml(bridge.architecture?.note || '')}</span></figcaption>
+            </figure>
+            ${archData(bridge, false)}
+            ${features ? `<p class="detail-f-features">特征：${escapeHtml(features)}</p>` : ''}
+          </section>
+          <section class="detail-f-panel" id="detail-panel-history" role="tabpanel" aria-labelledby="detail-tab-history" data-detail-panel="history" hidden>
+            <div class="detail-f-kicker">02 / 沿革</div>
+            <h2 class="detail-f-h2">从方志到石券上的名字</h2>
+            ${historyHtml}
+          </section>
+          <section class="detail-f-panel" id="detail-panel-literature" role="tabpanel" aria-labelledby="detail-tab-literature" data-detail-panel="literature" hidden>
+            <div class="detail-f-kicker">03 / 文献与题咏</div>
+            <h2 class="detail-f-h2">刻在石头上的水路地图</h2>
+            ${detailFLiteratureMarkup(bridge)}
+          </section>
+          <section class="detail-f-panel" id="detail-panel-trivia" role="tabpanel" aria-labelledby="detail-tab-trivia" data-detail-panel="trivia" hidden>
+            <div class="detail-f-kicker">04 / 冷知识</div>
+            <h2 class="detail-f-h2">关于这座桥的细节</h2>
+            ${triviaHtml}
+          </section>
+          <section class="detail-f-panel" id="detail-panel-location" role="tabpanel" aria-labelledby="detail-tab-location" data-detail-panel="location" hidden>
+            <div class="detail-f-kicker">05 / 位置与来源</div>
+            <h2 class="detail-f-h2">桥在水上的位置</h2>
+            <div class="detail-f-location">
+              <div class="detail-f-map">${miniMap(bridge)}</div>
+              <p class="detail-f-map-note">${escapeHtml(bridge.location?.address || '')}${bridge.location?.note ? ` · ${escapeHtml(bridge.location.note)}` : ''}</p>
+              ${sourcesHtml}
+              <p class="detail-f-credit">${imageCredit}<small>${imageNote}</small></p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="detail-f-foot">
+        <a class="detail-f-back" href="#atlas">← 回到古桥图谱</a>
+        <nav class="detail-f-pager" aria-label="相邻古桥">
+          <a href="#bridge/${encodeURIComponent(prev.id)}">← ${escapeHtml(prev.name)}</a>
+          <span class="page-no">${String(index + 1).padStart(2, '0')} / ${all.length}</span>
+          <a href="#bridge/${encodeURIComponent(next.id)}">${escapeHtml(next.name)} →</a>
+        </nav>
+      </footer>
+      <div class="map-lightbox" id="detail-map-lightbox" hidden>
+        <div class="map-lightbox-card" role="dialog" aria-modal="true" aria-labelledby="detail-map-title">
+          <button class="map-lightbox-close" type="button" data-detail-map-close aria-label="关闭放大的位置图">×</button>
+          <div class="map-lightbox-head">
+            <span>LOCATION / 位置示意</span>
+            <h3 id="detail-map-title">${escapeHtml(bridge.name)} · 位置图</h3>
+          </div>
+          <div class="map-lightbox-map">${miniMapSVG(bridge, true)}</div>
+          <p class="map-lightbox-note">${escapeHtml(bridge.location?.note || '地图为研究示意，非测绘成果。')}</p>
+        </div>
+      </div>
+    </div>`;
+  const lightbox = view.querySelector('#detail-map-lightbox');
+  if (lightbox) {
+    $$('body > .map-lightbox').forEach((node) => node.remove());
+    document.body.appendChild(lightbox);
+  }
+  activateDetailTab(defaultTab);
+}
+
 function renderTextSection(bridge) {
   const quotes = bridge.quotes || [];
   const couplets = bridge.couplets || [];
@@ -2568,7 +2813,7 @@ function renderTextSection(bridge) {
     </section>`;
 }
 
-function archData(bridge) {
+function archData(bridge, includeFeatures = true) {
   const a = bridge.architecture || {};
   const values = [];
   if (a.arches) values.push(`<span><strong>${a.arches}</strong> 孔</span>`);
@@ -2577,7 +2822,7 @@ function archData(bridge) {
   if (a.riseM) values.push(`<span>矢高 <strong>${a.riseM}</strong> m</span>`);
   if (a.middleSpanM) values.push(`<span>中孔跨 <strong>${a.middleSpanM}</strong> m</span>`);
   if (a.steps) values.push(`<span><strong>${a.steps}</strong> 级石阶</span>`);
-  if (a.features?.length) values.push(`<span>特征：<strong>${escapeHtml(a.features.slice(0, 3).join('、'))}</strong></span>`);
+  if (includeFeatures && a.features?.length) values.push(`<span>特征：<strong>${escapeHtml(a.features.slice(0, 3).join('、'))}</strong></span>`);
   return values.length ? `<div class="arch-data">${values.join('')}</div>` : '';
 }
 
