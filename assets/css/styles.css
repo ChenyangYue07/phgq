@@ -4977,6 +4977,8 @@ body.detail-page #detail-view{ padding: 0; }
 .detail-f-empty,
 .detail-f-brand .mark{ font-family: var(--sans); }
 .detail-f svg text{ font-family: var(--sans) !important; }
+body.detail-page .map-lightbox h3,
+body.detail-page .map-lightbox-map svg text{ font-family: var(--sans) !important; }
 @media (max-width: 980px){
   .detail-f-head{ padding-top: 34px; }
   .detail-f-overview-body{ grid-template-columns: 1fr; grid-template-rows: auto; display: block; }
