@@ -320,7 +320,7 @@ function closeMapLens(instant = false) {
     state.indexCounty = null;
     renderAtlasModes();
     renderMap({ animate: true });
-    const active = $(`.map-lens-button[data-lens="${state.atlasMode}"]`);
+    const active = $('.map-lens-button[data-lens="map"]');
     active?.focus({ preventScroll: true });
   };
   if (!instant && mode && state.lensPositions.size) {
@@ -1274,7 +1274,9 @@ function updateAtlasModeView() {
   });
   const lensOpen = lens && !lens.hidden;
   $$('.map-lens-button').forEach((button) => {
-    const active = lensOpen && button.dataset.lens === state.atlasMode;
+    const active = button.dataset.lens === 'map'
+      ? !lensOpen
+      : lensOpen && button.dataset.lens === state.atlasMode;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -1296,6 +1298,10 @@ function setAtlasMode(mode, options = {}) {
   if (mode !== 'timeline') state.timelineEra = 'all';
   if (mode !== 'water') state.waterSystemFilter = null;
   if (mode !== 'index') state.indexCounty = null;
+  if (mode === 'water') {
+    state.selectedCounty = null;
+    state.selectedMapId = null;
+  }
   if (mode === 'water' && options.waterSystemId) state.waterSystemFilter = options.waterSystemId;
   if (mode === 'water' && state.waterSystemFilter) {
     const selectedSystem = state.waterSystems.find((system) => system.id === state.waterSystemFilter);
@@ -1402,6 +1408,11 @@ function setupAtlasModes() {
   $$('.map-lens-button').forEach((button) => {
     button.addEventListener('click', () => {
       const lens = $('#map-lens');
+      if (button.dataset.lens === 'map') {
+        closeMapLens(true);
+        returnToJiaxing();
+        return;
+      }
       if (lens && !lens.hidden && state.lensMode === button.dataset.lens) {
         closeMapLens();
         return;
@@ -2115,16 +2126,20 @@ function singleMarker(bridge, x, y) {
     </g>`;
 }
 
-function clusterMarker(cluster) {
-  const mobile = window.innerWidth < 760;
-  const groups = new Set(cluster.items.map(levelGroup));
-  const towns = new Set(cluster.items.map((item) => item.location?.town));
-  const groupNames = new Set(cluster.items.map((item) => item.group).filter(Boolean));
+function clusterLabel(bridges) {
+  const towns = new Set(bridges.map((item) => item.location?.town).filter(Boolean));
+  const groupNames = new Set(bridges.map((item) => item.group).filter(Boolean));
   let label = '相邻桥点';
   const singleGroup = groupNames.size === 1 ? [...groupNames][0] : null;
-  const allInGroup = singleGroup && cluster.items.every((item) => item.group === singleGroup);
+  const allInGroup = singleGroup && bridges.every((item) => item.group === singleGroup);
   if (allInGroup) label = singleGroup;
   else if (towns.size === 1) label = `${[...towns][0]}桥群`;
+  return label;
+}
+
+function clusterMarker(cluster) {
+  const mobile = window.innerWidth < 760;
+  const label = clusterLabel(cluster.items);
   const ids = cluster.items.map((item) => item.id).join(',');
   return `
     <g class="map-cluster" data-ids="${escapeAttr(ids)}" data-x="${cluster.x}" data-y="${cluster.y}"
@@ -2422,8 +2437,7 @@ function showClusterPopover(ids) {
   const stage = $('#map-stage');
   const bridges = ids.map((id) => state.bridgeById.get(id)).filter(Boolean);
   if (!stage || !bridges.length) return;
-  const groupNames = [...new Set(bridges.map((bridge) => bridge.group).filter(Boolean))];
-  const title = groupNames.length === 1 ? groupNames[0] : `${bridges.length} 座相邻古桥`;
+  const title = clusterLabel(bridges);
   const photos = bridges.filter((bridge) => bridge.image?.src).slice(0, 3);
   const visualSet = photos.length ? photos : [bridges[0]];
   const popover = document.createElement('div');
@@ -2438,7 +2452,6 @@ function showClusterPopover(ids) {
             : bridgeScene(bridge)}
           <figcaption>${escapeHtml(bridge.name)}</figcaption>
         </figure>`).join('')}
-      <span class="cluster-photo-count">${photos.length ? `${photos.length} 张实景` : '桥影示意'} · ${bridges.length} 桥</span>
     </div>
     <p class="map-popover-label">BRIDGE CLUSTER</p>
     <h4>${escapeHtml(title)}</h4>

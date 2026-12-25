@@ -5602,8 +5602,8 @@ body[data-lens] .scene .map-scale{
 
 /* Water keeps the map softly blurred, but the water routes stay crisp above it. */
 body[data-lens="water"] #bridge-map{
-  opacity: .68 !important;
-  filter: blur(4px) saturate(.65) !important;
+  opacity: .72 !important;
+  filter: blur(3px) saturate(.68) !important;
   transform: none !important;
   visibility: visible !important;
   width: 100% !important;
