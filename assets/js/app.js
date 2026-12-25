@@ -3472,3 +3472,17 @@ const miniMapSVGBeforeLightDetail = miniMapSVG;
 miniMapSVG = function(bridge, focus = false) {
   return miniMapSVGBeforeLightDetail(bridge, focus, true);
 };
+
+
+const renderDetailFBeforeRemovingImageNote = renderDetailF;
+renderDetailF = function(...args) {
+  renderDetailFBeforeRemovingImageNote(...args);
+  const locationPanel = document.querySelector('#detail-panel-location');
+  if (!locationPanel) return;
+  const imageHeading = Array.from(locationPanel.querySelectorAll('.detail-f-subhead'))
+    .find((heading) => /^IMAGE\s*\//i.test(heading.textContent.trim()));
+  if (!imageHeading) return;
+  const imageCredit = imageHeading.nextElementSibling;
+  imageHeading.remove();
+  if (imageCredit?.classList.contains('detail-f-credit')) imageCredit.remove();
+};
