@@ -5166,3 +5166,16 @@ body.detail-page .detail-f-overview-photo svg {
 .map-lightbox-map {
   background: var(--paper-2);
 }
+
+
+/* Revert the detail photo to 16:9; keep the unexpanded map transparent. */
+body.detail-page .detail-f-overview-photo img,
+body.detail-page .detail-f-overview-photo svg {
+  aspect-ratio: 16 / 9 !important;
+}
+.detail-f-aside .detail-f-map .mini-location {
+  background: transparent !important;
+}
+.map-lightbox-map {
+  background: var(--paper-2);
+}
