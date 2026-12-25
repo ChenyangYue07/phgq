@@ -145,6 +145,16 @@ function setSceneView(view, options = {}) {
     hideMapTip();
     closeMapLens();
     setAtlasImmersive(false);
+    if (document.body.classList.contains('bridge-inline')) {
+      const detail = $('#detail-view');
+      if (detail) detail.hidden = true;
+      document.body.classList.remove('bridge-inline');
+    }
+  } else if ($('#map-lens')?.hidden) {
+    const delay = document.body.classList.contains('scene-transitioning') ? 2600 : 80;
+    window.setTimeout(() => {
+      if (state.sceneView === 'map' && $('#map-lens')?.hidden) openMapLens(state.atlasMode || 'index');
+    }, delay);
   }
   if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -186,7 +196,7 @@ function setupGlobalEvents() {
       return;
     }
     const link = event.target.closest('a[href]');
-    if (!link || $('#home-view').hidden) return;
+    if (!link || $('#home-view').hidden || link.closest('.detail-f-back, .detail-f-brand')) return;
     const href = link.getAttribute('href');
     if (!PAGE_HASHES.includes(href)) return;
     event.preventDefault();
@@ -199,7 +209,7 @@ function setupGlobalEvents() {
     const returnLink = event.target.closest('.detail-f-back, .detail-f-brand');
     if (
       returnLink
-      && document.body.classList.contains('detail-page')
+      && (document.body.classList.contains('detail-page') || document.body.classList.contains('bridge-inline'))
       && !event.metaKey
       && !event.ctrlKey
       && !event.shiftKey
@@ -230,13 +240,17 @@ function setupGlobalEvents() {
     resizeTimer = window.setTimeout(() => {
       if (state.projection && !$('#home-view').hidden) renderMap();
       if (document.body.classList.contains('detail-page')) fitDetailToOneScreen();
+      if (state.sceneView === 'map' && $('#map-lens') && !$('#map-lens').hidden) {
+        const toolbar = $('#atlas .map-toolbar');
+        if (toolbar) document.documentElement.style.setProperty('--console-toolbar-h', `${Math.round(toolbar.getBoundingClientRect().height)}px`);
+      }
     }, 260);
   }, { passive: true });
 
   document.addEventListener('keydown', (event) => {
     const meta = event.metaKey || event.ctrlKey;
     if (
-      document.body.classList.contains('detail-page')
+      (document.body.classList.contains('detail-page') || document.body.classList.contains('bridge-inline'))
       && !meta
       && !event.target.closest?.('input, textarea, select, [contenteditable="true"]')
       && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
@@ -337,6 +351,7 @@ function setPage(view) {
   const detailMode = view === 'detail';
   document.body.classList.toggle('detail-page', detailMode);
   document.documentElement.classList.toggle('detail-page', detailMode);
+  if (!detailMode) document.body.classList.remove('bridge-inline');
   if (view !== 'detail') closeDetailMap();
   home.hidden = view !== 'home';
   detail.hidden = view !== 'detail';
@@ -376,16 +391,27 @@ function showDetail(id, options = {}) {
     window.location.hash = '#atlas';
     return;
   }
-  setPage('detail');
-  renderDetailF(bridge);
-  const header = $('#site-header');
-  if (header) {
-    header.classList.remove('is-inverted', 'is-scrolled');
+  const wasInline = document.body.classList.contains('bridge-inline') && !$('#home-view').hidden;
+  if (!wasInline) setPage('home');
+  if (state.sceneView !== 'map') {
+    prepareMapEntry();
+    setSceneView('map', { mapPrepared: true, keepScroll: true });
   }
+  renderDetailF(bridge);
+  const detail = $('#detail-view');
+  if (detail) detail.hidden = false;
+  document.body.classList.remove('detail-page');
+  document.documentElement.classList.remove('detail-page');
+  document.body.classList.add('bridge-inline');
   document.title = `${bridge.name} · 桥见嘉兴`;
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  window.requestAnimationFrame(() => {
+    if (!detail) return;
+    const header = $('#site-header');
+    const top = detail.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height || 0);
+    window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
   if (!options.silent) {
-    $('#detail-view h1')?.focus({ preventScroll: true });
+    window.setTimeout(() => $('#detail-view h1')?.focus({ preventScroll: true }), 0);
   }
 }
 
@@ -469,23 +495,8 @@ function openBridgeWithTransition(href) {
     window.location.hash = href || '#atlas';
     return;
   }
-  if (document.body.classList.contains('bridge-transitioning')) return;
-  const fromConsole = !$('#home-view').hidden && state.sceneView === 'map' && !$('#atlas').hidden;
-  if (reducedMotion || !fromConsole || !$('#bridge-model-stage')) {
-    window.history.pushState(null, '', href);
-    showDetail(id);
-    return;
-  }
-  document.body.classList.add('bridge-transitioning');
-  closeMapPopover();
-  closeMapInspector();
-  hideMapTip();
-  showBridgeModelStage(bridge, () => {
-    window.history.pushState(null, '', href);
-    showDetail(id, { silent: true });
-    hideBridgeModelStage();
-    document.body.classList.remove('bridge-transitioning');
-  });
+  window.history.pushState(null, '', href);
+  showDetail(id);
 }
 
 let detailReturnLock = false;
@@ -1184,14 +1195,19 @@ function renderLensChips() {
   const strip = $('#lens-chip-strip');
   if (!strip) return;
   let bridges = [];
-  if (state.atlasMode === 'timeline' && state.timelineEra !== 'all') {
-    bridges = state.filtered.filter((bridge) => timelineEraName(bridge) === state.timelineEra);
-  } else if (state.atlasMode === 'water' && state.waterSystemFilter) {
-    bridges = state.filtered.filter((bridge) => bridge.location?.waterSystem === state.waterSystemFilter);
+  if (state.atlasMode === 'timeline') {
+    bridges = state.filtered.filter((bridge) => state.timelineEra === 'all' || timelineEraName(bridge) === state.timelineEra);
+  } else if (state.atlasMode === 'water') {
+    bridges = state.filtered.filter((bridge) => !state.waterSystemFilter || bridge.location?.waterSystem === state.waterSystemFilter);
+  } else if (state.atlasMode === 'trivia') {
+    const triviaBridgeIds = new Set(state.triviaItems.map((item) => item.bridge.id));
+    bridges = state.filtered.filter((bridge) => triviaBridgeIds.has(bridge.id));
+  } else {
+    bridges = state.filtered.filter((bridge) => !state.indexCounty || countyNameOf(bridge) === state.indexCounty);
   }
   if (!bridges.length) {
-    strip.hidden = true;
-    strip.innerHTML = '';
+    strip.hidden = false;
+    strip.innerHTML = '<p class="lens-empty">当前筛选下无桥目。</p>';
     return;
   }
   const order = TIMELINE_ERAS.map((era) => era.name);
@@ -1279,26 +1295,17 @@ function openMapLens(mode, options = {}) {
   buildLensVisual(mode, 1000);
   updateAtlasModeView();
   renderLensChips();
-  const focusTarget = $('#lens-hud .lens-close');
-  window.setTimeout(() => focusTarget?.focus({ preventScroll: true }), 80);
+  const mapToolbar = $('#atlas .map-toolbar');
+  if (mapToolbar) {
+    document.documentElement.style.setProperty('--console-toolbar-h', `${Math.round(mapToolbar.getBoundingClientRect().height)}px`);
+  }
 }
 
 function previewBridgeOnMap(bridge) {
   if (!bridge) return;
-  closeMapLens(true);
-  if (bridge.location?.lat == null || bridge.location?.lng == null) {
-    showToast('这座桥暂无可靠坐标，已打开桥志。');
-    window.location.hash = `#bridge/${encodeURIComponent(bridge.id)}`;
-    return;
-  }
-  state.selectedCounty = countyNameOf(bridge);
-  closeMapPopover();
-  closeMapInspector();
-  state.selectedMapId = bridge.id;
-  renderMap({ animate: true });
-  openBridgeInspector(bridge);
-  focusMapOnBridge(bridge);
-  selectMapBridge(bridge.id);
+  const href = `#bridge/${encodeURIComponent(bridge.id)}`;
+  window.history.pushState(null, '', href);
+  showDetail(bridge.id);
 }
 
 function selectTimelineEra(era) {
@@ -1375,6 +1382,7 @@ function setupAtlasModes() {
     const value = button.dataset.indexCounty;
     state.indexCounty = value === 'all' ? null : value;
     renderIndexPane();
+    renderLensChips();
     updateLensHighlights();
   });
   $('#lens-svg')?.addEventListener('click', (event) => {

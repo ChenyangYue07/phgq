@@ -5190,3 +5190,207 @@ body.detail-page .detail-f-overview-photo svg {
 body.detail-page .detail-f-aside .detail-f-map .mini-location {
   border: 1px solid #aaa79f;
 }
+/* =========================================================
+   Current pass: inline record below console, inline modes,
+   restored right rail and cleaner image/map surfaces
+   ========================================================= */
+
+/* Restore the three-column bridge record (main writing + right rail). */
+.detail-f-body{ grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 30px; padding-top: 30px; }
+.detail-f-main{ display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 28px; min-width: 0; min-height: 0; }
+.detail-f-main .detail-f-nav{ padding-top: 20px; }
+.detail-f-main .detail-f-panels{ padding-top: 0; }
+.detail-f-overview-body{ display: block; margin-top: 12px; }
+.detail-f-overview-photo{ display: block; margin: 0; }
+.detail-f-aside{ display: block; min-width: 0; min-height: 0; overflow: hidden; padding: 4px 0 8px 22px; border-left: 1px solid var(--line-strong); }
+.detail-f-aside .detail-f-overview-photo img,
+.detail-f-aside .detail-f-overview-photo svg{
+  display: block; width: 100%; max-width: none;
+  height: auto; min-height: 0;
+  aspect-ratio: 16 / 9; object-fit: cover;
+  border: 0; background: transparent;
+}
+.detail-f-overview-photo img,
+.detail-f-overview-photo svg{ border: 0; background: transparent; }
+.detail-f-aside .detail-f-overview-photo figcaption{ font-size: 9px; line-height: 1.35; }
+.detail-f-aside .detail-f-overview-photo figcaption small{ margin-top: 2px; font-size: 8px; line-height: 1.3; }
+.detail-f-aside-location, .detail-f-aside-sources{ margin-top: 6px; }
+.detail-f-aside .detail-f-subhead{ margin-bottom: 4px; }
+.detail-f-aside .detail-f-map .mini-location{ height: clamp(70px, 11vh, 105px); }
+.detail-f-aside .detail-f-map-note{ margin-top: 3px; font-size: 9px; line-height: 1.3; }
+.detail-f-aside .detail-f-sources{ gap: 2px; }
+.detail-f-aside .detail-f-sources a{ font-size: 9px; line-height: 1.25; }
+.detail-f .detail-f-map .mini-location,
+.detail-f-aside .detail-f-map .mini-location{ border: 1px solid #aaa79f; background: transparent; }
+
+/* The chapter rail is the one place that keeps its serif face. */
+.detail-f-title{ font-family: var(--sans); font-weight: 700; }
+.detail-f-h2,
+.detail-f-subhead,
+.detail-f-glance h4,
+.detail-f-credit-block h4,
+.detail-f-alias,
+.detail-f-timeline-item p,
+.detail-f-trivia p,
+.detail-f-quote blockquote,
+.detail-f-couplet p,
+.detail-f-poem h4,
+.detail-f-poem .poem-lines,
+.detail-f-empty{ font-family: var(--sans); }
+.detail-f svg text{ font-family: var(--sans) !important; }
+body.bridge-inline .map-lightbox h3,
+body.bridge-inline .map-lightbox-map svg text{ font-family: var(--sans) !important; }
+
+/* Inline record: below the console, not a separate full-page view. */
+body.bridge-inline #detail-view{
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: calc(100svh - var(--header-h));
+  min-height: 620px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  scroll-margin-top: var(--header-h);
+}
+body.bridge-inline .detail-f{
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+body.bridge-inline .detail-f-aside{
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Inline console modes: left categories, central drawing/map, right bridge list. */
+.map-literature,
+.atlas-vertical-title{ display: none !important; }
+.map-lens-backdrop,
+.lens-close,
+.lens-hud-head{ display: none !important; }
+.map-lens{ position: absolute; inset: 0; z-index: 30; display: block; padding: 0; background: none; pointer-events: none; }
+.map-lens[hidden]{ display: none; }
+body[data-lens] .lens-hud{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(230px,300px) minmax(0,1fr) minmax(230px,280px);
+  grid-template-rows: 1fr;
+  gap: 0;
+  padding: var(--console-toolbar-h, 59px) 0 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+  pointer-events: none;
+}
+body[data-lens] .lens-hud-controls{
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  align-self: stretch;
+  overflow-y: auto;
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(7,20,18,.96), rgba(7,20,18,.9));
+  border-right: 1px solid rgba(242,238,228,.14);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242,238,228,.22) transparent;
+}
+body[data-lens] .lens-chip-strip{
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  align-self: stretch;
+  overflow-y: auto;
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(7,20,18,.96), rgba(7,20,18,.9));
+  border: 0;
+  border-left: 1px solid rgba(242,238,228,.14);
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242,238,228,.22) transparent;
+}
+body[data-lens] .lens-hud-controls::before,
+body[data-lens] .lens-chip-strip::before{
+  display: block;
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .16em;
+  color: #d7b37d;
+}
+body[data-lens] .lens-hud-controls::before{ content: "栏目"; }
+body[data-lens="index"] .lens-hud-controls::before{ content: "桥谱 · 栏目"; }
+body[data-lens="timeline"] .lens-hud-controls::before{ content: "年轮 · 栏目"; }
+body[data-lens="water"] .lens-hud-controls::before{ content: "水脉 · 栏目"; }
+body[data-lens="trivia"] .lens-hud-controls::before{ content: "冷知识 · 栏目"; }
+body[data-lens] .lens-chip-strip::before{ content: "桥目"; }
+body[data-lens] .lens-chip{
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+  text-align: left;
+  padding: 8px 10px;
+}
+body[data-lens] .lens-chip span{ text-align: left; }
+.lens-empty{ margin: 10px 0; font-family: var(--serif); font-size: 12px; color: rgba(242,238,228,.55); }
+
+/* Keep the mode tabs available while a lens is open. */
+body[data-lens] .scene .map-toolbar{ z-index: 40; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+
+/* Mode-specific centre visuals. */
+body[data-lens="timeline"] #bridge-map,
+body[data-lens="trivia"] #bridge-map{ opacity: 0 !important; visibility: hidden !important; }
+body[data-lens="index"] #bridge-map{ opacity: .55 !important; filter: saturate(.72) !important; transform: none !important; }
+body[data-lens="water"] #bridge-map{
+  opacity: .78 !important;
+  filter: blur(2.5px) saturate(.72) !important;
+  transform: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+body[data-lens="water"] #lens-svg{ display: none !important; }
+body[data-lens="water"] .lens-hud{ overflow: visible; }
+body[data-lens="water"] .lens-hud-controls{ width: auto; margin: 0; flex: none; }
+
+/* Lift the start-page title and buttons without moving the side cards. */
+.scene .hero .hero-copy{ margin-bottom: clamp(70px, 11vh, 120px); }
+
+@media (max-width: 1100px){
+  body[data-lens] .lens-hud{ grid-template-columns: 250px minmax(0,1fr) 230px; }
+}
+@media (max-width: 800px){
+  body[data-lens] .lens-hud{
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto minmax(0,1fr);
+  }
+  body[data-lens] .lens-hud-controls{ grid-column:1; grid-row:1; max-height: 38%; border-right: 0; }
+  body[data-lens] .lens-chip-strip{ grid-column:1; grid-row:2; max-height: 24%; border-left: 0; border-top: 1px solid rgba(242,238,228,.14); }
+  .detail-f-body{ grid-template-columns: 1fr; }
+  .detail-f-main{ grid-template-columns: 100px minmax(0,1fr); }
+  .detail-f-aside{ padding-left: 0; border-left: 0; border-top: 1px solid var(--line-strong); }
+}
