@@ -167,6 +167,17 @@ function syncDetailHeaderTheme() {
   header.classList.add('is-scrolled');
 }
 
+function syncDetailAsideLayout() {
+  if (!document.body.classList.contains('bridge-inline')) return;
+  const detail = document.querySelector('#detail-view .detail-f');
+  if (!detail) return;
+  const body = detail.querySelector('.detail-f-body');
+  const badges = detail.querySelector('.detail-f-badges');
+  if (!body || !badges) return;
+  const lift = Math.max(0, body.getBoundingClientRect().top - badges.getBoundingClientRect().top);
+  detail.style.setProperty('--detail-aside-lift', `${lift}px`);
+}
+
 function transitionSceneToMap() {
   if (state.sceneView === 'map') return;
   if (reducedMotion) {
@@ -205,7 +216,7 @@ function setupGlobalEvents() {
       return;
     }
     const link = event.target.closest('a[href]');
-    if (!link || $('#home-view').hidden || link.closest('.detail-f-back, .detail-f-brand')) return;
+    if (!link || $('#home-view').hidden || link.closest('.detail-f-brand')) return;
     const href = link.getAttribute('href');
     if (!PAGE_HASHES.includes(href)) return;
     event.preventDefault();
@@ -220,7 +231,7 @@ function setupGlobalEvents() {
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
       return;
     }
-    const returnLink = event.target.closest('.detail-f-back, .detail-f-brand');
+    const returnLink = event.target.closest('.detail-f-brand');
     if (
       returnLink
       && (document.body.classList.contains('detail-page') || document.body.classList.contains('bridge-inline'))
@@ -253,11 +264,11 @@ function setupGlobalEvents() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       if (state.projection && !$('#home-view').hidden) renderMap();
-      if (document.body.classList.contains('detail-page')) fitDetailToOneScreen();
       if (state.sceneView === 'map' && $('#map-lens') && !$('#map-lens').hidden) {
         const toolbar = $('#atlas .map-toolbar');
         if (toolbar) document.documentElement.style.setProperty('--console-toolbar-h', `${Math.round(toolbar.getBoundingClientRect().height)}px`);
       }
+      syncDetailAsideLayout();
     }, 260);
   }, { passive: true });
 
@@ -425,6 +436,8 @@ function showDetail(id, options = {}) {
     window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
   });
   window.setTimeout(syncDetailHeaderTheme, 700);
+  window.requestAnimationFrame(syncDetailAsideLayout);
+  document.fonts?.ready?.then(syncDetailAsideLayout);
   if (!options.silent) {
     window.setTimeout(() => $('#detail-view h1')?.focus({ preventScroll: true }), 0);
   }
@@ -445,62 +458,6 @@ function activateDetailTab(name, focus = false) {
     panel.hidden = !active;
     if (active) panel.scrollTop = 0;
   });
-}
-
-function fitDetailToOneScreen() {
-  if (!document.body.classList.contains('detail-page')) return;
-  const view = $('#detail-view');
-  const shell = view?.querySelector('.detail-shell');
-  if (!view || !shell) return;
-  const padX = 36;
-  const padY = 20;
-  const availW = Math.max(280, view.clientWidth - padX);
-  const availH = Math.max(220, view.clientHeight - padY);
-  shell.style.transform = 'none';
-  let scale = 0.4;
-  let height = 0;
-  for (let candidate = 1.2; candidate >= 0.4; candidate -= 0.02) {
-    shell.style.width = `${availW / candidate}px`;
-    height = shell.scrollHeight;
-    if (height * candidate <= availH + 1) {
-      scale = candidate;
-      break;
-    }
-  }
-  shell.style.width = `${availW / scale}px`;
-  height = shell.scrollHeight;
-  const y = Math.max(0, (availH - height * scale) / 2);
-  shell.style.transform = `translate(0px, ${y}px) scale(${scale})`;
-  shell.dataset.detailScale = scale.toFixed(3);
-}
-
-function hideBridgeModelStage() {
-  const stage = $('#bridge-model-stage');
-  if (!stage || stage.hidden) return;
-  stage.classList.remove('is-open');
-  window.setTimeout(() => {
-    if (!stage.classList.contains('is-open')) stage.hidden = true;
-  }, 380);
-}
-
-function showBridgeModelStage(bridge, done) {
-  const stage = $('#bridge-model-stage');
-  if (!stage) {
-    done();
-    return;
-  }
-  const title = $('#bridge-model-title');
-  const meta = $('#bridge-model-meta');
-  const visual = $('#bridge-model-visual');
-  const type = bridge.architecture?.type || '形制待考';
-  if (title) title.textContent = bridge.name;
-  if (meta) meta.textContent = `${type} · ${bridgeSpanCount(bridge)} 孔 · ${waterwayLabelOf(bridge)}`;
-  if (visual) visual.innerHTML = bridgeModelMarkup(bridge);
-  stage.hidden = false;
-  stage.classList.remove('is-open');
-  void stage.offsetWidth;
-  stage.classList.add('is-open');
-  window.setTimeout(done, 950);
 }
 
 function openBridgeWithTransition(href) {
@@ -541,30 +498,6 @@ function returnToAtlasWithTransition() {
       window.setTimeout(finish, 520);
     }, 110);
   }, 240);
-}
-
-function setupDetailReveal() {
-  const nodes = $$('#detail-view .detail-section, #detail-view .detail-pager');
-  if (!nodes.length) return;
-  if (reducedMotion || !('IntersectionObserver' in window)) {
-    nodes.forEach((node) => node.classList.add('detail-reveal', 'is-visible'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-  nodes.forEach((node) => {
-    node.classList.add('detail-reveal');
-    observer.observe(node);
-  });
-  window.setTimeout(() => {
-    nodes.forEach((node) => node.classList.add('is-visible'));
-  }, 1800);
 }
 
 /* ---------------------------------------------------------
@@ -2549,138 +2482,6 @@ function selectMapBridge(id) {
    Detail view
    --------------------------------------------------------- */
 
-function renderDetail(bridge) {
-  const view = $('#detail-view');
-  if (!view) return;
-  const all = state.bridges;
-  const index = all.findIndex((item) => item.id === bridge.id);
-  const prev = all[(index - 1 + all.length) % all.length];
-  const next = all[(index + 1) % all.length];
-  const sourceLinks = [...new Set(bridge.sources || [])]
-    .map((id) => state.sourceById.get(id))
-    .filter(Boolean);
-  const verification = bridge.verification || {};
-  const verifyLabel = verification.articleMatched
-    ? '官方词条已核验'
-    : verification.municipalMatched
-      ? '官方市保名录已匹配'
-      : verification.planMatched
-        ? '保护规划已著录'
-      : '据人工校注来源';
-  const isImage = Boolean(bridge.image);
-
-  view.innerHTML = `<div class="detail-shell">
-    <a class="detail-back" href="#atlas">← 回到古桥图谱</a>
-    <div class="detail-record" aria-hidden="true">
-      <span>JIAXING / BRIDGE RECORD</span>
-      <span>NODE · ${escapeHtml(bridge.id.toUpperCase())}</span>
-      <span>${escapeHtml(formatCoords(bridge))}</span>
-    </div>
-    <header class="detail-hero">
-      <div class="detail-title-block">
-        <div class="detail-badges">
-          <span class="detail-badge is-seal">${escapeHtml(bridge.protection?.level || '待考')}</span>
-          <span class="detail-badge ${bridge.status === 'uncertain' || bridge.status === 'lost' ? 'is-warn' : ''}">${escapeHtml(bridge.statusLabel || '')}</span>
-          ${bridge.group ? `<span class="detail-badge">${escapeHtml(bridge.group)}</span>` : ''}
-          <span class="detail-badge">${escapeHtml(verifyLabel)}</span>
-        </div>
-        <h1 class="detail-title" tabindex="-1">${escapeHtml(bridge.name)}</h1>
-        <p class="detail-aliases">${bridge.aliases?.length ? `又名 ${bridge.aliases.map(escapeHtml).join(' / ')}` : '无别名记录'} · ${escapeHtml(bridge.era?.label || '年代待考')}</p>
-        <p class="detail-summary">${escapeHtml(bridge.summary)}</p>
-        <div class="detail-facts">
-          <div class="detail-fact"><span>ERA / 年代</span><strong>${escapeHtml(bridge.era?.label || '待考')}</strong></div>
-          <div class="detail-fact"><span>PLACE / 位置</span><strong>${escapeHtml(bridge.location?.town || '待考')} ${escapeHtml(bridge.location?.village || '')}</strong></div>
-          <div class="detail-fact"><span>WATER / 水脉</span><strong>${escapeHtml(waterwayLabelOf(bridge))}</strong></div>
-          <div class="detail-fact"><span>FORM / 桥型</span><strong>${escapeHtml(bridge.architecture?.type || '待考')}${bridge.architecture?.arches ? ` · ${bridge.architecture.arches}孔` : ''}</strong></div>
-          <div class="detail-fact"><span>PROTECTION / 级别</span><strong>${escapeHtml(bridge.protection?.level || '待考')}</strong></div>
-          <div class="detail-fact"><span>SOURCE / 核验</span><strong>${escapeHtml(verifyLabel)}</strong></div>
-        </div>
-      </div>
-      <figure class="detail-visual">
-        <div class="${isImage ? 'detail-image-frame' : 'bridge-art'}">
-          ${isImage
-            ? `<img src="${escapeAttr(bridge.image.src)}" alt="${escapeAttr(bridge.image.alt || bridge.name)}" loading="eager">`
-            : bridgeScene(bridge)}
-          ${bridge.location?.lat != null ? `<span class="detail-coordinate">${formatCoords(bridge)}</span>` : ''}
-        </div>
-        <figcaption>
-          <span>${isImage ? escapeHtml(bridge.image.credit || '') : '暂无实景图 · 依据桥型数据生成的桥影示意'}</span>
-          <span>${isImage ? 'IMAGE / SOURCE' : 'GENERATED / SVG'}</span>
-        </figcaption>
-      </figure>
-    </header>
-
-    <div class="detail-layout">
-      <div class="detail-main">
-        <section class="detail-section">
-          <div class="detail-section-head"><span class="ds-index">01</span><h3>桥的尺度</h3><span class="ds-line"></span></div>
-          <figure class="architecture-figure">
-            ${architectureDiagram(bridge)}
-            <figcaption class="arch-caption"><span>依据桥型、孔数与尺寸数据生成 · 非测绘图</span><span>${escapeHtml(bridge.architecture?.note || '')}</span></figcaption>
-          </figure>
-          ${archData(bridge)}
-        </section>
-
-        <section class="detail-section">
-          <div class="detail-section-head"><span class="ds-index">02</span><h3>沿革</h3><span class="ds-line"></span></div>
-          <ol class="history-list">${(bridge.history || []).map((paragraph) => `<li>${escapeHtml(paragraph)}</li>`).join('')}</ol>
-        </section>
-
-        ${renderTextSection(bridge)}
-
-        <section class="detail-section">
-          <div class="detail-section-head"><span class="ds-index">04</span><h3>冷知识</h3><span class="ds-line"></span></div>
-          <div class="trivia-tags">${(bridge.trivia || []).map((text) => `<span>${escapeHtml(text)}</span>`).join('')}</div>
-        </section>
-      </div>
-
-      <aside class="detail-side">
-        <div class="detail-aside-block">
-          <h4>基本资料</h4>
-          <dl class="aside-meta">
-            <div><dt>保护级别</dt><dd>${escapeHtml(bridge.protection?.level || '待考')}</dd></div>
-            <div><dt>公布年份</dt><dd>${bridge.protection?.year || '—'}</dd></div>
-            <div><dt>坐标精度</dt><dd>${escapeHtml(precisionLabel(bridge.location?.precision))}</dd></div>
-            <div><dt>资料来源</dt><dd>${sourceLinks.length} 种</dd></div>
-          </dl>
-        </div>
-        <div class="detail-aside-block">
-          <h4>LOCATION / 位置</h4>
-          ${miniMap(bridge)}
-          <p class="location-note">${escapeHtml(bridge.location?.note || '位置信息待考。')}</p>
-        </div>
-        <div class="detail-aside-block">
-          <h4>SOURCES / 来源</h4>
-          <div class="detail-source-list">
-            ${sourceLinks.map((source, i) => `<a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer"><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(source.title)}</a>`).join('')}
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <nav class="detail-pager" aria-label="相邻古桥">
-      <a href="#bridge/${encodeURIComponent(prev.id)}"><span>← PREVIOUS</span><strong>${escapeHtml(prev.name)}</strong></a>
-      <a href="#bridge/${encodeURIComponent(next.id)}"><span>NEXT →</span><strong>${escapeHtml(next.name)}</strong></a>
-    </nav>
-
-    <div class="map-lightbox" id="detail-map-lightbox" hidden>
-      <div class="map-lightbox-card" role="dialog" aria-modal="true" aria-labelledby="detail-map-title">
-        <button class="map-lightbox-close" type="button" data-detail-map-close aria-label="关闭放大的位置图">×</button>
-        <div class="map-lightbox-head">
-          <span>LOCATION / 位置示意</span>
-          <h3 id="detail-map-title">${escapeHtml(bridge.name)} · 位置图</h3>
-        </div>
-        <div class="map-lightbox-map">${miniMapSVG(bridge, true)}</div>
-        <p class="map-lightbox-note">${escapeHtml(bridge.location?.note || '地图为研究示意，非测绘成果。')}</p>
-      </div>
-    </div></div>`;
-  const lightbox = view.querySelector('#detail-map-lightbox');
-  if (lightbox) {
-    $$('body > .map-lightbox').forEach((node) => node.remove());
-    document.body.appendChild(lightbox);
-  }
-}
-
 function detailFLiteratureMarkup(bridge) {
   const quotes = bridge.quotes || [];
   const couplets = bridge.couplets || [];
@@ -2903,36 +2704,6 @@ function renderDetailF(bridge) {
   activateDetailTab(defaultTab);
 }
 
-function renderTextSection(bridge) {
-  const quotes = bridge.quotes || [];
-  const couplets = bridge.couplets || [];
-  const poems = bridge.poems || [];
-  if (!quotes.length && !couplets.length && !poems.length && !bridge.coupletNote) return '';
-  return `
-    <section class="detail-section">
-      <div class="detail-section-head"><span class="ds-index">03</span><h3>文献与题咏</h3><span class="ds-line"></span></div>
-      ${quotes.length ? `<div class="quote-stack">${quotes.map((quote) => `
-        <article class="quote-card">
-          <blockquote>${escapeHtml(quote.text)}</blockquote>
-          <cite>${escapeHtml(quote.source || '')}</cite>
-        </article>`).join('')}</div>` : ''}
-      ${couplets.length ? `<div class="couplet-grid" style="margin-top:12px">${couplets.map((couplet) => `
-        <article class="couplet-card">
-          <span class="couplet-side">${escapeHtml(couplet.side || '桥联')}</span>
-          <p>${escapeHtml(couplet.text)}</p>
-          ${couplet.reading ? `<small>${escapeHtml(couplet.reading)}</small>` : ''}
-        </article>`).join('')}</div>` : ''}
-      ${bridge.coupletNote ? `<p class="couplet-note">${escapeHtml(bridge.coupletNote)}</p>` : ''}
-      ${poems.length ? poems.map((poem) => `
-        <article class="poem-card" style="margin-top:12px">
-          <h4>${escapeHtml(poem.title)}</h4>
-          <p class="poem-author">${escapeHtml(poem.author || '')}</p>
-          <div class="poem-lines">${poem.lines.map((line) => `<div>${escapeHtml(line)}</div>`).join('')}</div>
-          ${poem.note ? `<p class="poem-note">${escapeHtml(poem.note)}</p>` : ''}
-        </article>`).join('') : ''}
-    </section>`;
-}
-
 function archData(bridge, includeFeatures = true) {
   const a = bridge.architecture || {};
   const values = [];
@@ -3125,114 +2896,6 @@ function bridgeScene(bridge) {
         <text x="868" y="670" font-size="7" text-anchor="end">${escapeHtml(bridge.name)} / ${bridge.era?.year || '—'}</text>
       </g>
     </svg>`;
-}
-
-function bridgeModelMarkup(bridge) {
-  const a = bridge.architecture || {};
-  const isBeam = typeGroup(bridge) === 'beam';
-  const spans = bridgeSpanCount(bridge);
-  const safeId = String(bridge.id || 'bridge').replace(/[^a-z0-9_-]/gi, '');
-  const maskId = `modelMask-${safeId}`;
-  const waterY = 282;
-  const left = 78;
-  const right = 682;
-  const mid = 380;
-  let mask = '';
-  let front = '';
-  const twin = a.form === 'twin';
-  if (isBeam) {
-    const deckY = 158;
-    const deckH = 16;
-    const piers = Array.from({ length: spans - 1 }, (_, index) => {
-      const x = left + ((right - left) * (index + 1)) / spans;
-      return `<rect class="model-pier" x="${(x - 8).toFixed(1)}" y="${deckY + deckH}" width="16" height="${waterY - deckY - deckH}" rx="2"></rect>`;
-    }).join('');
-    front = `
-      <rect class="model-deck" x="${left}" y="${deckY}" width="${right - left}" height="${deckH}" rx="3"></rect>
-      <path class="model-deck-line" d="M${left} ${deckY}H${right}"></path>
-      ${piers}`;
-  } else if (twin) {
-    const leftMask = `modelMaskLeft-${safeId}`;
-    const rightMask = `modelMaskRight-${safeId}`;
-    const leftBody = `M${left} ${waterY} L${left} 190 Q229 132 380 190 L380 ${waterY} Z`;
-    const rightBody = `M380 ${waterY} L380 190 Q531 132 ${right} 190 L${right} ${waterY} Z`;
-    mask = `
-      <mask id="${leftMask}">
-        <rect width="760" height="380" fill="#fff"></rect>
-        <ellipse cx="229" cy="${waterY + 4}" rx="68" ry="110" fill="#000"></ellipse>
-      </mask>
-      <mask id="${rightMask}">
-        <rect width="760" height="380" fill="#fff"></rect>
-        <ellipse cx="531" cy="${waterY + 4}" rx="68" ry="110" fill="#000"></ellipse>
-      </mask>`;
-    front = `
-      <g mask="url(#${leftMask})"><path class="model-body" d="${leftBody}"></path></g>
-      <g mask="url(#${rightMask})"><path class="model-body" d="${rightBody}"></path></g>
-      <path class="model-deck-line" d="M${left} 190 Q229 132 380 190"></path>
-      <path class="model-deck-line" d="M380 190 Q531 132 ${right} 190"></path>`;
-  } else {
-    const rise = spans === 1 ? 170 : spans <= 3 ? 150 : spans <= 5 ? 125 : 100;
-    const topY = waterY - rise;
-    const sideY = waterY - 92;
-    const bodyPath = `M${left} ${waterY} L${left} ${sideY} Q${mid} ${topY} ${right} ${sideY} L${right} ${waterY} Z`;
-    const spacing = 520 / spans;
-    const centers = Array.from({ length: spans }, (_, index) => (spans === 1
-      ? mid
-      : mid + (index - (spans - 1) / 2) * spacing));
-    const rx = spans === 1 ? 92 : Math.min(60, spacing * 0.31);
-    const ry = spans === 1 ? 148 : spans <= 3 ? 108 : spans <= 5 ? 86 : 66;
-    const holes = centers.map((x) => (
-      `<ellipse cx="${x.toFixed(1)}" cy="${waterY + 4}" rx="${rx.toFixed(1)}" ry="${ry}"></ellipse>`
-    )).join('');
-    mask = `<mask id="${maskId}">
-      <rect width="760" height="380" fill="#fff"></rect>
-      <g fill="#000">${holes}</g>
-    </mask>`;
-    front = `
-      <g mask="url(#${maskId})">
-        <path class="model-body" d="${bodyPath}"></path>
-      </g>
-      <path class="model-deck-line" d="M${left} ${sideY} Q${mid} ${topY} ${right} ${sideY}"></path>`;
-  }
-  const modelKind = isBeam ? 'BEAM' : twin ? 'TWIN ARCH' : 'ARCH';
-  return `<svg viewBox="0 0 760 380" role="img" aria-label="${escapeAttr(bridge.name)}桥体模型">
-    <defs>
-      ${mask}
-      <linearGradient id="modelGold-${safeId}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f2dfb8" stop-opacity=".98"></stop>
-        <stop offset=".52" stop-color="#c7ad7e" stop-opacity=".86"></stop>
-        <stop offset="1" stop-color="#7d806e" stop-opacity=".72"></stop>
-      </linearGradient>
-      <radialGradient id="modelPool-${safeId}" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#d7b37d" stop-opacity=".2"></stop>
-        <stop offset="1" stop-color="#d7b37d" stop-opacity="0"></stop>
-      </radialGradient>
-      <linearGradient id="modelWater-${safeId}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#cfe5da" stop-opacity="0"></stop>
-        <stop offset=".5" stop-color="#cfe5da" stop-opacity=".58"></stop>
-        <stop offset="1" stop-color="#cfe5da" stop-opacity="0"></stop>
-      </linearGradient>
-    </defs>
-    <g class="model-grid" stroke="rgba(205,224,213,.12)" stroke-width=".7">
-      <path d="M10 74H750M10 148H750M10 222H750M10 296H750M10 356H750"></path>
-      <path d="M94 26V356M188 26V356M282 26V356M380 26V356M478 26V356M572 26V356M666 26V356"></path>
-    </g>
-    <ellipse class="model-pool" cx="380" cy="300" rx="326" ry="46" fill="url(#modelPool-${safeId})"></ellipse>
-    <g class="model-depth" transform="translate(16 -18)">${front}</g>
-    <g class="model-reflection" transform="translate(0 572) scale(1 -1)">${front}</g>
-    <g class="model-face">${front}</g>
-    <g class="model-water">
-      <path d="M34 290H726" stroke="url(#modelWater-${safeId})" stroke-width="1.2"></path>
-      <path d="M116 306H644" stroke="url(#modelWater-${safeId})" stroke-width=".8" opacity=".6"></path>
-      <path d="M190 322H570" stroke="url(#modelWater-${safeId})" stroke-width=".6" opacity=".4"></path>
-    </g>
-    <g class="model-readout" fill="#d7b37d" font-family="monospace">
-      <text x="28" y="35" font-size="8" letter-spacing="2.2">HOLOGRAPHIC MODEL / ${modelKind} · ${spans} ${spans === 1 ? 'SPAN' : 'SPANS'}</text>
-      <text x="732" y="35" font-size="8" text-anchor="end">${escapeHtml(bridge.era?.year || '—')} / ${escapeHtml(bridge.name)}</text>
-      <text x="28" y="356" font-size="7" letter-spacing="1">${escapeHtml(a.type || '形制待考')} · ${twin ? '2 座单孔桥' : `${spans} 孔`}</text>
-      <text x="732" y="356" font-size="7" letter-spacing="1" text-anchor="end">${escapeHtml(waterwayLabelOf(bridge))}</text>
-    </g>
-  </svg>`;
 }
 
 function architectureDiagram(bridge, darkMode = false) {
@@ -3485,6 +3148,7 @@ function arrangeBridgeDetail() {
   if (locationTab) locationTab.remove();
   body.append(aside);
   detail.dataset.twoColumnReady = 'true';
+  window.requestAnimationFrame(syncDetailAsideLayout);
 }
 const bridgeDetailObserver = new MutationObserver(arrangeBridgeDetail);
 bridgeDetailObserver.observe(document.querySelector('#detail-view') || document.body, { childList: true, subtree: true });
