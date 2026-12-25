@@ -5268,8 +5268,6 @@ body.bridge-inline .detail-f-aside{
 }
 
 /* Inline console modes: left categories, central drawing/map, right bridge list. */
-.map-literature,
-.atlas-vertical-title{ display: none !important; }
 .map-lens-backdrop,
 .lens-close,
 .lens-hud-head{ display: none !important; }
@@ -5393,4 +5391,160 @@ body[data-lens="water"] .lens-hud-controls{ width: auto; margin: 0; flex: none; 
   .detail-f-body{ grid-template-columns: 1fr; }
   .detail-f-main{ grid-template-columns: 100px minmax(0,1fr); }
   .detail-f-aside{ padding-left: 0; border-left: 0; border-top: 1px solid var(--line-strong); }
+}
+
+/* Round two: default map, clearer console modes and scroll-back cue. */
+body[data-lens="index"] #bridge-map{ opacity: 0 !important; visibility: hidden !important; }
+
+/* Let the map breathe behind the mode rails. */
+body[data-lens="index"] .lens-hud-controls,
+body[data-lens="timeline"] .lens-hud-controls,
+body[data-lens="water"] .lens-hud-controls,
+body[data-lens="index"] .lens-chip-strip,
+body[data-lens="timeline"] .lens-chip-strip,
+body[data-lens="water"] .lens-chip-strip{
+  background: linear-gradient(180deg, rgba(7,20,18,.74), rgba(7,20,18,.56));
+  backdrop-filter: blur(10px) saturate(1.15);
+  border-color: rgba(242,238,228,.08);
+}
+
+/* Bridge index: the lower left rail is the live search result area. */
+body[data-lens="index"] .lens-hud-controls{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+body[data-lens="index"] .lens-panel[data-lens-panel="index"]{
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.index-results{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(242,238,228,.12);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242,238,228,.22) transparent;
+}
+.index-results-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  margin-bottom: 2px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+  color: #d7b37d;
+}
+.index-results-head em{ font-style: normal; color: rgba(242,238,228,.5); }
+.index-result{
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid rgba(242,238,228,.1);
+  background: rgba(8,22,20,.34);
+  color: rgba(242,238,228,.88);
+  text-align: left;
+  cursor: pointer;
+}
+.index-result:hover{ color:#f5e1ba; border-color: rgba(215,179,125,.55); background: rgba(215,179,125,.12); }
+.index-result span{ font-family: var(--serif); font-size: 13px; }
+.index-result small{ font-family: var(--mono); font-size: 7px; color: rgba(242,238,228,.46); }
+.index-results-empty{ margin: 8px 0; font-family: var(--serif); font-size: 12px; color: rgba(242,238,228,.52); }
+
+/* Timeline: one era per row. */
+body[data-lens="timeline"] .lens-hud .era-filter-list{
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+}
+body[data-lens="timeline"] .lens-hud .era-filter{
+  width: 100%;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Trivia: remove the right catalogue and put the trivia panel under the star map. */
+body[data-lens="trivia"] .lens-hud{
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr) auto;
+}
+body[data-lens="trivia"] .lens-hud-controls{
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: stretch;
+  align-self: end;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 18px 18px;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+}
+body[data-lens="trivia"] .lens-hud-controls::before{ display: none; }
+body[data-lens="trivia"] .lens-hud-controls .lens-panel[data-lens-panel="trivia"]{ width: min(760px, 100%); }
+body[data-lens="trivia"] .lens-chip-strip{ display: none !important; }
+body[data-lens="trivia"] #lens-svg{ transform: scale(1.03) translateY(-44px); }
+
+/* Detail: double upward chevron at the top centre replaces the footer return link. */
+.detail-f-top{ position: relative; }
+.detail-return-cue{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  transform: translate(-50%,-50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.detail-return-cue svg{
+  width: 24px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .72;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.detail-return-cue:hover svg,
+.detail-return-cue:focus-visible svg{ transform: translateY(-2px); opacity: 1; }
+.detail-return-cue:focus-visible{ outline: 1px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 1100px){
+  .detail-return-cue{ font-size: 8px; letter-spacing: .04em; }
 }

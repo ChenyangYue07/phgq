@@ -150,13 +150,21 @@ function setSceneView(view, options = {}) {
       if (detail) detail.hidden = true;
       document.body.classList.remove('bridge-inline');
     }
-  } else if ($('#map-lens')?.hidden) {
-    const delay = document.body.classList.contains('scene-transitioning') ? 2600 : 80;
-    window.setTimeout(() => {
-      if (state.sceneView === 'map' && $('#map-lens')?.hidden) openMapLens(state.atlasMode || 'index');
-    }, delay);
   }
   if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function syncDetailHeaderTheme() {
+  if (!document.body.classList.contains('bridge-inline')) return;
+  const detail = $('#detail-view');
+  const header = $('#site-header');
+  if (!detail || detail.hidden || !header) return;
+  const headerHeight = header.getBoundingClientRect().height || 0;
+  const detailTop = detail.getBoundingClientRect().top + window.scrollY;
+  const detailScrollTop = detailTop - headerHeight;
+  const nearDetail = Math.abs(window.scrollY - detailScrollTop) <= 28;
+  header.classList.toggle('is-inverted', !nearDetail);
+  header.classList.add('is-scrolled');
 }
 
 function transitionSceneToMap() {
@@ -178,6 +186,7 @@ function transitionSceneToMap() {
 function setupGlobalEvents() {
   window.addEventListener('hashchange', () => handleRoute(false));
   window.addEventListener('popstate', () => handleRoute(false));
+  window.addEventListener('scroll', syncDetailHeaderTheme, { passive: true });
 
   document.addEventListener('click', (event) => {
     const bridgeLink = event.target.closest('a[href^="#bridge/"]');
@@ -206,6 +215,11 @@ function setupGlobalEvents() {
   });
 
   document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-detail-return-cue]')) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      return;
+    }
     const returnLink = event.target.closest('.detail-f-back, .detail-f-brand');
     if (
       returnLink
@@ -410,6 +424,7 @@ function showDetail(id, options = {}) {
     const top = detail.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height || 0);
     window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
   });
+  window.setTimeout(syncDetailHeaderTheme, 700);
   if (!options.silent) {
     window.setTimeout(() => $('#detail-view h1')?.focus({ preventScroll: true }), 0);
   }
@@ -1189,6 +1204,28 @@ function renderIndexPane() {
       ? `<span>未落图</span>${unmapped.map((bridge) => `<button type="button" data-lens-bridge="${escapeAttr(bridge.id)}">${escapeHtml(bridge.name)}</button>`).join('')}`
       : '';
   }
+  renderIndexResults();
+}
+
+function renderIndexResults() {
+  const host = $('#index-results');
+  if (!host) return;
+  const bridges = state.filtered.slice();
+  const head = `<div class="index-results-head"><span>搜索结果</span><em>${bridges.length}</em></div>`;
+  if (!bridges.length) {
+    host.innerHTML = `${head}<p class="index-results-empty">没有匹配的桥。</p>`;
+    return;
+  }
+  const order = TIMELINE_ERAS.map((era) => era.name);
+  bridges.sort((a, b) => {
+    const da = order.indexOf(timelineEraName(a));
+    const db = order.indexOf(timelineEraName(b));
+    if (da !== db) return (da < 0 ? 99 : da) - (db < 0 ? 99 : db);
+    return (a.era?.sortYear || 0) - (b.era?.sortYear || 0);
+  });
+  host.innerHTML = `${head}${bridges.map((bridge) => `<button class="index-result" type="button" data-lens-bridge="${escapeAttr(bridge.id)}">
+    <span>${escapeHtml(bridge.name)}</span><small>${escapeHtml(bridge.county || '')}${bridge.era?.label ? ` · ${escapeHtml(bridge.era.label)}` : ''}</small>
+  </button>`).join('')}`;
 }
 
 function renderLensChips() {
@@ -1203,7 +1240,7 @@ function renderLensChips() {
     const triviaBridgeIds = new Set(state.triviaItems.map((item) => item.bridge.id));
     bridges = state.filtered.filter((bridge) => triviaBridgeIds.has(bridge.id));
   } else {
-    bridges = state.filtered.filter((bridge) => !state.indexCounty || countyNameOf(bridge) === state.indexCounty);
+    bridges = state.bridges.slice();
   }
   if (!bridges.length) {
     strip.hidden = false;
@@ -1235,8 +1272,9 @@ function updateAtlasModeView() {
   $$('[data-lens-panel]').forEach((panel) => {
     panel.hidden = panel.dataset.lensPanel !== state.atlasMode;
   });
+  const lensOpen = lens && !lens.hidden;
   $$('.map-lens-button').forEach((button) => {
-    const active = button.dataset.lens === state.atlasMode;
+    const active = lensOpen && button.dataset.lens === state.atlasMode;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -1362,7 +1400,14 @@ function selectTriviaByBridge(bridgeId) {
 
 function setupAtlasModes() {
   $$('.map-lens-button').forEach((button) => {
-    button.addEventListener('click', () => openMapLens(button.dataset.lens));
+    button.addEventListener('click', () => {
+      const lens = $('#map-lens');
+      if (lens && !lens.hidden && state.lensMode === button.dataset.lens) {
+        closeMapLens();
+        return;
+      }
+      openMapLens(button.dataset.lens);
+    });
   });
   $$('[data-lens-close]').forEach((button) => {
     button.addEventListener('click', () => closeMapLens());
@@ -2734,6 +2779,13 @@ function renderDetailF(bridge) {
           <span>NODE · ${escapeHtml(bridge.id.toUpperCase())}</span>
           <span>${escapeHtml(formatCoords(bridge))}</span>
         </div>
+        <button class="detail-return-cue" type="button" data-detail-return-cue aria-label="向上滑动回到控制台">
+          <svg viewBox="0 0 34 28" aria-hidden="true">
+            <path d="M6 15 17 4l11 11"></path>
+            <path d="M6 26 17 15l11 11"></path>
+          </svg>
+          <span>向上滑动回到控制台</span>
+        </button>
       </header>
       <div class="detail-f-head">
         <div class="detail-f-badges">
@@ -2812,7 +2864,6 @@ function renderDetailF(bridge) {
         </div>
       </div>
       <footer class="detail-f-foot">
-        <a class="detail-f-back" href="#atlas">← 回到古桥图谱</a>
         <nav class="detail-f-pager" aria-label="相邻古桥">
           <a href="#bridge/${encodeURIComponent(prev.id)}">← ${escapeHtml(prev.name)}</a>
           <span class="page-no">${String(index + 1).padStart(2, '0')} / ${all.length}</span>
