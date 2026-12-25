@@ -5548,3 +5548,92 @@ body[data-lens="trivia"] #lens-svg{ transform: scale(1.03) translateY(-44px); }
 @media (max-width: 1100px){
   .detail-return-cue{ font-size: 8px; letter-spacing: .04em; }
 }
+
+/* Round three: line-only rails, gentler mode changes, sharp water routes. */
+body[data-lens="index"] .lens-hud-controls,
+body[data-lens="timeline"] .lens-hud-controls,
+body[data-lens="water"] .lens-hud-controls,
+body[data-lens="index"] .lens-chip-strip,
+body[data-lens="timeline"] .lens-chip-strip,
+body[data-lens="water"] .lens-chip-strip{
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body[data-lens="index"] .lens-hud-controls,
+body[data-lens="timeline"] .lens-hud-controls,
+body[data-lens="water"] .lens-hud-controls{
+  border-right-color: rgba(242,238,228,.18) !important;
+}
+body[data-lens="index"] .lens-chip-strip,
+body[data-lens="timeline"] .lens-chip-strip,
+body[data-lens="water"] .lens-chip-strip{
+  border-left-color: rgba(242,238,228,.18) !important;
+}
+
+/* Map fades out under index/timeline/trivia instead of vanishing. */
+#bridge-map{
+  transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1) !important;
+}
+body[data-lens="index"] #bridge-map,
+body[data-lens="timeline"] #bridge-map,
+body[data-lens="trivia"] #bridge-map{
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+.scene .map-literature,
+.scene .atlas-vertical-title,
+.scene .map-caption,
+.scene .map-controls,
+.scene .map-coord,
+.scene .map-scale{
+  transition: opacity .7s ease;
+}
+body[data-lens] .scene .map-literature,
+body[data-lens] .scene .atlas-vertical-title,
+body[data-lens] .scene .map-caption,
+body[data-lens] .scene .map-controls,
+body[data-lens] .scene .map-coord,
+body[data-lens] .scene .map-scale{
+  visibility: visible !important;
+  transition: opacity .7s ease !important;
+}
+
+/* Water keeps the map softly blurred, but the water routes stay crisp above it. */
+body[data-lens="water"] #bridge-map{
+  opacity: .68 !important;
+  filter: blur(4px) saturate(.65) !important;
+  transform: none !important;
+  visibility: visible !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+body[data-lens="water"] #lens-svg{
+  display: block !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+@keyframes lensPanelIn{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+body[data-lens] .lens-hud{
+  animation: lensPanelIn .55s ease both;
+}
+
+/* Animate the light/dark header change while moving between console and detail. */
+body.bridge-inline .site-header{
+  transition: background-color .38s ease, color .38s ease, border-color .38s ease;
+}
+
+@media (prefers-reduced-motion: reduce){
+  #bridge-map{ transition: none !important; }
+  body[data-lens] .lens-hud{ animation: none !important; }
+  body.bridge-inline .site-header{ transition: none !important; }
+}
