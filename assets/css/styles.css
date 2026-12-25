@@ -5179,3 +5179,14 @@ body.detail-page .detail-f-overview-photo svg {
 .map-lightbox-map {
   background: var(--paper-2);
 }
+
+
+/* Remove the detail photo frame and loading fill; define the map edge. */
+body.detail-page .detail-f-overview-photo img,
+body.detail-page .detail-f-overview-photo svg {
+  border: 0;
+  background: transparent;
+}
+body.detail-page .detail-f-aside .detail-f-map .mini-location {
+  border: 1px solid #aaa79f;
+}
