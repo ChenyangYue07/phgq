@@ -3466,3 +3466,9 @@ transitionSceneToMap = function() {
     document.body.classList.remove('scene-transitioning');
   }, 2550);
 };
+
+
+const miniMapSVGBeforeLightDetail = miniMapSVG;
+miniMapSVG = function(bridge, focus = false) {
+  return miniMapSVGBeforeLightDetail(bridge, focus, true);
+};
