@@ -5138,3 +5138,31 @@ body.detail-page .detail-f-overview-photo svg {
   aspect-ratio: 16 / 9 !important;
   object-fit: cover;
 }
+
+
+/* Detail map refinement: 4:3 photo, larger position map, pale enlarged view. */
+body.detail-page .detail-f-overview-photo img,
+body.detail-page .detail-f-overview-photo svg {
+  aspect-ratio: 4 / 3 !important;
+}
+.detail-f-aside .detail-f-map .mini-location {
+  height: clamp(94px, 16vh, 142px) !important;
+  background: var(--paper-2);
+}
+.mini-map-expand {
+  color: var(--ink);
+  background: rgba(251, 248, 240, .92);
+  border-color: var(--line-strong);
+}
+.mini-map-expand:hover,
+.mini-map-expand:focus-visible {
+  color: var(--ink);
+  background: #dfd8c8;
+}
+.map-lightbox {
+  background: rgba(242, 238, 228, .92);
+  backdrop-filter: blur(7px);
+}
+.map-lightbox-map {
+  background: var(--paper-2);
+}
