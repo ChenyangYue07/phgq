@@ -3432,3 +3432,37 @@ function drawRiverPins() { return ''; }
 
 const oldLocationTabIndex = detailTabOrder.indexOf('location');
 if (oldLocationTabIndex >= 0) detailTabOrder.splice(oldLocationTabIndex, 1);
+
+
+function prepareMapEntry() {
+  state.selectedCounty = null;
+  state.selectedMapId = null;
+  closeMapPopover();
+  closeMapInspector();
+  hideMapTip();
+  resetMapView(false);
+  renderMap();
+}
+
+const setSceneViewBeforeMapReset = setSceneView;
+setSceneView = function(view, options = {}) {
+  if (view === 'map' && state.sceneView !== 'map' && !options.mapPrepared) prepareMapEntry();
+  return setSceneViewBeforeMapReset(view, options);
+};
+
+transitionSceneToMap = function() {
+  if (state.sceneView === 'map') return;
+  prepareMapEntry();
+  if (reducedMotion) {
+    setSceneViewBeforeMapReset('map', { mapPrepared: true });
+    return;
+  }
+  window.clearTimeout(sceneTransitionTimer);
+  document.body.classList.remove('scene-transitioning');
+  void document.body.offsetWidth;
+  document.body.classList.add('scene-transitioning');
+  setSceneViewBeforeMapReset('map', { mapPrepared: true });
+  sceneTransitionTimer = window.setTimeout(() => {
+    document.body.classList.remove('scene-transitioning');
+  }, 2550);
+};
